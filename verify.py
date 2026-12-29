@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Exact finite checks for the manuscript. Python 3.8+ standard library only.
+"""Exact finite checks for the hard-hexagon model (Python 3.8+, standard library).
 
-Run: python3 verify.py
-The finite gap checks cover circumferences 3 through 12. The proof for
-unbounded widths is in the text. The coefficient check in section 13
-is the computational part of the proof.
+Run with python3 verify.py. The integer coefficient test in Section 13.3
+is the computational step in the proof. The other tests illustrate finite
+cases, including the two orientations of a translated boundary test.
+Estimates for arbitrary widths and infinite-volume laws are analytic.
 """
 
 from collections import Counter
 from fractions import Fraction as F
+from functools import lru_cache
+from itertools import product
 from math import gcd
 
 
@@ -858,6 +860,336 @@ def check_near_critical_products():
     print("PASS  Signed nome -9/10: 0 < z_*-z < 10^-6, both pressure intervals")
 
 
+# Translation of a boundary test and the finite-volume estimate.
+
+
+def tr(a):
+    return [list(c) for c in zip(*a)]
+
+
+def eye(n):
+    return [[int(i == j) for j in range(n)] for i in range(n)]
+
+
+def mul(*matrices):
+    m = matrices[0]
+    for a in matrices[1:]:
+        m = mm(m, a)
+    return m
+
+
+def power(a, k):
+    return mul(eye(len(a)), *([a] * k))
+
+
+def scale(a, x):
+    return [[x*y for y in row] for row in a]
+
+
+def add(a, b, factor=1):
+    return [[x+factor*y for x, y in zip(u, v)] for u, v in zip(a, b)]
+
+
+def physical(n, p):
+    w = words(n)
+    h = [[0 if x & (y | rot(y, n)) else p**(pop(x)+pop(y))
+          for y in w] for x in w]
+    r = [[int(x == rot(y, n)) for y in w] for x in w]
+    return h, r
+
+
+def homogeneous_transfer(n, p, point):
+    """Physical half-site weights, without the rational diagonal gauge."""
+    r, a, b = point
+    z = p*p
+    require(z*r*r*a*b == 1-r and z*r*r*(a+b) == 1+(z-1)*r, "curve")
+    w = words(n)
+    return [[0 if x & y else
+             (p*r)**(pop(x)+pop(y))*a**pop(x & rot(y, n))
+             * b**pop(y & rot(x, n)) for y in w] for x in w]
+
+
+STATES = tuple(product(range(2), repeat=2))
+
+
+@lru_cache(None)
+def column(p, r, v, a, a0, a1, bm, b0, b1):
+    def entry(prev, state):
+        cp, dp = prev
+        c, d = state
+        if cp*c or dp*d or c*d or dp*c or a0*c or a1*c or d*b0:
+            return 0
+        return (p**(2*c+d) * (p*r)**abs(d-b1) * v**(d*b1) * a**(d*bm))
+    return [[entry(prev, state) for state in STATES] for prev in STATES]
+
+
+def column_sum(n, p, point, x, y):
+    r, a, b = point
+    v = p*p*r*r*b if r else 1
+
+    def bit(word, j):
+        return (word >> (j % n)) & 1
+
+    mats = [column(p, r, v, a, bit(x, i), bit(x, i+1),
+                   bit(y, i-1), bit(y, i), bit(y, i+1)) for i in range(n)]
+    m = mul(*mats)
+    return p**pop(x)*sum(m[i][i] for i in range(4))
+
+
+def check_columns_and_fusion():
+    # Center (r,a,b) and the two adjacent points under the five-step map.
+    p = F(741, 85)
+    require(p*p > 12, "upper interval")
+    center = (F(28900), -F(1, 1520), F(1, 1445))
+    r, a, b = center
+    x = (a, (1/a-r)/(1-r), r)
+    y = (b, r, (1/b-r)/(1-r))
+    reflect_y = (y[0], y[2], y[1])
+    for n in (3, 4, 5):
+        w = words(n)
+        h, shift = physical(n, p)
+        plus, minus, middle = [homogeneous_transfer(n, p, t) for t in (x, y, center)]
+        lhs = mul(plus, shift, tr(mm(homogeneous_transfer(n, p, reflect_y), shift)))
+        rhs = add(scale(eye(len(w)), (1-1/r)**n), middle, r**(-n))
+        require(lhs == rhs == mm(plus, minus), ("paired deformation", n))
+        for point, mat in ((x, plus), (reflect_y, tr(minus)),
+                           ((0, 1, 0), tr(shift))):
+            require(mm(h, mat) == mm(mat, h), ("commutation", n))
+            row = mul(h, h, mat)
+            independent = [[column_sum(n, p, point, u, v) for v in w] for u in w]
+            require(row == independent, ("column trace", n, point))
+            require(min(map(min, row)) > 0, ("two row positivity", n, point))
+    print("PASS  Five-step pair, signed and positive transfers, exact column traces")
+
+
+def path_bits(n):
+    return [bits for bits in product(range(2), repeat=n)
+            if not any(x*y for x, y in zip(bits, bits[1:]))]
+
+
+def basis(a, b, i):
+    o = STATES.index((0, b[i+1]))
+    good = {o}
+    if not (a[i] or a[i+1] or b[i] or b[i+1]):
+        good.add(STATES.index((1, 0)))
+    bad = set(range(4)) - good
+    delta = F(1, 100000)
+    g = eye(4)
+    for j in bad:
+        g[o][j] = -delta
+        g[j][o] = 1
+    inv = eye(4)
+    inv[o] = [(int(i == o) + delta*int(i in bad))/(1+delta*len(bad))
+              for i in range(4)]
+    for j in bad:
+        inv[j] = [int(i == j)-inv[o][i] for i in range(4)]
+    require(mm(g, inv) == eye(4), "basis inverse")
+    return g, inv, good
+
+
+def check_basis():
+    total = 0
+    for p in (4, 9):
+        for length in (2, 3):
+            paths = path_bits(length+2)
+            for a, b in product(paths, repeat=2):
+                left, _, first = basis(a, b, 0)
+                _, right, last = basis(a, b, length)
+                rows = [column(p, 0, 1, 1, a[i], a[i+1], b[i-1], b[i], b[i+1])
+                        for i in range(1, length+1)]
+                block = mul(*rows)
+                for i, j in product(range(4), repeat=2):
+                    if j not in last:
+                        require(block[i][j] == 0, "bad output")
+                    elif i in first:
+                        require(block[i][j] > 0, "good to good")
+                require(min(map(min, mul(left, block, right))) > 0,
+                        ("basis positivity", p, a, b))
+                total += 1
+    print("PASS  All %d local boundary pairs and basis changes at p = 4, 9" % total)
+
+
+def check_shifts():
+    # Check the prescription on each possible middle word separately.
+    m = 4
+    for n in (3, 5, 6):
+        w = words(n)
+        h, r = physical(n, 4)
+        require(tr(h) == mm(tr(r), h) and mm(h, r) == mm(r, h), "orientation")
+        for p, s in ((h, r), (tr(h), tr(r))):
+            pm = power(p, m)
+            u = mm(p, s)
+            d = mm(u, tr(u))
+            require(mm(pm, u) == mm(power(p, m+1), s), "adding a row")
+            shorter = mm(power(p, m-1), tr(s))
+            require(mm(pm, tr(u)) == mm(shorter, d), "removal numerator")
+            # Integer version of p_3 with denominator L^3 cleared.
+            L = 1 + max(map(sum, d))
+            one = eye(len(w))
+            poly = add(add(scale(one, 3*L*L), d, -3*L), mm(d, d))
+            error = power(add(scale(one, L), d, -1), 3)
+            require(mul(pm, tr(u), poly) ==
+                    mm(shorter, add(scale(one, L**3), error, -1)), "polynomial")
+            sign = 1 if p == h else -1
+            low, high = power(p, m+sign), power(p, m-sign)
+            lhs, rhs = mm(low, r), mm(tr(r), high)
+            require(mm(lhs, rhs) == power(p, 2*m), "unmarked strip")
+            for j, b in enumerate(w):
+                k = w.index(rot(b, n))
+                for i, a in enumerate(w):
+                    for l, c in enumerate(w):
+                        require(lhs[i][j]*rhs[j][l] == low[i][k]*high[k][l],
+                                ("marked shifted strip", n, sign, a, b, c))
+    print("PASS  Both orientations, polynomial removal and every middle word")
+
+
+EDGES = (DIRECTIONS[0], DIRECTIONS[1], DIRECTIONS[-1])
+
+
+def ring(r):
+    return {(x, y) for x, y in product(range(-r, r+1), repeat=2)
+            if max(abs(x), abs(y)) == r}
+
+
+def sides(i, j):
+    return ((i, j), (j, i), (i, -j), (-j, i))
+
+
+def check_geometry():
+    for r, m in product((8, 9, 10, 17, 43), (4, 6, 10)):
+        s, t = r+2*m, r+m
+        sets = [ring(k) for k in range(r, s+1)]
+        annulus = set().union(*sets)
+        normal = 4*(s*s-r*r)
+        require(len(annulus)-(len(sets[0])+len(sets[-1]))//2 == normal,
+                "normalization")
+        require((2*r-1)**2+len(sets[0])//2 == 4*r*r+1, "inner exponent")
+        ix = range(-r+4, r-3)
+        n = len(ix)+4+(-(len(ix)+4)) % 3
+        require(n % 3 == 0 and abs(8*m*n-normal) <= 16*m*m+24*m, "padding")
+        points = {}
+        for i, j in product(ix, range(2*m+1)):
+            for k, v in enumerate(sides(i, r+j)):
+                require(v not in points and v in annulus, "disjoint strips")
+                points[v] = k, i, j
+        require(len(annulus)-len(points) == (2*m+1)*(8*m+28), "omitted sites")
+        actual, expected = set(), set()
+        for v, (k, i, j) in points.items():
+            for dx, dy in EDGES:
+                a = v[0]+dx, v[1]+dy
+                if a in points:
+                    actual.add(frozenset((points[v], points[a])))
+            for di, dj in ((1, 0), (0, 1), (-1 if k < 2 else 1, 1)):
+                if i+di in ix and j+dj <= 2*m:
+                    expected.add(frozenset(((k, i, j), (k, i+di, j+dj))))
+        require(actual == expected, ("strip edges", r, m))
+        moved = {(x+1, y+1) for x, y in sets[m]}
+        require(moved <= annulus and not moved & (sets[0] | sets[-1]), "center")
+        for i in range(-r+6, r-5):
+            for k, (x, y) in enumerate(sides(i, t)):
+                require(points[x+1, y+1] == (k, i+1, m+(1 if k < 2 else -1)),
+                        "shifted middle coordinate")
+    require(1*2-1*(-1) == 3, "period index")
+    print("PASS  Square annuli, induced edges, normalization and translated corners")
+
+
+def check_endpoint_bins():
+    # A finite example of the direct sum over pairs of bins. Powers of
+    # two keep the reciprocal rescalings rational and cancel exactly.
+    a = [2, 5, 7, 1, 3]
+    b = [6, 1, 4, 8, 2, 5]
+    ix, iy = [-4, 0, 0, 2, 4], [-3, -2, 0, 1, 2, 4]
+    n = [[(x+2)*(y+1) % 11 for y in range(len(b))] for x in range(len(a))]
+    for width in range(10):
+        direct = sum(a[x]*n[x][y]*b[y] for x in range(len(a)) for y in range(len(b))
+                     if abs(ix[x]-iy[y]) <= width)
+        summed = 0
+        for i, j in product(sorted(set(ix)), sorted(set(iy))):
+            if abs(i-j) <= width:
+                u = [x*F(2)**(-i) if k == i else 0 for x, k in zip(a, ix)]
+                v = [y*F(2)**i if k == j else 0 for y, k in zip(b, iy)]
+                summed += mul([u], n, tr([v]))[0][0]
+        require(direct == summed, "bin decomposition")
+    print("PASS  Endpoint mask and reciprocal bin rescalings")
+
+
+def check_ring_law():
+    """Enumerate the free 5 by 5 square, including occupations on both rings."""
+    p = 4
+    z = p*p
+    vertices = sorted({(0, 0)} | ring(1) | ring(2))
+    index = {v: i for i, v in enumerate(vertices)}
+    edges = []
+    nbrs = [0]*len(vertices)
+    for v, i in index.items():
+        for dx, dy in EDGES:
+            j = index.get((v[0]+dx, v[1]+dy))
+            if j is not None:
+                edges.append((i, j))
+                nbrs[i] |= 1 << j
+                nbrs[j] |= 1 << i
+    xmask, ymask = [sum(1 << index[v] for v in ring(i)) for i in (1, 2)]
+    center, moved = index[0, 0], index[1, 1]
+    records = Counter()
+
+    def enumerate_sets(available, chosen, weight):
+        if not available:
+            records[chosen & xmask, chosen & ymask, (chosen >> center) & 1] += weight
+            return
+        bit = available & -available
+        rest = available ^ bit
+        enumerate_sets(rest, chosen, weight)
+        enumerate_sets(rest & ~nbrs[bit.bit_length()-1], chosen | bit, weight*z)
+
+    enumerate_sets((1 << len(vertices))-1, 0, 1)
+    xy, ylaw, fx, fy = (Counter() for _ in range(4))
+    for (x, y, f), w in records.items():
+        xy[x, y] += w
+        ylaw[y] += w
+        fx[y] += w*f
+        fy[y] += w*((x >> moved) & 1)
+
+    def alpha(x):
+        return p**pop(x)*(1 if x & nbrs[center] else 1+z)
+
+    xwords = sorted({x for x, y in xy})
+    for y, w in ylaw.items():
+        total = 0
+        for x in xwords:
+            union = x | y
+            compatible = all(not (union >> i & union >> j & 1) for i, j in edges)
+            kernel = p**(pop(x)+pop(y)) if compatible else 0
+            expected = alpha(x)*kernel*p**pop(y)
+            require(xy[x, y] == expected, "square ring disintegration")
+            total += expected
+        require(total == w, "ring composition")
+
+    # X_1 and Y_1 predict the center and its translate from the inner ring.
+    # X_2 and Y_2 are rounded on the outer ring. Work at squared scale 25.
+    bins, first, second = (Counter() for _ in range(3))
+    losses = [F(0), F(0)]
+    moments = [F(0), F(0)]
+    err = F(0)
+    for (x, y), w in xy.items():
+        inner = (F(0) if x & nbrs[center] else F(z, 1+z), F((x >> moved) & 1))
+        outer = F(fx[y], ylaw[y]), F(fy[y], ylaw[y])
+        u = tuple(int(5*t) for t in outer)
+        bins[u] += w
+        for i in range(2):
+            first[u, i] += w*inner[i]
+            second[u, i] += w*inner[i]**2
+            losses[i] += w*(inner[i]-outer[i])**2
+            moments[i] += w*(inner[i]**2-outer[i]**2)
+            err += w*(int(5*inner[i])-u[i])**2
+    mass = sum(bins.values())
+    require(len(bins) > 1 and losses == moments, "martingale increments")
+    require(err <= 50*sum(losses)+4*mass, "rounded prediction error")
+    variances = sum(second[u, i]-first[u, i]**2/bins[u]
+                    for u in bins for i in range(2))
+    require(0 <= variances <= 2*sum(losses)+F(4*mass, 25), "conditional variances")
+    print("PASS  5 by 5 ring disintegration, prediction losses and rounded bins")
+
+
 def main():
     check_algebra()
     check_spectra()
@@ -865,6 +1197,12 @@ def main():
     check_series()
     check_torus()
     check_near_critical_products()
+    check_columns_and_fusion()
+    check_basis()
+    check_shifts()
+    check_geometry()
+    check_endpoint_bins()
+    check_ring_law()
     print("PASS  All finite checks")
 
 

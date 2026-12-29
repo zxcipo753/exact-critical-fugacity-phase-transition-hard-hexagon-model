@@ -35,57 +35,94 @@
 \maketitle
 
 \begin{abstract}
-We prove that the hard-core lattice gas on the triangular lattice
-(the hard-hexagon model) has critical fugacity
-\(z_c=(11+5\sqrt5)/2\), with a unique infinite-volume DLR Gibbs
-measure, exponential decay of covariances and exponential mixing
-in total variation for every \(0\le z<z_c\), and exactly three
-periodic extremal DLR measures for every \(z>z_c\).
-Each of the three is extremal among all DLR measures, and their
-convex combinations exhaust the periodic DLR measures. Thus
-\(\inf\{z\ge0:|\mathcal G(z)|>1\}=z_c\), where \(\mathcal G(z)\)
-is the set of DLR measures. In the Rogers--Ramanujan parameter
-\(x\), Baxter's sublattice order parameter is
+We prove that the hard-hexagon model on the triangular lattice
+has a unique infinite-volume DLR Gibbs measure and exponential
+mixing for \(0\le z<z_c=(11+5\sqrt5)/2\). In a square of radius
+\(R\), the effect of the exterior on the joint law within radius
+\(\lfloor R/4\rfloor\) is exponentially small in total variation. For every
+finite \(z>z_c\) the full DLR simplex is
 \[
- A-B=\frac{Q(x)Q(x^5)}{Q(x^3)^2}>0,\qquad
- Q(x)=\prod_{n\ge1}(1-x^n).
+ \mathcal G(z)=\operatorname{conv}\{\mu_0,\mu_1,\mu_2\}.
 \]
-As \(z\downarrow z_c\), it is asymptotic to
-\(\frac{3}{\sqrt5}\bigl((z-z_c)/(5\sqrt5\,z_c)\bigr)^{1/9}\).
-We derive the spectral estimates and product formulas from finite
-transfer identities and use them to control Gibbs boundary conditions.
-We leave open uniqueness at \(z_c\) and the existence of nonperiodic
-extremal measures above \(z_c\).
+The vertices favor different color classes, and there are no
+nonperiodic extremal measures. We prove that every Gibbs measure
+is invariant under the index-three sublattice of color-preserving
+translations. This invariance holds also at \(z=z_c\), where
+uniqueness remains open. In the Rogers--Ramanujan
+parameter \(x\), Baxter's sublattice order parameter satisfies
+\[
+ A-B=\frac{Q(x)Q(x^5)}{Q(x^3)^2}
+ \sim \frac{3}{\sqrt5}
+ \left(\frac{z-z_c}{5\sqrt5\,z_c}\right)^{1/9}
+ \quad(z\downarrow z_c),
+\]
+where \(Q(x)=\prod_{n\ge1}(1-x^n)\).
 \end{abstract}
 
 \section*{Introduction}
 \addcontentsline{toc}{section}{Introduction}
 
-Baxter's exact solution of the hard-hexagon model~\cite{Baxter1980,Baxter1981}
-predicts both the critical fugacity and the sublattice order parameter. The issue is how to pass
-from the transfer spectrum and the corner calculation to DLR measures.
-For example, two boundary sectors can have the same limiting free energy
-per site while differing in every fixed neighborhood. Even a uniform
-bound \(q<1\) on the ratio of two successive spectral bands can lose
-a factor exponential in the circumference in a trace.
-
-Baxter and
-Pearce~\cite{Pearce} studied the correlation length and interface
-tension, and Joyce~\cite{Joyce} studied the modular functions of the
-model. Peled and Spinka~\cite[\S3.4.1]{PeledSpinka} discuss the
-justification problem. For sufficiently large activity the three-phase
-result also follows from high-density contour theory
-\cite[Theorem III and Theorem 1(ii) with \(D^2=3\)]{Mazel}.
-Our classification of periodic states covers the full interval \(z>z_c\).
-We assume none of Baxter's
-predicted thermodynamic or spectral formulas. The proof is independent
-of unrefereed work from 2025--2026.
+Baxter's solution of the hard-hexagon model~\cite{Baxter1980,Baxter1981}
+gives the critical fugacity \((11+5\sqrt5)/2\) and the order-parameter
+exponent \(1/9\). His corner transfer matrix calculation gives the
+sublattice densities and their difference~\cite[\S\S14.5--14.7]{BaxterBook}.
+Andrews~\cite{Andrews} studied the Rogers--Ramanujan type identities
+arising in that calculation, and Joyce~\cite{Joyce} developed the
+modular theory of the resulting functions.
+Baxter and Pearce~\cite{Pearce} derived exact functional equations
+for the row transfer eigenvalues at finite width. They rederived
+the partition function per site without the earlier analyticity
+assumptions and calculated the interfacial tension and correlation
+length. See also~\cite[\S14.8]{BaxterBook}.
 
 Let \(\mathcal G(z)\) be the set of infinite-volume
 Dobrushin--Lanford--Ruelle (DLR) Gibbs measures for independent sets
 of the triangular lattice at activity \(z\). A measure is periodic
 if it is invariant under a finite-index sublattice of translations.
-We write \(z_*=z_c=(11+5\sqrt5)/2\).
+The color of \((s,t)\) is \(s-t\bmod 3\). We write
+\[
+ z_*=z_c=\frac{11+5\sqrt5}{2},\qquad
+ \mathcal L=\{(s,t)\in\mathbb Z^2:s-t\equiv0\pmod3\}.
+\]
+
+How do these formulas determine which Gibbs measures occur on the
+plane? Peled and Spinka~\cite[\S3.4.1]{PeledSpinka} discuss the
+justification of the passage to the phase diagram. Two boundary
+conditions can give the same free energy per site and different
+local probabilities. Even a bound \(q<1\) on the ratio of successive
+spectral bands can lose an exponential factor in a trace, since the
+number of row configurations grows exponentially with the width.
+A further difficulty arises above the transition. Averaging a
+periodic state over its translates retains a positive fraction of
+that state. With infinitely many translates, averaging can lose all
+information about a particular interface near the origin. We will
+compare a boundary observation with its translate under the original
+law, before any spatial averaging.
+
+Heilmann and Praestgaard~\cite{Heilmann} proved a phase transition
+for this gas by a Peierls argument. For sufficiently large fugacity,
+Mazel, Stuhl and Suhov~\cite[Theorems III(i)--(ii) and 1(ii)]{Mazel}
+classify \emph{all} extremal Gibbs measures. In their notation the
+shortest allowed distance \(D=\sqrt3\) on the unit triangular
+lattice excludes precisely nearest neighbors. Since \(D/\sqrt3=1\),
+there is a single class of \(D^2=3\) translated periodic ground
+states. Each generates one extremal Gibbs measure and these
+exhaust the extreme points for \(z\ge u_0(D,\mathbb A_2)\), with
+an unspecified threshold. We prove this classification throughout
+the open interval \(z>z_c\). For comparison, explicit contour
+estimates for coexistence give three mutually singular laws for
+\(z\ge100\) in Bai~\cite{Bai} and for \(z\ge98\) in
+Ma~\cite{Ma}, who uses Bai's certificate.
+
+For smaller activities, strong spatial mixing on the triangular
+lattice has been reported up to \(1.433\) by Eriksson~\cite{Eriksson}
+and \(1.45\) by Hernandez~\cite{Hernandez}. Further finite
+calculations using triangle recursions report bounds of \(2.57\)
+and \(3.64\)~\cite{Qian,Triangle}. Our proof is independent of these
+calculations. Our subcritical estimate compares the joint laws in a
+central square for arbitrary exteriors of the full square. It leaves
+aside the stronger question of controlling the influence of just
+the disagreement set in the presence of common interior pins.
 
 \begin{maintheorem}
 \textup{(i)} For \(0\le z<z_c\) there is exactly one infinite-volume DLR
@@ -95,12 +132,18 @@ radius \(d\), changing an arbitrary admissible exterior changes
 the joint law in the central square of radius \(\lfloor d/4\rfloor\)
 by at most \(C(z)e^{-c(z)d}\) in total variation.
 
-\smallskip\noindent\textup{(ii)} For \(z>z_c\) there are exactly three periodic extremal DLR
-measures. Each is extremal even among all DLR measures.
-Every periodic DLR measure is a mixture of them. Each of the three favors one
-of the classes of \(s-t\bmod 3\). If the
-occupation probabilities on the preferred and the other two
-classes are \(A,B,B\), then
+\smallskip\noindent\textup{(ii)} For every finite \(z\ge z_c\), every
+\(\mu\in\mathcal G(z)\) is invariant under \(\mathcal L\).
+
+\smallskip\noindent\textup{(iii)} For every finite \(z>z_c\),
+\[
+ \mathcal G(z)=\operatorname{conv}\{\mu_0,\mu_1,\mu_2\},\qquad
+ \operatorname{Ext}\mathcal G(z)=\{\mu_0,\mu_1,\mu_2\}.
+\]
+The mixture coefficients are unique. Translation by \((a,b)\)
+sends \(\mu_j\) to \(\mu_{j+a-b}\), with subscripts modulo three.
+Under \(\mu_j\) the occupation probability is \(A\) on color
+\(j\) and \(B\) on each of the other two colors, with
 \[
         A-B=\frac{Q(x)Q(x^5)}{Q(x^3)^2}>0,\qquad
                 Q(x)=\prod_{n\ge1}(1-x^n).
@@ -122,9 +165,11 @@ In particular,
 \]
 \end{maintheorem}
 
-The theorem includes \(z=0\) on the lower side. It does not decide
-uniqueness at \(z=z_c\) or whether additional, nonperiodic extremal
-Gibbs states exist for \(z>z_c\).
+Thus \(|\operatorname{Ext}\mathcal G(z)|=3\) for \(z>z_c\).
+In particular no nonperiodic extremal DLR measure exists above
+the transition. At \(z=z_c\), invariance under \(\mathcal L\) leaves
+open whether the Gibbs measure is unique. The vanishing of
+\(A-B\) in the limit from above does not settle this question.
 
 \subsection*{Proof strategy}
 
@@ -164,8 +209,20 @@ one spin. Two unitary factorizations of a strip of faces force
 a spacing rule for these weights. Sections~\ref{sec:12}--\ref{sec:14} use this rule
 to separate the three sublattice probabilities from their mean.
 Sections~\ref{sec:15}--\ref{sec:16} construct the plane states, prove extremality
-and classify periodic states. Section~\ref{sec:18} specifies exactly
-which calculations are reproduced by the accompanying script.
+and classify the periodic states.
+
+The remaining step is to show that every state has the required
+periods. In~\S\ref{sec:18} we cut a square annulus into four long
+strips. Translating its middle boundary by \((1,1)\) adds a row
+on two sides and removes one on the other two. The five-step
+identity allows these changes even when a single test depends on
+all four sides. An entropy bound controls the endpoint weights
+without an invariance assumption. Two different extremal states
+could be distinguished with arbitrarily small error by tests on
+large boundaries. We show that such a distinction is impossible
+between a state and its translate. This argument needs no spectral
+gap at \(z_c\). Section~\ref{sec:19} gives a quantitative comparison
+in finite boxes. Section~\ref{sec:20} describes the finite checks.
 
 \section{Setup and the finite identities}\label{sec:1}
 
@@ -260,6 +317,11 @@ commutation. In particular the family commutes with its adjoints
 and has a common orthonormal eigenbasis.
 
 \subsection{A five-step identity}\label{sec:1.2}
+
+We derive the finite functional relation of Baxter and
+Pearce~\cite{Pearce} in the normalization of~\eqref{eq:2}
+(compare~\cite[(14.8.1)]{BaxterBook}). The identity term in
+\eqref{eq:4} will control the two boundary lines in~\S\ref{sec:3}.
 
 The map
 \[
@@ -907,10 +969,42 @@ For example on each inner side extend its two endpoints to the
 outer side by \(h\) steps parallel to one of the other sides.
 In barycentric lattice coordinates \((i,j,k)\) with sum \(l\),
 the strip adjoining \(i=h\) has \(0\le i\le h,\ j,k\ge h\).
-Extending parallel to constant \(j\) uses
-\(h\le j\le l-2h\), leaving the corner pieces of diameter \(O(h)\).
-The triangles of the pieces partition the unit triangles, with
-common vertices identified. Condition all words on cuts of length
+Extending at constant \(j\) uses \(h\le j\le l-2h\).
+Make the other two choices by cyclic permutation. At the corner
+\(i=j=0\) the remaining piece is \(0\le j\le h,\ 0\le i\le 2h-j\).
+Split it along \(i=h\) as shown below.
+
+\par\smallskip\noindent
+\begin{minipage}[c]{.43\linewidth}
+\centering\small
+\setlength{\unitlength}{1pt}%
+\begin{picture}(170,90)
+  \put(15,20){\line(1,0){128}}
+  \qbezier(15,20)(31,47.71)(47,75.42)
+  \put(47,75.42){\line(1,0){64}}
+  \qbezier(111,75.42)(127,47.71)(143,20)
+  \qbezier(79,20)(95,47.71)(111,75.42)
+  \put(79,84){\makebox(0,0){\(C_1\)}}
+  \put(141,51){\makebox(0,0){\(C_2\)}}
+  \put(82,50){\makebox(0,0){\(C_3\)}}
+  \put(15,10){\makebox(0,0){\(0\)}}
+  \put(79,10){\makebox(0,0){\(h\)}}
+  \put(143,10){\makebox(0,0){\(2h\)}}
+  \put(161,10){\makebox(0,0){\(i\)}}
+  \put(16,50){\makebox(0,0){\(i=0\)}}
+\end{picture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.54\linewidth}
+\small
+The words on \(C_1\) (\(j=h\)) and \(C_2\) (\(i+j=2h\))
+are the short ends of the two adjoining strips. The word
+on \(C_3\) (\(i=h\)) separates the rhombus from the small
+triangle. Each cut has \(h+1\) spins. The two outer portions
+on \(i=0\) and \(j=0\) have lengths \(h\) and \(2h\).
+\end{minipage}
+\par\smallskip\noindent
+Each unit triangle belongs to one piece, with shared vertices
+identified. Condition on all words along cuts of length
 \(O(h)\), and on the outer portions omitted from the three large
 parallelograms. There are \(\exp(O(h))\) choices.
 
@@ -1030,8 +1124,13 @@ observed row strings is at most
    \sum_{a,b}|(P^d-\Pi)_{ab}|(P^{N-d})_{ba}
    \le \|P^d-\Pi\|_{\rm HS}\|P^{N-d}\|_{\rm HS}.
 \]
-Here the unobserved rows are summed first. If the complementary
-length is macroscopic the last norm is bounded. After one replacement
+Here the unobserved rows in the gap are summed first. If the
+complementary length is macroscopic the last norm is bounded.
+For a short observed string, first include enough neighboring
+rows to span, say, a quarter of the shorter period. Both the
+enlarged string and its complementary gap then have macroscopic
+length. After replacing the gap, marginalize the extra rows,
+which cannot increase total variation. After one replacement
 the remaining product across a second gap has rank-one end data
 with norm at most 1, so the same estimate applies. With two gaps
 replaced the intervening strings are independent, each distributed
@@ -1139,15 +1238,24 @@ Even after a factor \(2^{N^2}\), the probability of at least
 expected count.
 \end{proof}
 
-It follows that the spatial average of any fixed local test over
-a square tending to infinity converges to its \(\nu\)-mean
-\emph{uniformly for laws that satisfy DLR inside that square only}.
-Otherwise take a subsequential limit of the averages of the
-translated laws. A diagonal subsequence on cylinder probabilities
-exists by compactness, and the vanishing boundary fraction gives
-translation invariance and the DLR equations in the limit.
-This assertion concerns spatial averages, and by itself says
-nothing about a particular central site.
+We need the following consequence for \emph{averages of expectations}.
+For a fixed local function \(g\), let \(g\circ\tau_v\) denote its
+translate to \(v\). As the side of a square \(V\) tends to infinity,
+\[
+ \sup_{\xi\ {\rm DLR\ in}\ V}
+ \left|\frac{1}{|V|}\sum_{v\in V}\xi(g\circ\tau_v)-\nu(g)\right|
+ \longrightarrow 0 .
+\]
+There is no restriction on the law outside \(V\). If the assertion
+failed, take a sequence of offending laws and average their translates
+over the corresponding squares. Compactness gives a subsequential
+limit on cylinder events. Translating the average by a fixed vector
+changes only a vanishing fraction of its terms. Likewise, for any
+fixed finite region, all but a vanishing fraction of the translates
+satisfy its DLR equation. The limit is therefore translation invariant
+and DLR, hence equals \(\nu\) by Lemma~\ref{thm:4}, a contradiction.
+The same proof works for rectangles with both sides tending to infinity.
+It gives no control at a prescribed site.
 
 \section{Joining separated boundary segments}\label{sec:7}
 
@@ -1190,9 +1298,13 @@ Group the row indices into residue classes \(J\) modulo \(d\).
 For each class the sum of the entropies of its rows exceeds the
 entropy of their joint law by \(o(1)\), uniformly in the class.
 Indeed the difference is the sum of mutual informations between
-each row and its predecessors. By~\eqref{eq:20} one can couple the conditional
-row to its marginal with mean error at most \(k^{-10}\), so each
-such information is at most \(h_2(k^{-10})+k^{-10}k\log2\).
+each row and its predecessors. Given the predecessors, maximally
+couple the next row \(X_j\) to a copy \(X'_j\) with its unconditional
+marginal. The copy is independent of the predecessors and the mean
+probability of disagreement is at most \(k^{-10}\) by~\eqref{eq:20}.
+Thus \(H(X_j)=H(X'_j\mid\text{predecessors})\) is at most
+\(H(X_j\mid\text{predecessors})+H(X'_j\mid X_j)\), giving the
+bound \(h_2(k^{-10})+k^{-10}k\log2\) on each mutual information.
 Conditional subadditivity now gives
 \[
  \sum_{j\in J} I(X_j;B)\le I((X_j)_{j\in J};B)+o(1)
@@ -1235,10 +1347,11 @@ unconditional \(P_j\) of~\eqref{eq:21} at the appropriate row offset, using
 arbitrary coupling of the complements. Different rows need not
 use a common coupling. The omitted fraction costs
 \(O(1/k+k/M)\). Average also over the \((k+1)^2\) placements
-of the grid. For fixed \(k\) the average of the local function
-\(\sum_j W(P_j^B,P_j)\) over the eligible lower corners tends
-uniformly to its \(\nu\)-mean, by Lemma~\ref{thm:4} and the spatial-average
-consequence (the proof is identical for fixed-aspect rectangles).
+of the grid. Each eligible lower corner occurs once. For fixed \(k\)
+the cost \(\sum_j W(P_j^B,P_j)\) is a bounded local function of
+the layer \(B\). Under each of the two laws the average of its
+expectations over these corners tends uniformly to its \(\nu\)-mean
+by the consequence of Lemma~\ref{thm:4} just proved.
 Divide by \((k+1)^2\), take \(M\to\infty\), then \(k\to\infty\),
 and use~\eqref{eq:21}. This proves~\eqref{eq:22} in both coordinate directions.
 
@@ -1315,11 +1428,12 @@ the polygon since all its edges are lattice edges.
 
 At the current common history, the conditional laws are DLR in
 the unused rectangle. By~\eqref{eq:22} some offset has middle-segment
-cost \(o(M)\), uniformly for fixed \(\eta\). Choose one by a
-fixed tie rule. Couple the whole interval using this coupling
+cost \(o(M)\), uniformly for fixed \(\eta\). Minimize the cost
+over the candidate offsets with a fixed tie rule. This uses only
+the two distributions computed from the common past, before seeing
+any candidate spins. Couple the whole interval using this coupling
 of middle words first and then filling its remaining sites,
-at additional cost \(O(\eta M+1)\). No margin spin needs to
-be inspected to choose the offset. By~\eqref{eq:24} the conditional
+at additional cost \(O(\eta M+1)\). By~\eqref{eq:24} the conditional
 relative entropy of this step is \(o(M)+O(\eta M+1)\).
 The runs total at most \(8R\) steps, with only \(O(M)\)
 additional cost from reserved parts. Choose \(\eta\) small and then
@@ -1328,18 +1442,23 @@ is at most \(\epsilon R/2\) for large \(R\). Each step has
 absolute log ratio \(O(M)\), and there are \(O(R/M+1)\)
 steps. The centered increments have exponential moments bounded
 by \(\exp(C t^2M^2)\) for \(|t|\le c/M\) by Taylor expansion.
-Iterating conditional expectations and using sufficiently small
-positive \(t\) proves the first part of~\eqref{eq:23}. On the complementary
+The chain rule writes the record log ratio as the sum of these
+step log ratios, since the next location is fixed by the past.
+Iterating the conditional moment bounds gives a tail at most
+\(\exp(-t\epsilon R/2+C't^2MR)\) for \(R\ge M\).
+Taking \(t>0\) with \(tM<\min(c,\epsilon/(4C'))\) proves
+the first part of~\eqref{eq:23}. On the complementary
 event the common mass is at least \(e^{-\epsilon R}\) times
 its \(P'\)-mass. This proves the second part.
 
-For a matching record the conditional law on the \emph{unconstrained}
-side of the polygon is the same for both measures if that side
-has common remaining boundary data and is governed by the same
-finite-volume specification. The record imposes no other
-conditions because the locations at each step were determined
-by earlier revealed values. We will apply this observation on
-either side, always to finite regions.
+For either law the event of any particular attainable record is
+exactly the cylinder event specifying the recorded spins. Indeed
+these values reproduce each successive choice of location, including
+the decision to stop. Thus a matching record leaves the same
+conditional law in any enclosed region governed by the finite
+specification with the same remaining boundary data. This argument
+uses a rule run on a single configuration. The joint exploration
+in~\S\ref{sec:17.3} requires a separate marginal argument.
 
 \section{From straight gaps to arbitrary Gibbs boundaries}\label{sec:8}
 
@@ -1387,8 +1506,17 @@ values of \(X\) of positive conditional probability give laws of
 For matching records the conditional exterior laws agree
 because, under the single reference law \(\nu\), the finite
 interior DLR kernel makes the inner data independent of the
-exterior given the completed polygon. This also holds with the
-adaptive choice, by the record observation above. No uniqueness
+exterior given the completed polygon. More explicitly, fix a
+pair of inner words and use the same rule for that pair. If
+\(H\) is a completed record including the pins \(B\), then
+for either inner word \(x\) and any event \(F\) on \(Y\),
+\[
+ \nu(X=x,F\mid H)=\gamma_H(X=x)\,\nu(F\mid H),
+\]
+where \(\gamma_H\) is the finite interior kernel. Indeed the
+event specifying \(H\) fixes just the polygon spins, as proved
+in~\S\ref{sec:7.2}. For records of positive mass under both
+conditionals one can divide by \(\gamma_H(X=x)>0\). No uniqueness
 of an exterior specification is being assumed.
 
 For completeness, a signed difference of laws on \((X,B)\)
@@ -1428,9 +1556,14 @@ pins yields, for all sufficiently large \(R\),
           \mu(E\mid B)\le e^{\epsilon R}\nu(E\mid B)
                                        +e^{-c_\epsilon R}.
 \end{equation}
-The interior law given the joining record agrees by DLR. Every
-admissible finite pin pattern has positive probability under
-both states, by emptying neighbors. Let
+Indeed, at a fixed pin word let \(p(h),q(h)\) be the two
+record probabilities. In both laws the conditional probability
+of \(E\) for record \(h\) is the same interior kernel value
+\(\gamma_h(E)\). Sum \(p(h)\gamma_h(E)\) first over
+\(p(h)\le e^{\epsilon R}q(h)\), then bound the remaining
+\(p\)-mass by~\eqref{eq:23}. Every admissible finite pin pattern
+has positive probability under both states by emptying neighbors.
+This proves~\eqref{eq:28} uniformly even for rare pin words. Let
 \(E'=\{\nu(E\mid B)>e^{-a/2}\}\). Equation~\eqref{eq:25} and the
 conditional-expectation formula for total variation imply
 \begin{equation}\label{eq:29}
@@ -1460,10 +1593,10 @@ We obtain events \(E_j\) in \(Q_{r_j}\) with
  \mu(E_j)\ge\Delta/4,\qquad \nu(E_j)\le e^{-a_j},\qquad
  a_j=2^j a,\qquad r_j\le r+C''a_j .
 \]
-Apply the unpinned version of~\eqref{eq:23} to a full polygon at
+Apply~\eqref{eq:23} without pins to a full polygon at
 \(s=R=3r_j\). Since it encloses \(Q_{r_j}\),
 \(\mu(E_j)\le e^{3\epsilon' r_j-a_j}+e^{-3c_{\epsilon'} r_j}\).
-Choose \(\epsilon'>0\) small compared with \(1/C''\), then
+Choose \(\epsilon'>0\) with \(3\epsilon'C''<1\), then
 let \(j\to\infty\). This contradicts the positive lower bound.
 Therefore \(\mu=\nu\). Correlation decay was proved in~\S\ref{sec:6.1}.
 \end{proof}
@@ -1502,6 +1635,8 @@ three of~\eqref{eq:31}, separated from the rest by at least
                  g(w)=\frac{c}{1+|\log w|}
 \end{equation}
 uniformly for \(0<w\le w_0<1/\sqrt{z_*}\) and all large \(n\).
+We fix \(w_0\) throughout the transport construction. Both \(c\)
+and the starting width may depend on \(w_0\).
 We verify the derivative assertion underlying this estimate.
 For the top three, \S\ref{sec:3} gives \(|\log |f||=O(e^{-c n})\) on the
 whole strip. For every eigenvalue, on \(\rho=2\)
@@ -1518,8 +1653,11 @@ gradient estimate.
 For every other eigenvalue, on the line \(\rho=15/8\)
 we have \(|f|\le q<1\) by~\S\ref{sec:3.3}. The entire collar between
 that line and \(\rho=2\) is zero-free by~\eqref{eq:6} and~\eqref{eq:8}.
-Subtracting the same harmonic extension as above
-and comparing with a linear function across the collar gives
+After subtracting the same harmonic extension, the difference
+is zero at \(\rho=2\) and at most \(-b\) at \(\rho=15/8\),
+for some uniform \(b>0\). The maximum principle on the cylinder
+bounds it above by \(-8b(2-\rho)\). Its outward derivative at
+2 is therefore at least \(8b\), giving
 \(\partial_\rho\log|f|(2)\ge c'>0\) for these eigenvalues.
 The common scalar normalization of \(f\) does not affect derivative
 differences. Since \(dr/dt=-C\) at 2, the corresponding gap in
@@ -1643,7 +1781,7 @@ This follows by differentiating the conjugation by
 \(U_E(t,s)U_D(s,0)\). In the Hamiltonian evolution only
 a bounded number of omitted terms meet the truncation interval,
 each at distance \(l-O(1)\) from the starting term. For
-\(|t|\le l/(2v)\), the exponential version of~\eqref{eq:35} gives error
+\(|t|\le l/(2v)\), the exponential bound from~\eqref{eq:35} gives error
 \(O((1+l)e^{-l/2})\). For larger \(|t|\), use twice the norm
 of the term. Integrating against \(|\mathfrak f(g(w)t)|\),
 the error in a truncated generator term is bounded by
@@ -1727,15 +1865,29 @@ is the sum of the omitted terms conjugated by \(U^{\rm sep}\).
 Before conjugation the terms meeting a cut or straddling it
 have summable norms with rapid tails about that cut. This follows
 by counting at most \(O(l+1)\) choices of the center at radius \(l\)
-per cut, using the interval supports of~\S\ref{sec:9.2}. After conjugation
-the same assertion holds by~\eqref{eq:35}, by restricting first to radius
-\(l/2\) and then conjugating only in radius \(l\). The error in
-the evolution is bounded by the integral of the generator error
-by unitarity. Thus truncation at radius \(l\) costs at most
-\(|D|C_p (1+l)^{-p}\) for every \(p\), when cut neighborhoods
-are disjoint and separated by more than \(4l\). For a single cut
-the same estimate compares the truncations with the infinite
-relative unitary. These assertions apply also when one further
+per cut, using the interval supports of~\S\ref{sec:9.2}.
+
+For a truncation distance \(l\), first keep only omitted terms
+of assigned radius \(r\le l/4\). If such a term meets a cut,
+its center is within \(r\) of the cut, so its \emph{whole}
+support lies within \(2r\le l/2\). Conjugate it using only
+the separated evolution in the radius-\(l\) neighborhood of
+that cut. The local approximation in~\S\ref{sec:9.2} now has
+buffer at least \(l/2\). Its factor \((1+|X|)^2\) is summable
+against the integrated term norms per cut, by the bounds on
+\(J_p\) for all \(p\). Terms with \(r>l/4\) already have rapid
+integrated tails before conjugation. Assign a term meeting
+several cuts to just one of them. By unitarity the resulting
+error in \(W_D\) is at most the integrated generator error,
+hence at most \(|D|C_p(1+l)^{-p}\) for every \(p\).
+
+For fixed \(D,l\) the truncated operator stabilizes as the
+volume grows, proving the norm limit. When cuts are more than
+\(4l\) apart the retained generators at distinct cuts have
+disjoint supports and commute even at different times. The
+truncated evolution then factors into the product of the
+single-cut truncations with the same error bound.
+These assertions apply also when one further
 site is removed from an already separated interval. We use
 truncations by whole terms and evolutions so they are themselves
 real orthogonal and preserve legality. This construction avoids
@@ -1772,11 +1924,29 @@ the expansion
        L_{j,h}\otimes|b_h,a_i\rangle\otimes R_{j+1,i},
  \quad b_h=\text{spin at }j,\quad a_i=\text{spin at }j+1.
 \end{equation}
-In this formula indices \(i\) are from \(j+1\) and \(h\) from
-\(j\). To obtain it from either single cut, remove the evolution
-at the other site on its side only. The resulting isometries
-act on the right vectors of the first cut or the left vectors
-of the second. Thus~\eqref{eq:38} belongs to both required spans, and
+Here \(i\) indexes the cut at \(j+1\) and \(h\) the cut at \(j\).
+To see why the two decompositions are compatible, write \(U_D\)
+for the evolution separated at \(D\). In finite volume,
+\[
+ W_{\{j,j+1\}}W_{\{j\}}^*=U_{\{j,j+1\}}^* U_{\{j\}} .
+\]
+The full evolution cancels. On the line the evolution left of
+\(j\) cancels as well, so this change acts only to the right of
+\(j\). Equivalently, take the norm limit of the localized
+relative changes above. Starting instead at \(j+1\) gives a
+change acting only to its left. Denote the resulting right
+and left vectors by \(\widehat R_{j,h}\) and
+\(\widehat L_{j+1,i}\).
+
+Let \(P_L\) project onto the closed span of
+\(L_{j,h}\otimes|b_h\rangle\) on sites up to \(j\), and
+\(P_R\) onto that of \(|a_i\rangle\otimes R_{j+1,i}\) on
+the remaining sites. Each family is orthonormal because its
+spin is included. By the two changes of representation the
+two-cut vector is fixed by both \(P_L\otimes I\) and
+\(I\otimes P_R\). Their product projects onto the tensor
+product of the two spans, proving~\eqref{eq:38}. Taking partial
+inner products in turn gives
 \begin{equation}\label{eq:39}
  \begin{aligned}
  m_{ih}&=d_{j,h}\langle a_i,R_{j+1,i}\mid
@@ -1784,11 +1954,9 @@ of the second. Thus~\eqref{eq:38} belongs to both required spans, and
        &=d_{j+1,i}\langle\widehat L_{j+1,i}\mid L_{j,h},b_h\rangle .
  \end{aligned}
 \end{equation}
-The hats indicate removal of the additional site. The isometries
-here follow by taking the norm limits of the relative unitaries
-just described. The changes of representation satisfy the
-corresponding identities already in each finite volume.
-In particular \(\sum |m_{ih}|^2=1\).
+In particular \(\sum_{i,h}|m_{ih}|^2=1\) by Parseval. No
+orthogonality of the half-chain vectors across different spin
+values is needed.
 
 \section{Two unitary boundaries of the strip}\label{sec:10}
 
@@ -1888,10 +2056,14 @@ Use the truncated single-cut \(W\)'s of radius \(\lfloor m/10\rfloor\)
 in~\S\ref{sec:9.3} and then the evolution within each open interval.
 The norm error is rapid in \(m\) times \(k\). In each truncated
 conditional Schmidt decomposition discard values below \(e^{-2m}\)
-and renormalize the total sum of squares to 1. This adds only
-an exponentially small error per cut since there are at most
-\(2^{1+\lfloor m/10\rfloor}\) labels. The retained values are
-in \([e^{-2m},1]\).
+and renormalize the total sum of squares to 1. There are at most
+\(2^{1+\lfloor m/10\rfloor}\) labels, so the discarded squared
+mass per cut is at most \(2^{1+\lfloor m/10\rfloor}e^{-4m}\).
+The retained values are in \([e^{-2m},1]\). The truncated
+cut data and the evolution inside a single interval depend on
+\(m\) but are the same for every \(k\ge3\). For each fixed
+polynomial bound on \(k\), summing the errors over all \(k\)
+cuts therefore still gives rapid decay in \(m\).
 
 Use the input phase \(p\) and output phase \(p-1\). Thus in the
 same background the input cut is at \(j\), the output cut at
@@ -1952,21 +2124,27 @@ trace norms over \(b\) is at most
 \(\|UV\|_1\le\|U\|_{\rm HS}\|V\|_{\rm HS}\), which is
 Cauchy--Schwarz after a polar decomposition. The other sum is
 bounded identically. At \(\rho=1/2\) interchange the fixed ends and
-use the other unitary. Vertical translates act by unitary
+use the other unitary, fixing \(a_i,b_l\) with weights
+\(r_i s_l\). Vertical translates by \(iL\) act by unitary
 diagonal conjugation, so interpolation gives the first assertion.
 At the midpoint the squared weights are \(r_i r_{k'}s_h s_l\).
 Within a fixed set of four endpoint spins, the matrix
 \(|A|^2\) oriented from \((h,l)\) to \((i,k')\) is doubly
 substochastic, since the unweighted map is a contraction.
-Cauchy--Schwarz with the two unit-bounded vectors of products
-of Schmidt values gives at most 1 for the squared-norm
-contribution. There are at most 16 endpoint choices.
+Indeed, if \(P\) denotes this nonnegative matrix, then
+\(\|P\|_{2\to2}\le\sqrt{\|P\|_{1\to1}\|P\|_{\infty\to\infty}}\le1\).
+The contribution to the squared Hilbert--Schmidt norm is the
+pairing of \(P\) with the two vectors \((r_i r_{k'})\) and
+\((s_h s_l)\), each of Euclidean norm at most one. There are
+at most 16 endpoint choices.
 
 \subsection{From the middle back to the shift}\label{sec:11.2}
 
 It follows that \(1-\|E(t_c)\|\) is rapid in \(m\). Indeed
 \(|\operatorname{tr}E^k|\le16\|E\|^{k-2}\) there, and in~\eqref{eq:44}
-we may choose any fixed power of \(m\) for \(k\). Choose unit
+we may choose any fixed power of \(m\) for \(k\). For example,
+\(k=m^6\) gives \(\|E(t_c)\|^{k-2}\ge1/32\) for large \(m\),
+so \(1-\|E(t_c)\|=O(m^{-6})\). Choose unit
 arrays \(\alpha_m,\beta_m\) with
 \(\langle\alpha_m,E(t_c)\beta_m\rangle=\|E(t_c)\|\).
 Then
@@ -1989,7 +2167,10 @@ pair of spectator bits. The extra real powers in~\eqref{eq:43} change
 the trace-norm bound by at most a fixed factor since the logarithms
 of all retained values are bounded by \(2m\) in magnitude.
 Cauchy's derivative estimate on disks of radius \(1/m\) now
-suffices. This proves~\eqref{eq:46}.
+gives an error \(O_z(m^{-2})\) over the last segment.
+For the scalar pairing \(u\), \(|1-u|^2\le2(1-\operatorname{Re}u)\)
+by~\eqref{eq:45}. This proves~\eqref{eq:46} for the same two arrays
+at both points, with \(z\) fixed throughout.
 
 At 2 the physical map simply identifies top sites \(0,\ldots,m-1\)
 with bottom sites \(1,\ldots,m\). In particular \(E(2)\)
@@ -2018,11 +2199,35 @@ weights \(s_h r_{k'}\) gives vectors
     u_{ih}=s_h\langle a_i,R_i\mid\widehat R_h\rangle,\qquad
     v_{k'l}=r_{k'}\langle\widehat L_{k'}\mid L_l,b_l\rangle
 \]
-with the truncated vectors and endpoint operations. The
-operator-norm error after reshaping and weighting remains
-rapid, by exactly the trace-norm argument for the first edge
-of~\eqref{eq:45}. Both arrays have Euclidean norm at most one, by
-orthogonality with each explicit spin included.
+with the truncated vectors and endpoint operations.
+
+Here the change in the pairing of indices requires care, since
+the number of labels can grow exponentially. For fixed
+\(b_h=b,\ a_{k'}=c\), both maps from labels to the aligned
+physical vectors are isometries, with the variable endpoint spin
+included. Thus the error \(D_{bc}\) in the overlap, as a matrix
+from \((h,l)\) to \((i,k')\), is rapid in operator norm. Define
+\[
+ \mathcal R_{s,r}(D)_{ih,k'l}
+   =s_h r_{k'}(D_{b_h a_{k'}})_{(i,k'),(h,l)} .
+\]
+For unit test arrays \(\alpha,\beta\), the trace duality
+calculation in~\eqref{eq:45} gives
+\[
+ \begin{aligned}
+ |\langle\alpha,\mathcal R_{s,r}(D)\beta\rangle|
+ &\le \sum_{b,c}\|D_{bc}\|\,
+       \|\overline\alpha_{:,b}\operatorname{diag}(s_b)\|_1
+       \|\operatorname{diag}(r_c)\beta_{c,:}\|_1\\
+ &\le \max_{b,c}\|D_{bc}\| .
+ \end{aligned}
+\]
+Hence \(\|\mathcal R_{s,r}(D)\|\le\max_{b,c}\|D_{bc}\|\)
+and \(E(2)=uv^*+o(1)\) in operator norm. An entrywise error
+estimate would not give this conclusion. Bessel's inequality
+with the explicit spins gives \(\sum_i|u_{ih}|^2\le s_h^2\)
+and \(\sum_l|v_{k'l}|^2\le r_{k'}^2\), so both arrays have
+Euclidean norm at most one.
 
 For passage to the limit, choose a subsequence of the sorted
 singular systems converging on every positive singular subspace.
@@ -2033,47 +2238,70 @@ converge by the spectral projection formula, or the min-max
 principle and compactness. Choose simultaneous left and right
 vectors via the singular vector equations. The truncated relative
 operators at the ends converge in norm. Hence each entry with
-positive limiting labels converges to~\eqref{eq:39}. That array already
-has norm one, proving convergence of both arrays in squared-sum
-norm, with zero padding for omitted labels. This proves the
-factorization assertion also in case of multiplicities.
+positive limiting labels converges to~\eqref{eq:39}. Write
+\(\mathbf m=(m_{ih})\), padding all arrays by zeros on absent
+labels. For any \(\epsilon>0\), finitely many positive label
+pairs carry more than \(1-\epsilon\) of the squared norm of
+\(\mathbf m\). For large \(m\) these pairs carry more than
+\(1-2\epsilon\) for each of \(u,v\), leaving squared norm
+at most \(2\epsilon\) elsewhere. Thus both converge in
+\(\ell^2\) to \(\mathbf m\), even in the presence of
+multiplicities.
 
 Now \(E(2+iL)=D_m E(2)D_m^{-1}\), where
 \[
              (D_m)_{ih,ih}=\gamma^{a_i-b_h}
                          (s_h/r_i)^{2i_{\rm im}L/3}.
 \]
-By~\eqref{eq:46}, the same pair of unit vectors asymptotically attains
-equality for both rank-one limits. Cauchy--Schwarz equality thus
-implies that the array in~\eqref{eq:38} is an eigenvector of the limiting
-diagonal unitary on its support. More explicitly,
+Let \(D\) be the limiting diagonal on pairs of positive labels.
+On the finite sets just used the phases converge, and on their
+complements unitarity preserves the tail bounds. No limit of a
+phase at a zero singular value is needed. The two operator-norm
+limits along the subsequence are therefore
+\(\mathbf m\mathbf m^*\) and \((D\mathbf m)(D\mathbf m)^*\).
+By~\eqref{eq:46} the product
+\(|\langle\alpha_m,\mathbf m\rangle|\,|\langle\mathbf m,\beta_m\rangle|\)
+tends to one, and likewise with \(D\mathbf m\) in place of
+\(\mathbf m\). Each factor is at most one. Thus the distances
+from \(\alpha_m\) to the lines spanned by \(\mathbf m\) and
+\(D\mathbf m\) both tend to zero, forcing
+\(|\langle\mathbf m,D\mathbf m\rangle|=1\). Equality in
+Cauchy--Schwarz gives one phase on the entire support, namely
 \begin{equation}\label{eq:47}
  \gamma^{a_i}d_{j+1,i}^{-2i_{\rm im}L/3}
    =c_j\,\gamma^{b_h}d_{j,h}^{-2i_{\rm im}L/3}
                   \quad\text{whenever }m_{ih}\ne0,
 \end{equation}
-with a common unit scalar \(c_j\). Convergence of the diagonal
-action on the array follows by retaining finitely many positive
-labels, then using its unit norm. Rotations within equal singular
+with a common unit scalar \(c_j\). Rotations within equal singular
 values at fixed spin do not affect~\eqref{eq:47}.
 
 \subsection{The phase in \texorpdfstring{\eqref{eq:47}}{(47)} is constant at each cut}\label{sec:11.3}
 
-In the separated one-cut representation multiply each term of
+Equation~\eqref{eq:47} compares only pairs with \(m_{ih}\ne0\).
+We must also compare labels in different components of this
+support. In the separated one-cut representation multiply each term of
 \eqref{eq:37} by \(\gamma^{a_i}d_{j,i}^{-2i_{\rm im}L/3}\).
 Map this vector back to the fixed perfect-background Hilbert
 space by \(W_{\{j\}}^*\), obtaining a unit vector \(v_j\).
-In the two-cut representation the modified vectors at \(j\)
-and \(j+1\) differ by \(c_j\) by~\eqref{eq:38}--\eqref{eq:39} and~\eqref{eq:47}.
+After application of \(W_{\{j,j+1\}}\), the coefficients of
+\(v_j\) and \(v_{j+1}\) are \(m_{ih}\) times the multipliers
+at \(h\) and \(i\), respectively, by~\eqref{eq:39}. Thus
+\eqref{eq:47} gives \(v_{j+1}=c_j v_j\).
 Consequently all \(v_j\) span one line. Translation by three
 takes \(v_j\) to \(v_{j+3}\), since the multiplier on degenerate
 subspaces is basis independent. On the perfect-background
 Hilbert space the only eigenvectors of that translation are
 multiples of the background since every other finite perturbation
 has an infinite orbit and a square-summable eigenvector must
-vanish on it. Therefore the multiplier is constant across
-all labels at the same cut. Taking arguments and using the
-value of \(\gamma\) proves~\eqref{eq:42}.\qed
+vanish on it. Applying \(W_{\{j\}}\) again and comparing
+coefficients in~\eqref{eq:37} shows that the multiplier is constant
+across all labels at the same cut. Taking arguments gives
+\[
+ \log\frac{d_{j,i}^2}{d_{j,h}^2}
+ \equiv (a_i-a_h)\left(\frac{12\pi}{5L}-\log F\right)
+                     \pmod{(6\pi/L)\mathbb Z}.
+\]
+Since \(\log x=-2\pi/L\), exponentiation gives~\eqref{eq:42}.\qed
 
 \section{Occupation probabilities as functions of the nome}\label{sec:12}
 
@@ -2165,13 +2393,15 @@ such that
 \begin{equation}\label{eq:51}
                  \frac{P_0}{1-P_0}=S_0 R_{P_0}(x^3).
 \end{equation}
-In fact at the corresponding cut take the largest squared
+First fix \(0<x_0<1\) and work on \(0<x\le x_0\), using
+one filter in~\eqref{eq:34} with \(w_0=z(x_0)^{-1/2}\).
+At the corresponding cut take the largest squared
 Schmidt value \(M_a\) within each spin \(a\). Both are positive.
 By~\eqref{eq:42} every other positive squared value in that spin is
 \(M_a x^{3l}\) for an integer \(l\ge0\), and
 \(M_1/M_0=S_0 x^{3h}\) for some integer \(h\).
 The integer \(h\) and the multiplicities \(n_{a,l}\) of each
-level are locally constant in \(0<x<1\), hence constant.
+level are locally constant on this interval, hence constant.
 For \(h\) use continuity and take logarithms. For a fixed
 level use the positive distance to its neighboring levels,
 and continuity of the sorted lists in~\S\ref{sec:9.3}. In a neighborhood
@@ -2182,9 +2412,26 @@ missing levels. Thus
        R_{P_0}(X)=X^h\frac{\sum_{l\ge0}n_{1,l}X^l}
                                  {\sum_{l\ge0}n_{0,l}X^l}.
 \]
-The series converge for every \(0<X<1\) by normalization
-at \(x=X^{1/3}\), proving the claim. We will not need to
-compute any of the multiplicities.
+Both series converge for \(0<X\le x_0^3\) by normalization
+at \(x=X^{1/3}\), so this quotient is meromorphic for
+\(|X|<x_0^3\).
+
+To compare two choices of \(x_0\), take \(n\) large enough
+for both on their common interval. The transports \(U_n\)
+and \(\widetilde U_n\) carry the perfect-row space onto the
+same spectral subspace. Thus \(U_n^*\widetilde U_n\) restricts
+to a continuous orthogonal transformation of the perfect-row
+space commuting with its three-cycle and reflection. These
+generate all permutations of the three rows. A commuting matrix
+has constant diagonal and constant off-diagonal entries, hence
+acts by a scalar on the constant line and by a scalar on its
+orthogonal plane. Both scalars are signs, equal to \(+1\) at
+\(w=0\) and therefore throughout the overlap. The transported
+rows agree, so their limiting occupations agree. By~\eqref{eq:51}
+the quotients coincide on the common positive radius, and hence
+on the common disk by the identity theorem. Letting \(x_0\)
+increase to one proves the claim without a uniform gap up to
+criticality or a computation of the multiplicities.
 
 \section{Two product identities}\label{sec:13}
 
@@ -2412,6 +2659,11 @@ in~\eqref{eq:48}. This proves~\eqref{eq:52}. The accompanying script includes
 this calculation as well.
 
 \section{Identification of the order parameter}\label{sec:14}
+
+We now recover Baxter's sublattice densities and order
+parameter~\cite[\S\S14.5, 14.7]{BaxterBook} from the mean and the
+spacing of the cut weights. Section~\ref{sec:15} identifies these
+row probabilities with the one-site probabilities in the plane phases.
 
 \begin{theorem}\label{thm:7}
 The two row occupation probabilities are
@@ -2682,21 +2934,27 @@ absolute conditional deviation
              \mathbb E_{\mu_j}|\mu_j(E\mid Y)-\mu_j(E)|
                     \ \ge\ \alpha|\sigma(E)-\mu_j(E)|
 \]
-follows from the common finite specification. This uniform
-lower bound for the unshifted event in all such squares
-translates, by periodicity of \(\mu_j\), to the same bound
-for every indicated translate inside one square. It gives
-a strictly positive lower bound on each mutual information
-by the variation inequality of~\S\ref{sec:7} and Jensen. This contradicts
+follows from the common finite specification. Indeed, integrate
+the absolute deviation over the \(\alpha\sigma\) part alone
+and move the absolute value outside the integral. For a translate
+by \(v=(s,t)\) inside a given square, first apply the inequality
+to the unshifted event in the square shifted by \(-v\). Translate
+back using only periodicity of \(\mu_j\). No invariance of
+\(\sigma\) is required. The variation inequality of~\S\ref{sec:7}
+and Jensen now give
+\[
+ I(X_{s,t};Y)\ge 2\alpha^2|\sigma(E)-\mu_j(E)|^2 .
+\]
+This contradicts
 \eqref{eq:61}, since the number of those translates is of order \(k^2\).
 Consequently \(\sigma=\mu_j\) on all local events. This proves
 extremality and completes Theorem~\ref{thm:8}.\qed
 
-\section{Exhaustion of the periodic phases}\label{sec:16}
+\section{Classification of periodic Gibbs measures}\label{sec:16}
 
-We give the additional classification for periodic DLR measures.
-Here periodic means invariant under a finite-index sublattice of
-translations.
+We first classify laws invariant under some finite-index sublattice.
+Section~\ref{sec:18} will establish the required invariance for an
+arbitrary Gibbs measure.
 
 \begin{theorem}\label{thm:9}
 For \(z>z_*\), every periodic DLR law is a convex
@@ -2786,12 +3044,17 @@ parameter \(N\) a multiple of three in the lower bound there.
 It gives the asserted uniqueness under all translations.
 The finite average of translates of any periodic DLR law
 \(\sigma\) over its period quotient is therefore \(\nu\).
+If the quotient has size \(d\), its identity term gives
+\(\sigma\le d\nu\). Thus every label of positive \(\sigma\)-mass
+retains a positive contribution from \(\sigma\) after conditioning.
 Condition this finite convex decomposition of \(\nu\) on
 each event \(J=j\) of~\S\ref{sec:15.2}. All positive-weight conditional
 terms are DLR since the event is measurable off finite sets.
 By Theorem~\ref{thm:8} each such term equals \(\mu_j\). Applying this
 to the identity translate gives
 \(\sigma=\sum_j \sigma(J=j)\mu_j\), as claimed.
+For an infinite translation orbit a limiting spatial average
+need not retain any positive weight on the original measure.
 \end{proof}
 
 \section{A uniform finite-volume bound below the threshold}\label{sec:17}
@@ -2892,8 +3155,13 @@ Only the finite DLR equations within \(A_S\) are needed since
 the paths remain in the free band and the interior law given
 each recorded polygon is common. Stop at the first \(J\) with
 \(a_J\ge\kappa S\), where \(0<\kappa<1/[16(3D_1+5)]\).
-Then \(a_J<2\kappa S\) and \(t_J<S/2\), since
-\(\sum_{j<J}a_j<a_J\). All required bands fit. Choosing
+Then \(a_J<2\kappa S\) and
+\[
+ t_J\le S/4+(3D_1+5)\sum_{j<J}a_j
+     < S/4+2(3D_1+5)\kappa S < S/2 .
+\]
+Since \(R_j\le(t_{j+1}-t_j)/3\), the bands of half-width
+\(R_j/2\) about \(\partial A_{t_{j+1}}\) lie in \(A_S\). Choosing
 \(B_1\) so that \(B_1\eta_1>p+1\) makes the total loss
 \(O(S^{-p})\). By~\eqref{eq:63} with \(\alpha=\kappa/2\), and the
 common conditional inside the record,
@@ -2901,7 +3169,7 @@ common conditional inside the record,
 Hence \(\xi(E_0)=O(S^{-p})\). The common DLR law given
 \(\partial A_{t_0}\) now gives~\eqref{eq:62}.
 
-For \(b=1\), use the adaptive version of~\eqref{eq:63}. Apply the
+For \(b=1\), use an adaptive circuit in~\eqref{eq:63}. Apply the
 unpinned construction of~\S\ref{sec:7.2} to the boundary at
 \(\lfloor 3S/4\rfloor\). It has length at most \(C S\),
 with at least \(S/5\) room on each side for large \(S\).
@@ -2960,21 +3228,41 @@ probability at least
                    \exp(-C(1+\log m)^\beta),\qquad
                       \log 2/\log 3<\beta<1.
 \end{equation}
-Here \(\beta\) may be fixed once. We require the endpoint
-faces to be common also at their immediate neighboring
-sites along the faces, so the admissible gap words have
-common support.
+Here \(\beta\) may be fixed once. The observations on the two
+faces include the immediate neighbors along the faces of the
+two endpoints of the crossing.
 
-To prove~\eqref{eq:64}, bound the relative entropy for the two word
-laws by the chain rule. In a subrun of length \(l\) first
+\begingroup\interlinepenalty=10000
+For any bounded initial gap length, both laws assign the
+all-vacant word probability at least \((1+z)^{-m}\) by successive
+vacancy conditionals. Increase \(C\) in~\eqref{eq:64} to cover
+these lengths. For the entropy argument take initial \(m\ge2\)
+with every adjacent site either free in the corridor or commonly
+prescribed. In recursive subruns, additional exposed sites belong
+to the common history.\par\endgroup
+
+For example, when the gap consists of the origin, compare the
+vacant exterior with one occupied only at \((0,1)\), keeping
+the faces at first coordinates \(-1\) and \(1\) vacant.
+The occupation probabilities are \(z/(1+z)\) and zero, so the
+relative entropy in this order is infinite. For larger initial gaps,
+clearing free neighbors as in~\S\ref{sec:7.2} gives common support
+at every step, even when a terminal subrun has just one site.
+We may therefore use the chain rule for relative entropy.
+In a subrun of length \(l\) above a fixed large cutoff first
 expose its middle, leaving \(\lceil l^{1/3}\rceil\) sites at
 either end. The middle has a free buffer of at least
 \(\lfloor l^{1/3}/2\rfloor\) at any common history.
-By \(\mathcal P(3)\) its variation distance is \(O(l^{-2})\).
-Its relative entropy is then \(O(1)\) by~\eqref{eq:24}, since the
+Indeed, observations along the gap lie beyond the two ends and
+the original transverse clearance is at least \(m\ge l\).
+The middle has length at most a constant times the cube of
+the buffer width. Applying \(\mathcal P(3)\) to each law gives
+variation distance \(O(l^{-2})\) between the two middle laws.
+Their relative entropy is \(O(l^{-1})\) by~\eqref{eq:24}, since the
 expected Hamming cost of a maximal agreement coupling is at
-most \(l\) times the variation distance. Apply the rule to
-the two ends down to a fixed large cutoff, using~\eqref{eq:24} there.
+most \(l\) times the variation distance. Recurse on the two
+ends in order, conditioning the second on the first as well
+as on the middle. Below the cutoff use~\eqref{eq:24} directly.
 Thus the entropy is at most \(C(1+\log m)^\beta\).
 Indeed the recursion \(D_l\le C_1+2D_{\lceil l^{1/3}\rceil}\)
 for an upper bound closes by induction since \(2/3^\beta<1\).
@@ -3017,32 +3305,55 @@ one and has not yet been examined, examine it as follows.
   separated by \(3m\). Try them \emph{in order from the reached
   cell toward the unreached cell}, stopping at the first
   entirely matching word. There are at least \(c m\) possible
-  trials. Each gap has the buffer in~\S\ref{sec:17.2}, including after
-  all earlier trials. Crossing strips for different edges
-  stay apart by at least \(a/2\) outside the vertex squares.
+  trials. Each gap has the buffer in~\S\ref{sec:17.2}. The
+  endpoints lie at least \(a/2\) from the corners of matched
+  faces, previous trials on this edge are at least \(3m\) away,
+  and strips for different edges stay apart by at least \(a/2\)
+  outside the vertex squares. Even if previous trials disagree,
+  every neighbor of this gap is free or commonly prescribed.
   Conditional on the history, the probability all trials
   fail is at most
 \[
              \big[1-\exp(-C(1+\log m)^\beta)\big]^{c m}
                         \le\epsilon
 \]
-  for \(m\) sufficiently large. Count this as a crossing
+  for \(m\) sufficiently large. This follows by multiplying
+  successive conditional bounds since
+  \(m\exp(-C(1+\log m)^\beta)\to\infty\). Count this as a crossing
   failure. An edge with a matching crossing succeeds.
 \item On a failed edge reach the cell on the other side. Continue
   until there is no unexamined edge separating the two sets.
 \end{itemize}
 
-Use a deterministic rule on the joint history for choosing
-the next available edge. At every step couple the two current
-marginals given each law's own recorded values at the chosen
-locations, with maximal agreement. After recording the step
-use the two respective conditionals. This procedure preserves
-both laws by the marginal property of the next coupling. For any
-test of one configuration, its expectation conditional on its
-own current restrictions is a martingale in the joint record. On completion sample the remaining
-conditionals with any coupling satisfying the requirements below.
-This argument allows the set of locations to depend on the
-joint history.
+Use a deterministic rule on the joint history to choose the next
+available edge. At each square or crossing trial, maximally couple
+the next two word laws, each computed from that law's own recorded
+values. We verify that this procedure preserves both marginals.
+The choice of locations can depend on both configurations, so a
+joint history need not be a cylinder event for either marginal.
+
+Fix a bounded test \(f\) of the first configuration. For each
+history \(h\), let \(C_h\) be the cylinder specifying all recorded
+values of that configuration. Put \(M(h)=\xi(f\mid C_h)\) under
+the original law. For a nonterminal \(h\) the next site set
+\(S=S(h)\) is fixed. Write \(K_h(u,v)\) for the joint kernel
+of the next two words and \(h(u,v)\) for the extended history.
+By its first marginal,
+\[
+ \begin{aligned}
+ \sum_{u,v} K_h(u,v) M(h(u,v))
+ &=\sum_u \xi(\omega_S=u\mid C_h)
+                \,\xi(f\mid C_h,\omega_S=u)\\
+ &=M(h).
+ \end{aligned}
+\]
+Only positive-mass terms are needed. Thus \(M\) is a martingale
+on joint histories, starting at \(\xi(f)\). There are finitely
+many possible tests and none is repeated. At termination use a
+coupling of the remaining cylinder conditionals as described
+below. The first conditional expectation is then \(M(h)\), so
+averaging recovers \(\xi(f)\). The same calculation gives the
+second marginal \(\zeta\).
 
 The probability of a reached cell intersecting \(Q_{\lfloor d/4\rfloor}\)
 is at most \(C e^{-c d}\). Indeed there must be a simple path
@@ -3051,10 +3362,14 @@ from such a cell to the outside. For a fixed path at least
 \(l/4\) distinct failures occurred among its crossing tests
 and its incident vertex tests, since one vertex accounts for
 at most four edges. There are at most \(3l\) candidate tests.
-For any fixed set of \(k\) tests, the probability all are
-performed and fail is at most \(\epsilon^k\), by stopping
-at successive tests of that set and using the conditional
-bounds, regardless of their order. Sum
+Count the entire family of trials on an edge as one crossing
+test. For any fixed set of \(k\) tests, stop just before the
+next member of this set is performed. Given the history there,
+the probability of its failure is at most \(\epsilon\).
+If there is no next member, the event that all \(k\) occur
+and fail is impossible unless all have already occurred.
+Iteration bounds this event by \(\epsilon^k\) without summing
+over orders. Sum
 \(2^{3l}\epsilon^{l/4}\) over at most \(4^l\) paths per
 starting cell, and over \(O((1+d)^2)\) starting cells.
 Choose \(m\) to give \(32\epsilon^{1/4}<1\).
@@ -3106,24 +3421,793 @@ This is a coupling of the two target laws with failure
 probability at most \(C e^{-cd}\). Enlarging \(C\) for bounded
 \(d\) proves Theorem~\ref{thm:10}.\qed
 
+\section{Periods of arbitrary Gibbs measures}\label{sec:18}
+
+To apply the averaging argument of~\S\ref{sec:16} we need a
+finite translation orbit. We will prove that every Gibbs measure
+has two prescribed periods. Write \(S_t=\partial Q_t\) and
+\(d=(1,1)\). If an extreme measure and its translate were different,
+the spins on \(S_t\) would distinguish the two with error tending to
+zero. We will find arbitrarily large \(t\) for which the two laws of
+the \emph{entire} boundary have a common part of mass bounded away
+from zero.
+
+\begin{theorem}\label{thm:period}
+For every finite \(z\ge z_c\), each DLR law is invariant under
+\(\mathcal L\). For \(z>z_c\), each has a unique representation
+\[
+           \mu=\sum_{j=0}^2 p_j\mu_j,\qquad
+           p_j\ge0,\qquad \sum_{j=0}^2p_j=1,
+\]
+where the \(\mu_j\) are the states of Theorem~\ref{thm:8}.
+\end{theorem}
+
+To compare the two boundaries we place one halfway across an
+annulus of fixed thickness. On the top side, translation by
+\(d\) changes the depth of the test from \(m\) to \(m+1\)
+and shifts its transverse index by one. On the bottom side the
+depth changes to \(m-1\). We first show how to make either
+change in a cyclic strip while preserving convergence of a
+nonnegative matrix element to zero. The endpoint weights of a
+general Gibbs law need not have bounded norms. We will handle
+them by restricting the comparison to a set of endpoint pairs
+of uniformly positive probability.
+
+\subsection{The strip normalization at criticality}\label{sec:18.1}
+
+Fix a finite \(z\ge z_c\). Take \(n\) through multiples of three.
+Here \(R\) is the cyclic shift of~\S\ref{sec:1}, \(p=\sqrt z\),
+and we use the bulk scale throughout. Write
+\[
+ H=H_n,\qquad P=H/K^n,\qquad P^{\mathsf T}=R^{-1}P,\qquad
+ \mathcal U(h)=V_n(2-h)R,
+\]
+where \(V_n\) is the normalized transfer of~\S\ref{sec:9.1}.
+The transpose is algebraic even at complex arguments. We use
+Euclidean operator norms. The properties needed here are
+\begin{equation}\label{eq:strip}
+ \begin{gathered}
+ V_n(t)=(-1)^n\mathcal B(t)^nY(t),\qquad
+ \|V_n(t)\|\le\varphi\quad (t\in S),\\
+ V_n(1)=P,\qquad V_n(2)=R^{-1},\qquad
+ \mathcal U(0)=I,\qquad \mathcal U(1)=PR ,
+ \end{gathered}
+\end{equation}
+with \(S=\{1/2<\operatorname{Re}t<2\}\). All these matrices and
+their transposes have a common orthonormal eigenbasis. For
+\(z>z_c\) these facts follow from~\S\S\ref{sec:1.1},
+\ref{sec:3.1}--\ref{sec:3.2} and~\ref{sec:9.1}.
+
+Here is the extension to \(z=z_c\). As \(z\downarrow z_c\),
+\(L\to\infty\) by~\S\ref{sec:2.1}, and the upper-interval functions
+have the limits
+\[
+ r(t)\longrightarrow
+ -\varphi^{-1}\frac{\sin(\pi(t-2)/5)\sin(\pi(t+2)/5)}
+                       {\sin^2(\pi t/5)},\qquad
+ \mathcal B(t)\longrightarrow
+ \frac{\sin(\pi(t-1)/3)}{\sin(\pi t/3)} .
+\]
+Indeed the first limit follows directly from the product for
+\(\vartheta\). For the second, the bracket \([t]_3\)
+of~\S\ref{sec:3.2} is a constant multiple of
+\[
+ \sin(\pi t/3)\prod_{j\ge1}
+ (1-e^{-2\pi jL/3}e^{2\pi it/3})(1-e^{-2\pi jL/3}e^{-2\pi it/3}).
+\]
+Their zeros and the multipliers under \(3,iL\) coincide, so their
+ratio is constant. The products converge locally uniformly, also
+on a disk about \(2\). In particular \(K=Cz/\mathcal B'(1)\)
+has a positive finite limit, which defines \(K\) at \(z_c\).
+The simple zeros of \(\mathcal B\) and \(1-r\) cancel at \(1\).
+
+For fixed \(n\) the shifted abscissas \(a(t)=r(t+2)\) and
+\(b(t)=r(t-2)\) give convergence in~\eqref{eq:2} off possible
+singularities. At \(2\) the paired form used below
+in~\eqref{eq:paired-entry} removes the singularity. Equivalently,
+apply Cauchy's formula on small circles about the removable points.
+This gives~\eqref{eq:strip} at criticality, including commutation
+with adjoints by passage to the limit. The same circle argument
+at \(0\) preserves the zero of order at least \(n\) of \(Y\)
+and its bound \(\varphi\) on \(|\operatorname{Re}t|\le1/2\).
+Thus for some fixed \(\delta_0>0\) and \(\theta<1\),
+\[
+             \|Y(-h)\|\le\varphi\theta^n
+                  \qquad (|h|\le 2\delta_0).
+\]
+Apply Schwarz's lemma to order \(n\) on a disk of radius strictly
+between \(2\delta_0\) and \(1/2\). Only a disk is needed here,
+so the diverging imaginary period causes no loss.
+
+We also need the bulk scale for a free square of side \(l\)
+with \(l^2\) sites. Its partition sum satisfies
+\begin{equation}\label{eq:free}
+           \log Z_l^{\rm free}=l^2\log K+O(l).
+\end{equation}
+First take \(z>z_c\) and \(6\mid l\). Closing the rows with a
+horizontal shift gives the partition sum
+\(\operatorname{tr}((HH^{\mathsf T})^{l/2})\) at width \(l\),
+since \(H^{\mathsf T}=R^{-1}H\). This lies between
+\(\|H\|^l\) and \(2^l\|H\|^l\). Emptying seam rows and columns
+changes the logarithm by at most \(O(l)\log(1+z)\), since erasing
+any \(k\) free spins costs at most \((1+z)^k\) on summing over
+preimages. Theorem~\ref{thm:1} therefore gives the limit
+\(l^{-2}\log Z_l^{\rm free}\to\log K\) along these sizes.
+
+Now tile a square of side \(N\), a multiple of \(6l\), by
+\(l\)-squares for any \(l\). Dropping the seam constraints gives
+the product upper bound. Emptying the sites along those seams
+gives the reverse bound at a cost of at most
+\((1+z)^{C_0 N^2/l}\) for an absolute \(C_0\). Divide the
+logarithms by \(N^2\) and let \(N\to\infty\). The error
+in~\eqref{eq:free} is thus bounded by \(C_0l\log(1+z)\), so the
+same formula holds at \(z_c\) by continuity for fixed \(l\).
+This passage uses no gap at criticality.
+
+\subsection{A uniform bound across the shift}\label{sec:18.2}
+
+On the real axis \(\mathcal B\) is real, and it has unit modulus
+on \(\operatorname{Re}t=2\). Hence
+\(\mathcal B(2-h)\mathcal B(2+h)=1\) near \(h=0\), first on the
+imaginary axis and then by analyticity. Since
+\(Y(t)^{\mathsf T}=Y(-t)\), the two shifts cancel and
+\eqref{eq:5} yields
+\begin{equation}\label{eq:pair}
+ \mathcal U(h)\mathcal U(-h)^{\mathsf T}
+ =Y(2-h)Y(-2-h)=I+Y(-h).
+\end{equation}
+We may decrease \(\delta_0\) so this identity holds on
+\(|h|\le2\delta_0\). The right side is exponentially close to the
+identity there. Each factor alone may be large on one side of the
+line. Multiplication by a fixed number of physical rows controls
+that growth.
+
+More precisely, there is an integer \(\ell\ge2\), independent of
+\(n\), for which \(P^\ell\mathcal U(h)\) is holomorphic and
+uniformly bounded on a connected open neighborhood of \([0,1]\)
+for all sufficiently large \(n\). To prove this, let \(v(t)\)
+be an eigenvalue of \(V_n(t)\) in the common basis. The reality
+of the entries for real arguments means that
+\(V_n(t)^{\mathsf T}=V_n(\bar t)^*\). Thus~\eqref{eq:pair} gives
+\[
+  \tfrac12\le |v(2-h)|\,|v(2+\bar h)|\le2
+                     \qquad(|h|\le2\delta_0)
+\]
+for large \(n\). In particular \(\log|v|\) is harmonic on that
+disk about \(2\).
+
+Suppose \(v(1)\ne0\), and put \(g(t)=\log(\varphi/|v(t)|)\)
+on \(S\). Under the map \(\psi_1\) of~\S\ref{sec:3.3}, each
+circular mean about zero of the transported nonnegative
+superharmonic function is at most \(g(1)\). The derivative
+of the map is bounded away from zero on the part of the closed
+\(2\delta_0\)-disk in \(\overline S\), for small \(\delta_0\).
+Integrating the circular means to radius one gives
+\[
+      \int_{S\cap\{|t-2|<2\delta_0\}} g(t)\,d^2t\le C g(1).
+\]
+On this half of the disk, \(\big|\log|v|\big|\le g+\log\varphi\).
+Reflection by the preceding product bound now bounds its integral
+on the full disk by \(C'(1+g(1))\). Taking harmonic means on
+smaller disks gives
+\(\log|v(2-h)|\le C''(1+g(1))\) for \(|h|<\delta_0\).
+Choose \(\ell>C''\). Then \(|v(1)|^\ell |v(2-h)|\) is uniformly
+bounded. When \(v(1)=0\) this product vanishes. The common basis
+proves the desired bound near \(h=0\), and~\eqref{eq:strip}
+covers the rest of the interval.
+
+Either factor may be transposed, or both. Indeed
+\[
+ (P^{\mathsf T})^\ell=R^{-\ell}P^\ell,\qquad
+ P^\ell\mathcal U(h)^{\mathsf T}
+       =R^\ell(P^\ell\mathcal U(h))^{\mathsf T}.
+\]
+These operations also preserve entrywise positivity whenever
+the original product has it.
+
+\subsection{Positivity after two physical rows}\label{sec:18.3}
+
+We claim that \(P^2\mathcal U(h)\) has strictly positive entries
+for all sufficiently small real \(|h|\), in a range independent
+of \(n\). The difficulty is that \(T(2-h)\) itself can have
+negative entries. The normalization near \(2\) is positive and
+\(R\) permutes the columns, so it suffices to consider \(H^2T(t)\).
+
+Fix the outer words \(A,B\) and sum over intermediate words
+\(C,D\) in that order. Write \(D_*=R^{-1}B\), and denote the
+coordinate \(v\) in~\eqref{eq:1} by \(v_0\). The last factor is
+\begin{equation}\label{eq:paired-entry}
+ T(t)(D,B)=\mathbf1_{\{D\cap B=\varnothing\}}\,
+ (pr)^{|D\triangle D_*|}v_0^{|D\cap D_*|}a^{|D\cap RB|}.
+\end{equation}
+Indeed each pair \(D_i=B_{i+1}=1\) absorbs \(p^2r^2 b=v_0\).
+Here \(a=(1-r)/v_0\) and \((r,v_0,a)=(0,1,1)\) at \(2\).
+For the two intermediate bits \((c_i,d_i)\) at column \(i\),
+define the matrix from \((c',d')\) at \(i-1\) to \((c,d)\) at \(i\)
+by
+\begin{equation}\label{eq:column}
+ \begin{aligned}
+ M_i((c',d'),(c,d))
+   &=\mathbf1_{\{c'c=d'd=cd=d'c=A_ic=A_{i+1}c=dB_i=0\}}\\
+   &\quad{}\cdot z^c p^d(pr)^{|d-B_{i+1}|}
+                    v_0^{dB_{i+1}}a^{dB_{i-1}} .
+ \end{aligned}
+\end{equation}
+The condition \(d'c=0\) comes from \(C\cap RD=\varnothing\).
+Consequently \((H^2T(t))(A,B)=p^{|A|}\operatorname{tr}\prod_i M_i\).
+
+At \(t=2\) call a state at \(i\) good if \(d=B_{i+1}\)
+and either \(c=0\), or \(c=1\) with
+\(A_i=A_{i+1}=B_i=B_{i+1}=0\). Write \(o_i\) for the good
+state with \(c=0\). Every block of two or three matrices has
+only good output columns with nonzero entries, since the preceding
+\(d'\) in the last step is forced to be \(B_i\). From any good
+input to any good output there is a positive term, obtained by
+setting all intervening \(c\)'s to zero and taking the forced
+\(d\)'s. All entries are nonnegative.
+
+At each cut use the following basis of row vectors, with \(o=o_i\),
+\[
+ e_o-\delta\sum_{j\ {\rm bad}}e_j,\qquad
+ e_j\ (j\ {\rm good},\ j\ne o),\qquad
+ e_j+e_o\ (j\ {\rm bad}).
+\]
+There are finitely many block types. For a common sufficiently
+small \(\delta>0\), each input basis vector maps to a row strictly
+positive on every good output and zero elsewhere. Such a row has
+strictly positive coordinates in the output basis, since with
+\(q\) bad indices
+\[
+ e_o=\frac{(e_o-\delta\sum_{j\ {\rm bad}}e_j)
+                  +\delta\sum_{j\ {\rm bad}}(e_j+e_o)}{1+q\delta}.
+\]
+Thus all the transformed blocks are strictly positive at \(2\)
+and, by continuity, throughout a common real neighborhood.
+Partition the cycle into blocks of two and three. The changes of
+basis cancel in the trace, proving the claim. Additional ordinary
+rows preserve positivity since every row of \(P\) has a positive
+entry.
+
+\subsection{Inserting and removing a row}\label{sec:18.4}
+
+We first give a compactness argument for pairs of analytic vectors.
+Suppose \(a_n(h),b_n(h)\) are holomorphic on a fixed disk about
+zero, with uniformly bounded Euclidean norms, and are entrywise
+nonnegative for real \(h\) there. Their common dimension at each
+\(n\) may grow. If \(a_n(s)^{\mathsf T}b_n(s)\to0\) for every
+sufficiently small real \(s\), then
+\begin{equation}\label{eq:unpair}
+          a_n(s)^{\mathsf T}b_n(t)\longrightarrow0
+             \qquad\text{for all sufficiently small real }s,t .
+\end{equation}
+To see this, take a circle of radius \(\rho\) strictly inside the
+disk. For coordinate \(j\) let \(c_j^2\) be the circular mean of
+\(|a_{n,j}|^2+|b_{n,j}|^2\). Discard coordinates with \(c_j=0\).
+The sum of the \(c_j^2\) is bounded. By Cauchy's formula the pairs
+\((a_{n,j}/c_j,b_{n,j}/c_j)\) are uniformly bounded on
+\(|h|\le3\rho/4\) and have compact closure in the uniform norm on
+\(|h|\le\rho/2\). Place mass \(c_j^2\) at each such pair.
+From any subsequence take a further weak limit of these finite
+measures. For every rational \(s\) sufficiently near zero the
+integral of \(f(s)g(s)\) in the limit is zero. By nonnegativity
+almost every pair satisfies these countably many equalities
+simultaneously. Analyticity implies that \(f\) or \(g\) vanishes
+identically in the smaller disk. Thus the integral of \(f(s)g(t)\)
+is zero there, which proves~\eqref{eq:unpair}.
+
+\begin{lemma}\label{lem:insert}
+Set \(m=2\ell\) with \(\ell\) as in~\S\ref{sec:18.2}. For bounded
+sequences of nonnegative vectors \(u,v\), suppose
+\(u^{\mathsf T}P^m v\to0\) as \(n\to\infty\). Then
+\begin{equation}\label{eq:changes}
+       u^{\mathsf T}P^{m+1}R v\to0,\qquad
+       u^{\mathsf T}P^{m-1}R^{-1}v\to0 .
+\end{equation}
+The assertion also holds with \(P,R\) replaced by
+\(P^{\mathsf T},R^{-1}\), and with every matrix tensored with
+the identity on any finite auxiliary space, allowed to vary with \(n\).
+\end{lemma}
+
+\begin{proof}
+Suppress the auxiliary identities. Apply~\eqref{eq:unpair} with
+\[
+ a_n(h)=(P^\ell\mathcal U(h))^{\mathsf T}u,\qquad
+ b_n(h)=P^\ell\mathcal U(-h)^{\mathsf T}v .
+\]
+Sections~\ref{sec:18.2}--\ref{sec:18.3} give the bounds and
+positivity. The pairing at equal arguments is
+\(u^{\mathsf T}P^m(I+Y(-h))v\) by~\eqref{eq:pair}. It tends to
+zero since \(\|P^m\|\le\varphi^m\) and \(\|Y(-h)\|\) is exponentially
+small. Set the second argument to zero. It follows that
+\[
+              u^{\mathsf T}P^m\mathcal U(h)v\longrightarrow0
+\]
+for small real \(h\). These scalar functions are uniformly bounded
+and holomorphic on the connected neighborhood of \([0,1]\) in
+\S\ref{sec:18.2}. Every locally uniformly converging subsequence
+there has zero limit by the identity theorem. Normal family
+compactness therefore gives convergence to zero at \(h=1\).
+Setting the first argument to zero and the second to \(-h\)
+gives the same conclusion for the transpose.
+
+Write \(W=PR=\mathcal U(1)\). Both \(W,W^{\mathsf T}\) are
+nonnegative, bounded and commute with \(P\) and each other.
+We can absorb either into \(v\) and repeat. By induction on
+monomials and then linearity,
+\[
+       u^{\mathsf T}P^m F(W,W^{\mathsf T})v\longrightarrow0
+               \qquad\text{for every fixed polynomial }F .
+\]
+Taking \(F=W\) gives the first assertion. To remove a row put
+\(D=WW^{\mathsf T}=PP^{\mathsf T}\). Choose \(L_0>\varphi^2\)
+and put \(p_k(x)=(1-(1-x/L_0)^k)/x\), with the removable value
+at zero. Then
+\[
+ P^m W^{\mathsf T}p_k(D)
+    =P^{m-1}R^{-1}\big[I-(I-D/L_0)^k\big].
+\]
+By normality the error in approximating \(P^{m-1}R^{-1}\) is
+bounded in norm by
+\[
+        \sup_{0\le x\le\varphi^2} x^{(m-1)/2}(1-x/L_0)^k
+                         \longrightarrow0 .
+\]
+Take \(n\to\infty\) first and then \(k\to\infty\). This avoids
+inverting a matrix at a possible zero eigenvalue. Transposing
+the scalar pairings gives the other orientation. All estimates
+were in Euclidean norm and positivity was in the coordinate
+basis, so the argument includes auxiliary identities.
+\end{proof}
+
+In a product of finitely many bounded nonnegative matrices we
+can make the replacements in~\eqref{eq:changes} one at a time.
+At each step absorb all the other factors into the two test
+vectors. In particular a diagonal event projection may couple all
+the auxiliary coordinates. It need not commute with the row matrices.
+
+\subsection{Weights on the two boundary rings}\label{sec:18.5}
+
+Fix the \(m\) just obtained. For a large integer \(r\) write
+\(s=r+2m\), \(t=r+m\). Let \(\lambda\) be any law satisfying the
+specification in \(Q_{s+1}\), and write \(\pi_i\) for its marginal
+on \(S_i\). We identify a word with the occupied sites of its
+ring. For \(r<s\) let \(L_{rs}(x,y)\) be the sum over admissible
+fillings of the closed annulus with endpoint words \(x,y\),
+giving each filling weight
+\[
+ K^{-4(s^2-r^2)}
+ z^{(|x|+|y|)/2+\sum_{r<i<s}|x_i|},
+\]
+where \(x_i\) are the intervening words. Each \(S_i\) has \(8i\)
+sites. The exponent of \(K^{-1}\) thus counts the intervening sites
+and half of each endpoint ring. These kernels compose because an
+edge changes the square radius by at most one.
+
+Let \(\alpha_i(x)\) be the partition sum strictly inside \(S_i\)
+with boundary \(x\), multiplied by \(z^{|x|/2}K^{-(4i^2+1)}\).
+Here \((2i-1)^2+4i=4i^2+1\). Put
+\(\beta_i(x)=\pi_i(x)/\alpha_i(x)\). The DLR equation inside
+\(S_s\) and \(\alpha_r^{\mathsf T}L_{rs}=\alpha_s^{\mathsf T}\)
+give the endpoint law
+\begin{equation}\label{eq:endpoints}
+              \pi_{rs}(x,y)=\alpha_r(x)L_{rs}(x,y)\beta_s(y).
+\end{equation}
+For an event in the annulus, inserting its indicator in the
+kernel gives the corresponding joint probabilities. Write
+\[
+ w_i(x)=\log\frac{\alpha_i(x)}{\sqrt{\pi_i(x)}},\qquad
+ F_i=\mathbb E_\lambda w_i(N|_{S_i}).
+\]
+For \(i=r,s\) every internally admissible word has positive mass,
+and \(|w_i(x)|\le C(i+1)\) uniformly. For \(\alpha_i\), use
+\eqref{eq:free} and empty the sites adjacent to the ring. For
+\(\pi_i\), impose the word and vacancies on both neighboring
+layers at a cost of at most \(\exp(C(i+1))\) by the finite
+specification. This explains the extra layer in \(Q_{s+1}\).
+
+We compare the annulus with four cyclic strips. On each side
+keep \(i\in I=[-r+4,r-4]\cap\mathbb Z\) and \(0\le j\le2m\).
+The second column below lists the sites at depth \(j\). The last
+two columns give the row orientation and the change of depth on
+translating by \(d\).
+\begin{equation}\label{eq:sides}
+\begin{array}{c|c|c|r}
+ \text{side }a & \text{site} & P_a & \epsilon_a\\ \hline
+ \text{top}    &(i,r+j)  &P& 1\\
+ \text{right}  &(r+j,i)  &P& 1\\
+ \text{bottom} &(i,-r-j) &P^{\mathsf T}&-1\\
+ \text{left}   &(-r-j,i) &P^{\mathsf T}&-1
+\end{array}
+\end{equation}
+The transverse index increases by one on every side. On the top
+and right the diagonal changes \(i\) by \(-1\) as \(j\) increases,
+and on the bottom and left by \(+1\). The four strips have no
+mutual edges. There are only \(O_m(1)\) omitted sites, since each
+layer at depth \(j\) omits \(8j+28\) sites.
+
+Call an endpoint word padded if it vanishes outside the four
+retained intervals. Extend each interval to a cycle of length
+\(n\) divisible by three by adding four to six consecutive sites,
+padding the endpoint words there by zeros. With these embeddings
+write
+\[
+              \mathsf M=\bigotimes_{a=1}^4 P_a^m .
+\]
+For padded \(x,y\), uniformly in \(r\),
+\begin{equation}\label{eq:annulus}
+             L_{rs}(x,y)\asymp (\mathsf M^2)(x,y).
+\end{equation}
+Indeed empty the omitted square sites on one side and the extra
+cyclic columns on the other. In each case this costs a bounded
+factor by the erasure estimate for~\eqref{eq:free}, and leaves
+four identical open strips. The normalization exponents
+\(4(s^2-r^2)\) and \(8mn\) differ by \(O_m(1)\).
+
+For arbitrary endpoints one still has the upper bound in
+\eqref{eq:annulus} after restriction to the four intervals and
+zero padding. Drop constraints at the omitted endpoint sites
+and bound their half weights by a constant. This restriction map
+has bounded multiplicity. Summing the square roots of the
+probabilities on each fiber produces vectors of bounded Euclidean
+norm by Cauchy--Schwarz. Since \(\|\mathsf M^2\|\le\varphi^{8m}\),
+\begin{equation}\label{eq:sum}
+    \sum_{x,y}\sqrt{\pi_r(x)}L_{rs}(x,y)\sqrt{\pi_s(y)}\le C_m .
+\end{equation}
+
+Under~\eqref{eq:endpoints} set \(D=w_r(x)-w_s(y)\). Then
+\[
+  \mathbb E D=F_r-F_s,\qquad
+  \mathbb E e^{-D}\le C_m,\qquad
+  \mathbb E|D|\le F_r-F_s+2C_m ,
+\]
+by~\eqref{eq:sum} and \(\max(-D,0)\le e^{-D}\).
+In particular \(F_r-F_s\ge-C_m\). Suppose also \(F_r-F_s\le B_0\)
+for a fixed \(B_0\). Both endpoints are padded with probability
+at least a fixed \(\kappa>0\) by vacating \(O_m(1)\) sites.
+Choose \(J\) large enough, depending only on \(z,m,B_0\), that
+\begin{equation}\label{eq:good}
+ \begin{gathered}
+ G=\{x,y\text{ padded},\
+     |\lfloor w_r(x)\rfloor-\lfloor w_s(y)\rfloor|\le J\},\\
+                  \pi_{rs}(G)\ge\kappa/2 .
+ \end{gathered}
+\end{equation}
+This follows from the first-moment bound just proved.
+
+The particular form of \(G\) is important. For a matrix \(N\)
+on the four cyclic words put
+\[
+        \mathcal C(N)=\sum_{(x,y)\in G}\alpha_r(x)N(x,y)\beta_s(y).
+\]
+We can realize this sum as a matrix element between bounded
+nonnegative vectors with an auxiliary identity. Use one copy
+for each nonempty pair of bins \(i,j\) of the two integer parts
+with \(|i-j|\le J\). In that copy take \(e^{-i}\alpha_r\)
+on the padded \(i\)-bin on the left and \(e^i\beta_s\) on the
+padded \(j\)-bin on the right, extending by zero. They are
+bounded pointwise by \(e\sqrt{\pi_r}\) and \(e^J\sqrt{\pi_s}\),
+respectively. Each word occurs in at most \(2J+1\) copies, so
+the direct sums have bounded Euclidean norms. An arbitrary
+restriction on endpoint pairs would give no such bound.
+
+\subsection{Translating the middle boundary}\label{sec:18.6}
+
+For a set \(S\), read \(N|_{S+d}\) in the coordinates of \(S\),
+so its entry at \(v\) is \(N_{v+d}\). Write \(\lambda_S\) for
+the word law with this convention when comparing translates.
+For an event \(E\) on \(S\) denote the corresponding event on
+\(S+d\) by \(E+d\).
+
+\begin{lemma}\label{lem:overlap}
+For each fixed \(B_0\) there are \(\eta>0\) and \(r_0\) depending
+only on \(B_0,z,m\) such that, whenever \(r\ge r_0\) and \(\lambda\)
+satisfies DLR in \(Q_{s+1}\),
+\begin{equation}\label{eq:overlap}
+ F_r-F_s\le B_0\quad\Longrightarrow\quad
+ 1-\|\lambda_{S_t}-\lambda_{S_t+d}\|_{\rm TV}\ge\eta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose the conclusion fails along a sequence with \(r\to\infty\)
+and \(F_r-F_s\le B_0\). By passing to a sequence with overlap
+tending to zero, we have events \(E\) on \(S_t\), allowed to vary
+with \(r\), such that
+\[
+               \lambda(E)\to0,\qquad\lambda(E+d)\to1 .
+\]
+Use \(G\) from~\eqref{eq:good} with the same \(J\) for this whole
+sequence. On each side of \(S_t\) retain just the transverse indices
+\(I_0=[-r+6,r-6]\cap\mathbb Z\). When evaluating \(E\), assign
+zero to every other bit on \(S_t\). Let \(\Pi\) be the resulting
+diagonal zero-one matrix on the four cyclic words, ignoring all
+coordinates outside \(I_0\).
+
+For the unshifted event we have
+\begin{equation}\label{eq:original}
+                \mathcal C(\mathsf M\Pi\mathsf M)
+                   \le C\,\lambda(E\cap G).
+\end{equation}
+For fixed padded endpoints, empty the extra cyclic columns and
+the untested middle sites. This costs a bounded factor and leaves
+all tested coordinates unchanged. Extend to the square annulus
+by setting the omitted sites to zero. The resulting word satisfies
+\(E\), including the conditions on its corners. The half weights
+match and the normalizations are comparable as in~\eqref{eq:annulus}.
+Multiply by the endpoint weights and sum using~\eqref{eq:endpoints}.
+
+Using the signs in~\eqref{eq:sides}, put
+\[
+ \mathsf M_-=\bigotimes_{a=1}^4(P_a^{m+\epsilon_a}R),\qquad
+ \mathsf M_+=\bigotimes_{a=1}^4(P_a^{m-\epsilon_a}R^{-1}).
+\]
+A word \(B\) read in translated coordinates is \(RB\) in the
+original strip coordinates. Thus the two kernels on either side
+of this word are
+\(P_a^{m+\epsilon_a}(A,RB)\) and \(P_a^{m-\epsilon_a}(RB,C)\).
+In particular \(\mathsf M_-\mathsf M_+=\mathsf M^2\).
+For the complement of the translated event,
+\begin{equation}\label{eq:translated}
+   \mathcal C(\mathsf M_-(\mathrm{Id}-\Pi)\mathsf M_+)
+                \le C\,\lambda((E+d)^c\cap G).
+\end{equation}
+Indeed the retained sites are at depth \(m+\epsilon_a\),
+with transverse indices in \(I_0+1\subset I\). After the change
+of middle variable \(B\mapsto RB\), empty the extra cyclic
+columns and all untested sites of the translated ring. There are
+only \(O_m(1)\) such sites, strictly between the endpoint rings
+since \(m>1\). Fill the omitted square sites by zeros as before.
+The result fails the translated test. This gives~\eqref{eq:translated}
+with the same erasure bound. Using the complement here avoids any
+assumption on the conditional distribution of the corners given
+a long word.
+
+By~\eqref{eq:original}, \(\mathcal C(\mathsf M\Pi\mathsf M)\to0\).
+Apply Lemma~\ref{lem:insert} successively to the four factors
+on each side of \(\Pi\), using the direct sum
+of~\S\ref{sec:18.5}. On the bottom and left the transposed
+statement allows shortening with \(R\) and lengthening with
+\(R^{-1}\). We obtain
+\(\mathcal C(\mathsf M_-\Pi\mathsf M_+)\to0\).
+The complementary term tends to zero by~\eqref{eq:translated}.
+Yet~\eqref{eq:annulus} and~\eqref{eq:good} give
+\[
+  \mathcal C(\mathsf M_-\mathsf M_+)
+   =\mathcal C(\mathsf M^2)\ge c\,\pi_{rs}(G)\ge c\kappa/2 .
+\]
+This contradiction proves the uniform assertion, even for a
+different law at every width.
+\end{proof}
+
+\subsection{From boundary overlap to periods}\label{sec:18.7}
+
+\begin{proof}[Proof of Theorem~\ref{thm:period}]
+Let \(\mu\) be an extreme DLR law. Taking \(\lambda=\mu\) in
+\S\ref{sec:18.5}, we have \(|F_i|\le C(i+1)\) for all \(i\ge1\).
+There are arbitrarily large \(r\) with \(F_r-F_{r+2m}\le B_0\)
+for a fixed \(B_0>2mC\). Otherwise summing along an arithmetic
+progression of spacing \(2m\) would contradict the lower bound
+on \(F_i\). Lemma~\ref{lem:overlap} gives a positive lower
+bound on the overlap along these radii.
+
+Let \(\mu'\) be the image of \(\mu\) under displacement of all
+particles by \(-d\), so \(\mu'(E)=\mu(E+d)\). This is also extreme,
+since translation is an affine bijection of the DLR set. Both
+laws have trivial tail, since conditioning on a tail event of
+probability strictly between zero and one would give a proper
+DLR decomposition. If \(\mu'\ne\mu\), take a cylinder event \(A\)
+with \(\mu(A)<\mu'(A)\), taking its complement if necessary.
+For large \(t\) the finite specification for \(A\) inside \(S_t\)
+is a common function of that ring under both laws. It is the
+conditional expectation of \(\mathbf1_A\) given the spins outside
+\(Q_{t-1}\). By the reverse martingale theorem it converges almost
+surely under each law to the corresponding constant. Taking the
+event that this function exceeds \((\mu(A)+\mu'(A))/2\) now
+contradicts the positive overlap for \(t=r+m\). Thus \(d\) is
+a period of every extreme law.
+
+The lattice automorphism \(g(i,j)=(-j,i+j)\) sends \(d\) to
+\((-1,2)\). Apply the result to the image of \(\mu\) under
+\(g^{-1}\) to obtain the second period. Both vectors preserve
+color, and their determinant is three, so they generate
+\(\mathcal L\). The DLR set is compact and convex in the local
+weak topology. Admissibility is closed and the finite DLR
+equations against cylinder tests involve only finitely many
+coordinates. By the Krein--Milman theorem this set is the closed
+convex hull of its extreme points. Invariance under \(\mathcal L\)
+is closed and convex, so it holds for every DLR law, including
+at \(z_c\).
+
+For \(z>z_c\) Theorem~\ref{thm:9} now applies to every law, and
+Theorem~\ref{thm:8} gives extremality of each \(\mu_j\). At any
+site \(v_j\) of color \(j\), equation~\eqref{eq:57} recovers the
+coefficient of \(\mu_j\) as
+\begin{equation}\label{eq:coeff}
+                  p_j=\frac{\mu(N_{v_j})-B}{A-B}.
+\end{equation}
+The denominator is positive by~\eqref{eq:55}, proving uniqueness
+of the representation.
+\end{proof}
+
 \paragraph{Conclusion of the main theorem.}
-Theorems~\ref{thm:5} and~\ref{thm:10} give the lower-interval assertions,
-with the empty configuration at \(z=0\). Theorem~\ref{thm:7} and the
-critical expansion in~\S\ref{sec:14} distinguish the three laws of
-Theorem~\ref{thm:8}, and Theorem~\ref{thm:9} exhausts the periodic laws. Since
-\(\mathcal G(z)\) is a singleton for \(0\le z<z_c\) and has at
-least three elements for every \(z>z_c\), the infimum in the
-main theorem equals \(z_c\) regardless of the behavior at equality.
+Theorems~\ref{thm:5} and~\ref{thm:10} give part~(i), with the
+empty configuration at \(z=0\). Theorem~\ref{thm:period} gives
+part~(ii) and the simplex in part~(iii). The translation rule
+and occupations follow from Theorems~\ref{thm:8} and~\ref{thm:7},
+and the asymptotic from~\S\ref{sec:14}. The infimum is \(z_c\)
+because uniqueness holds strictly below it and multiplicity
+strictly above it. Uniqueness at \(z=z_c\) remains open.
 
-\section{Scope and details of the finite checks}\label{sec:18}
+\section{A finite-volume translation estimate}\label{sec:19}
 
-The finite computation in~\S\ref{sec:13.3} is part of the proof. The other
-calculations in \texttt{verify.py} are independent checks on specified
-finite instances and on an evaluation of~\eqref{eq:55}. The proofs for unbounded circumferences and arbitrary boundaries do not depend on extrapolation from finite examples. The script needs only
-Python's standard library. It uses integers or rational numbers
-throughout.
+In a finite square the exterior need not have any period. Even
+then, a window well inside the square has nearly the same law
+as its translate by a fixed vector of \(\mathcal L\). The two
+windows here are observed under the \emph{same} law. In particular
+this estimate allows distinct supercritical phases to persist
+under different boundary conditions.
 
-\subsection{Row identities and gaps}\label{sec:18.1}
+\begin{theorem}\label{thm:box}
+Fix a finite \(z\ge z_c\), \(d\in\mathcal L\) and \(q\ge1\).
+For every law \(\lambda\) satisfying DLR in \(Q_R\), and integers
+\(R\ge1\), \(0\le a\le R\),
+\begin{equation}\label{eq:box}
+ \big\|\operatorname{Law}_\lambda((N_v)_{v\in Q_a})-
+       \operatorname{Law}_\lambda((N_{v+d})_{v\in Q_a})\big\|_{\rm TV}
+ \le C_{z,d,q}\left(R^{-1/2}+
+                    \left(\frac{a+1}{R}\right)^q\right).
+\end{equation}
+In particular the error for any fixed window is \(O(R^{-1/2})\),
+uniformly in the exterior.
+\end{theorem}
+
+The comparison in Lemma~\ref{lem:overlap} gives a common part of
+two boundary laws. To use it quantitatively we will choose a radius
+where the predictions of a test and its translate change little
+across the annulus. The predictions themselves may still have
+large variance, for instance if the boundary detects the phase.
+We condition on their rounded values. The cost of doing so is
+controlled by how well the inner ring predicts the rounded pair.
+
+\subsection{Choosing the annulus and conditioning}\label{sec:19.1}
+
+First let \(d=(1,1)\), and let \(D_a(R)\) be the supremum of the
+left side of~\eqref{eq:box} over the indicated laws. Fix \(\lambda\)
+and a test \(0\le f\le1\) on \(Q_a\), and let \(f_d\) denote the
+same test at the translated sites. Assume \(R\) sufficiently large
+and \(R\ge4(a+2)\). For the radii used below define
+\[
+ \mathcal F_i=\sigma(N_v:v\notin Q_{i-1}),\qquad
+ X_i=\mathbb E_\lambda[f\mid\mathcal F_i],\qquad
+ Y_i=\mathbb E_\lambda[f_d\mid\mathcal F_i].
+\]
+These are functions of \(S_i\) by DLR. As in~\S\ref{sec:18.5}
+put \(t=r+m,\ s=r+2m\), and put \(k=s+2\). For some integer
+\(r\) between \(\lceil R/2\rceil\) and \(\lfloor 3R/4\rfloor\),
+\begin{equation}\label{eq:choose}
+ F_r-F_s\le C,\qquad
+ \mathbb E_\lambda\big[(X_r-X_k)^2+(Y_r-Y_k)^2\big]\le C/R .
+\end{equation}
+Indeed the first differences sum to \(O(R)\) by cancellation,
+leaving at most \(2m\) terms at each end, all of order \(O(R)\).
+Each difference is at least \(-C_m\). Also
+\(\mathbb E(X_r-X_k)^2=\mathbb E X_r^2-\mathbb E X_k^2\) by
+the tower property, and likewise for \(Y\). The sum of the two
+squared increments in expectation over these radii is at most
+\(2(2m+2)\). Average the nonnegative quantity
+\[
+ F_r-F_s+C_m+
+ R\,\mathbb E_\lambda\big[(X_r-X_k)^2+(Y_r-Y_k)^2\big]
+\]
+to obtain~\eqref{eq:choose}. All constants are independent of
+the particular test and exterior.
+
+Write \(W_i=N|_{S_i}\), and set
+\[
+ Z=(\lfloor\sqrt R\,X_k\rfloor,\lfloor\sqrt R\,Y_k\rfloor),\qquad
+ \widehat Z=(\lfloor\sqrt R\,X_r\rfloor,\lfloor\sqrt R\,Y_r\rfloor).
+\]
+For each bin \(u\) of positive probability put
+\(\lambda_u=\lambda(\,\cdot\mid Z=u)\). These laws still satisfy
+DLR in \(Q_{s+1}\), since \(Z\) is read on \(S_{s+2}\).
+Write \(F_i^u\) for the quantities of~\S\ref{sec:18.5} computed
+under \(\lambda_u\). The interior partition sums \(\alpha_i\)
+are unchanged. Since \(F_i=\mathbb E\log\alpha_i(W_i)+H(W_i)/2\),
+averaging over \(Z\) gives
+\begin{equation}\label{eq:entropy}
+ \begin{aligned}
+ \mathbb E[F_r^Z-F_s^Z]
+  &=F_r-F_s+\tfrac12\big[I(Z;W_s)-I(Z;W_r)\big]\\
+  &\le C+\tfrac12 H(Z\mid W_r)\le C' .
+ \end{aligned}
+\end{equation}
+For the last inequality, \(\widehat Z\) is a function of \(W_r\)
+and \(\mathbb E\|Z-\widehat Z\|_2^2\le C''\)
+by~\eqref{eq:choose} and rounding. For any integer pair \(J\),
+nonnegativity of relative entropy with respect to the law
+proportional to \(\exp(-\|j\|_2^2)\) gives
+\[
+ H(J)\le \mathbb E\|J\|_2^2+
+                   \log\sum_{j\in\mathbb Z^2}e^{-\|j\|_2^2}.
+\]
+Apply this to \(J=Z-\widehat Z\) and use
+\(H(Z\mid W_r)=H(J\mid W_r)\le H(J)\).
+
+\subsection{Using the common part of the ring laws}\label{sec:19.2}
+
+Fix \(0<\epsilon<1\). In every bin \(F_r^u-F_s^u\ge-C_m\).
+By~\eqref{eq:entropy} we can therefore choose \(B_0=B_0(\epsilon,z)\)
+so that the bins with \(F_r^u-F_s^u>B_0\) have total probability
+at most \(\epsilon\). In each remaining bin the overlap
+in~\eqref{eq:overlap} is at least \(\eta>0\) for large \(R\).
+
+The same function \(T\) of a word predicts \(f\) from \(S_t\)
+and \(f_d\) from \(S_t+d\), by translation of the finite
+specification. Under \(\lambda_u\) the respective means are
+\(a_u=\lambda_u(f)\) and \(b_u=\lambda_u(f_d)\). Both rings lie
+outside \(Q_{r-1}\) and inside \(Q_{s+1}\). As \(Z\) is
+\(\mathcal F_r\)-measurable, \(X_r,Y_r\) remain the predictions
+given \(\mathcal F_r\) in each bin. Conditioning these in turn
+on the respective rings bounds the two prediction variances
+by \(\operatorname{Var}_u X_r\) and \(\operatorname{Var}_u Y_r\).
+
+For a bin with overlap at least \(\eta\), integrate
+\((T-a_u)^2+(T-b_u)^2\ge(a_u-b_u)^2/2\) against the pointwise
+minimum of the two word laws. It follows that
+\[
+       \tfrac12\eta(a_u-b_u)^2
+       \le \operatorname{Var}_u X_r+\operatorname{Var}_u Y_r .
+\]
+The right side averaged over \emph{all} bins is \(O(1/R)\).
+Indeed the conditional variance is bounded by the squared error
+of any constant approximation in the bin. Using \(u/\sqrt R\)
+for the two constants bounds this average by
+\[
+  2\,\mathbb E_\lambda[(X_r-X_k)^2+(Y_r-Y_k)^2]+4/R .
+\]
+For the exceptional bins,
+\(|a_u-b_u|\le D_a(\lfloor R/2\rfloor)\) since their laws
+satisfy DLR there. Sum over the bins, using Cauchy--Schwarz
+on the bins with overlap at least \(\eta\), and take the supremum
+over tests and laws. We obtain
+\[
+           D_a(R)\le C_{\epsilon,z}R^{-1/2}
+                   +\epsilon D_a(\lfloor R/2\rfloor).
+\]
+Take \(\epsilon=2^{-q-1}\) and iterate until the size conditions
+fail. At step \(j\) the radius is \(\lfloor R/2^j\rfloor\).
+The first terms sum to \(O(R^{-1/2})\) since
+\(\epsilon\sqrt2<1\). At the stopping step \(j\) we have
+\(2^{-j}\le C_{z,q}(a+1)/R\). Bounding the remaining distance
+by one gives \(O(((a+1)/R)^q)\), as required.
+
+The rotation \(g\) of~\S\ref{sec:18.7} and its inverse distort
+the maximum norm by at most a factor of two. Applying the result
+in a rotated square of radius \(\lfloor R/2\rfloor\) to a test
+in a square of radius \(2a\) proves the estimate for \((-1,2)\)
+when the latter square fits. Otherwise the right side can be
+made at least one. Reverse and concatenate a fixed number of
+these two translations to obtain any \(d\in\mathcal L\).
+Every intermediate test is supported in a square of radius
+\(O_d(a+1)\). The triangle inequality gives~\eqref{eq:box}, again
+enlarging the constant for small boxes. This proves
+Theorem~\ref{thm:box}.\qed
+
+Taking \(R\to\infty\) at fixed \(a\) in~\eqref{eq:box} gives
+a second proof of the period assertion of Theorem~\ref{thm:period}
+directly for arbitrary DLR measures.
+
+\section{Scope and details of the finite checks}\label{sec:20}
+
+Only one computation in \texttt{verify.py} enters the proof.
+The script checks by integer convolution that both differences
+in~\eqref{eq:52} vanish in degrees \(0\) through \(432\).
+Section~\ref{sec:13.3} proves why these coefficients suffice.
+The other checks, described below, concern specific finite
+instances. All use integer or rational arithmetic in Python's
+standard library.
+
+\subsection{Row identities and gaps}\label{sec:20.1}
 
 Conjugating \(T\) by the diagonal \(\operatorname{diag}
 (z^{|A|/2})\), inverse on the left, makes its site factors
@@ -3184,7 +4268,7 @@ of \(H_n\), equal by normality to its absolute eigenvalues. Put
 with \(Z\) diagonal, and let \(C_0\) be the zero-one matrix of
 compatible consecutive rows. Thus \(H_n=Z^{1/2}C_0 Z^{1/2}\)
 at \(z_0\). The integer matrix
-\begin{equation}\label{eq:65}
+\begin{equation}\label{eq:pencil}
       111^m 10^m\big[C_0^{\mathsf T}Z C_0-tZ^{-1}\big]
 \end{equation}
 is congruent to a positive multiple of \(H_n^*H_n-tI\).
@@ -3259,9 +4343,12 @@ quotient by the top eigenvalue. The right one is tested
 directly by integer matrix-vector products, counting diagonal
 entries of \(G^{10}\) once per rotation orbit with their
 multiplicity. Use the same diagonal comparison to pass to
-the full interval.
+the full interval. These numerical constants apply only to the
+widths specified. In particular the large-width separation
+above \(z_*\) in Theorem~\ref{thm:1} is after the third mode,
+and its constants depend on the distance from \(z_*\).
 
-\subsection{Contours with a prescribed perfect exterior}\label{sec:18.2}
+\subsection{Contours with a prescribed perfect exterior}\label{sec:20.2}
 
 Take a configuration equal to a perfect color class off a
 finite set. Call a unit triangle vacant if none of its sites
@@ -3269,7 +4356,7 @@ is occupied. A contour here is a connected component of the
 vacant triangles, connecting triangles with a common vertex.
 Each has size divisible by 6 and the exact relative Boltzmann
 weight of the configuration is
-\begin{equation}\label{eq:66}
+\begin{equation}\label{eq:contour}
                         \prod_\Gamma z^{-|\Gamma|/6}.
 \end{equation}
 We include the componentwise assertion because counting only
@@ -3297,7 +4384,7 @@ with \(u_\Gamma=(1+X+Y)d_\Gamma,\ v_\Gamma=(X+Y+XY)d_\Gamma\).
 Evaluation at \(X=Y=1\) gives
 \(|\Gamma|=6\sum_{i,j}d_\Gamma(i,j)\).
 Also \(\sum_\Gamma d_\Gamma=d\) by cancellation in the integral
-domain. This proves~\eqref{eq:66} and shows that a full vacancy pattern
+domain. This proves~\eqref{eq:contour} and shows that a full vacancy pattern
 determines the filling with this exterior. The compatibility condition on the weights is that the
 reconstructed occupation have values zero and one and agree
 with the pins.
@@ -3316,7 +4403,7 @@ The script enumerates all compatible independent sets, removes
 the six triangles covered by each particle and finds components
 by intersection of their vertex sets. It checks the total
 and center-occupied polynomials independently by horizontal
-row propagation. Throughout the interval of~\S\ref{sec:18.1},
+row propagation. Throughout the interval of~\S\ref{sec:20.1},
 \[
      1.6446<C_0(1/z)<1.6469,\qquad
      1.5608<C_1(1/z)=C_2(1/z)<1.5630 .
@@ -3328,10 +4415,14 @@ also evaluates center-occupation probability bounds in the
 radius-6 hexagon with each perfect exterior, using separate
 endpoint bounds on numerator and denominator. These intervals
 are \((0.827,0.835)\) for exterior 0 and \((0.020,0.022)\)
-for exterior 1 or 2. These are finite pinned tests. No convergence of a contour expansion near
-\(z_*\) is needed in the argument.
+for exterior 1 or 2. The single-contour sums above are unnormalized
+and include contours at different locations. They do not bound
+the probability of a contour surrounding a given site. The pinned
+center probabilities concern finite hexagons. Neither calculation
+establishes convergence or divergence of a Peierls expansion near
+\(z_*\), and the proof of the phase assertions uses neither.
 
-\subsection{Pressure checks on small tori}\label{sec:18.3}
+\subsection{Pressure checks on small tori}\label{sec:20.3}
 
 Let \(Z_n(z)\) be the ordinary unnormalized partition polynomial
 on the coordinate torus of periods \(n,n\), with \(n=3,6,9\).
@@ -3356,7 +4447,7 @@ The first nonzero terms are \(-18\sigma^2,40\sigma^3,243\sigma^5\),
 respectively. These calculations check both the agreement of
 the initial terms and the onset of a finite-size discrepancy.
 
-\subsection{Products close to the threshold}\label{sec:18.4}
+\subsection{Products close to the threshold}\label{sec:20.4}
 
 For \(x=9/10\) the script encloses the products through exponent
 1600 by rounding down and up at scale \(10^{80}\). Every omitted
@@ -3382,27 +4473,51 @@ The two pressure tests give
 These are checks at two parameters. Positivity of the order
 parameter on the full upper interval follows from~\eqref{eq:55}.
 
-\subsection*{Scope of the companion verification script}
-\addcontentsline{toc}{subsection}{Scope of the companion verification script}
-The proof uses one finite calculation. For both identities in
-\eqref{eq:52}, \texttt{verify.py} checks all coefficients of degrees
-\(0\) through \(432\) by exact integer arithmetic. The bound in
-\S\ref{sec:13.3} proves that factors with exponents above \(432\)
-can be omitted for this check and that these coefficients suffice.
-The other checks test specific instances of transfer-matrix
-commutation, the five-step identities, the two unitary sweeps and
-the rotated traces. They include spectral gaps at \(n=3,6,9,12\)
-and the intervening widths, contour enumeration at radius \(3\),
-center occupation bounds at radius \(6\), and pressure series on
-small tori. Directed interval arithmetic at \(x=9/10\) certifies
-\(0<z-z_c<10^{-28}\). The estimates for unbounded widths and the
-infinite-volume DLR arguments are analytic.
+\subsection{Translation of a boundary test}\label{sec:20.5}
 
-\section*{Author contributions and AI disclosure}
-\addcontentsline{toc}{section}{Author contributions and AI disclosure}
+For the row calculation in~\S\ref{sec:18} take
+\[
+ p=\frac{741}{85},\qquad (r,a,b)=
+ \left(28900,-\frac{1}{1520},\frac{1}{1445}\right).
+\]
+At widths \(3,4,5\) the script checks the two shifted factors
+in~\eqref{eq:4}, with the shift permutation and transpose as
+in~\eqref{eq:pair}. For the first factor, the transpose of the
+second, and the shift at \(t=2\), it compares every entry after
+two ordinary rows with the column trace in~\eqref{eq:column}
+and checks strict positivity. For \(p=4,9\) at \(t=2\) it tests
+all pairs of legal boundary strings of lengths four and five on
+blocks of two and three columns, respectively. It checks the
+good output columns, the two changes of basis and positivity in
+the new bases with \(\delta=10^{-5}\).
+
+At widths \(3,5,6\), \(p=4\) and \(m=4\), it checks both
+orientations of the shifted test for each middle word, and the
+polynomial identity for removing a row with \(k=3\). The square
+geometry is tested for \(r=8,9,10,17,43\) and \(m=4,6,10\),
+including the induced edges, the half weights at the two rings
+and the translated coordinates. A separate finite matrix checks
+the direct sum over endpoint bins, with powers of two for the
+reciprocal rescalings.
+
+Finally the script enumerates the free \(5\)-by-\(5\) square at
+\(z=16\). It checks the joint law of the two rings against
+\eqref{eq:endpoints} after cancellation of the bulk factors.
+For occupation at the origin and at \((1,1)\) it checks the
+second-moment identity for the two predictions and bounds the
+rounding error and conditional variances with mesh \(1/5\).
+These small examples test identities used in~\S\ref{sec:19}.
+The uniform overlap of long boundaries, the entropy bound and
+the infinite-volume conclusions are proved analytically.
+
+\section*{Acknowledgments}
+\addcontentsline{toc}{section}{Acknowledgments}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
-\begin{thebibliography}{10}
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{3pt}
+\setlength{\parskip}{0pt}
 \addcontentsline{toc}{section}{References}
 
 \bibitem{Baxter1980}
@@ -3414,6 +4529,16 @@ R.~J. Baxter,
 R.~J. Baxter,
 \href{https://doi.org/10.1007/BF01011427}{Rogers--Ramanujan identities in the hard hexagon model},
 \emph{J. Stat. Phys.} \textbf{26} (1981), no.~3, 427--452.
+
+\bibitem{BaxterBook}
+R.~J. Baxter,
+\href{https://physics.anu.edu.au/research/ftp/_files/Exactly.pdf}{\emph{Exactly Solved Models in Statistical Mechanics}},
+Academic Press, London, 1982, Chapter~14.
+
+\bibitem{Andrews}
+G.~E. Andrews,
+\href{https://doi.org/10.1073/pnas.78.9.5290}{The hard-hexagon model and Rogers--Ramanujan type identities},
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{78} (1981), no.~9, 5290--5292.
 
 \bibitem{Pearce}
 R.~J. Baxter and P.~A. Pearce,
@@ -3431,12 +4556,47 @@ R. Peled and Y. Spinka,
 in \emph{Sojourns in Probability Theory and Statistical Physics~-- I},
 Springer, 2019, 246--320.
 
+\bibitem{Heilmann}
+O.~J. Heilmann and E.~Praestgaard,
+\href{https://doi.org/10.1007/BF01016795}{Phase transition of hard hexagons on a triangular lattice},
+\emph{J. Stat. Phys.} \textbf{9} (1973), no.~1, 23--44.
+
 \bibitem{Mazel}
 A. Mazel, I. Stuhl and Y. Suhov,
 \href{https://doi.org/10.1007/s00023-025-01567-x}{High-density hard-core model on triangular and hexagonal lattices},
 \emph{Ann. Henri Poincar\'e} \textbf{26} (2025), no.~9, 3321--3381.
 The theorem numbers cited in the introduction refer to the
-\href{https://arxiv.org/abs/1803.04041}{authors' text}.
+\href{https://arxiv.org/pdf/1803.04041}{authors' text, pp.~20--22}.
+
+\bibitem{Bai}
+X.~Bai,
+\href{https://github.com/wwwbxy123/physics-commons-solutions/tree/main/pc-90685}{Non-uniqueness of Gibbs measures for hard hexagons at all activities \(z\ge100\)},
+preprint and computations, 2026.
+
+\bibitem{Ma}
+Y.~Ma,
+\href{https://github.com/yuema137/physics-commons-tasks/tree/4ce71153ff82faf878c5f27ac3c90dcada12bcbb/results/pc-090685-hexagon-contours}{Hard hexagons: interpolating contour polynomials down to 98},
+preprint and computations, 2026.
+
+\bibitem{Eriksson}
+L. Eriksson,
+\href{https://doi.org/10.5281/zenodo.25494622}{Certified hard-core lattice gas uniqueness and strong spatial mixing bounds via zero-grid double-Legendre contraction and dynamic Weitz SAW automata},
+Zenodo preprint, 2026.
+
+\bibitem{Hernandez}
+J. Hernandez,
+\href{https://doi.org/10.5281/zenodo.25150243}{Strong spatial mixing for the hard-core model on the Archimedean lattices and on \(\mathbb Z^3,\ldots,\mathbb Z^6\)},
+Zenodo preprint, 2026.
+
+\bibitem{Qian}
+Q.~Qian,
+\href{https://github.com/QingyunQian/OpenProblemHunter/tree/main/problems/PC-090685-result}{Hard hexagons have exponential spatial mixing through activity 2.57},
+preprint and computations, 2026.
+
+\bibitem{Triangle}
+J.~Damb\"ock,
+\href{https://github.com/JD-AI-Research-Labs/physics-commons-pc90685}{Strong spatial mixing for hard hexagons through activity 3.64},
+preprint and computations, 2026.
 
 \bibitem{Fendley}
 P. Fendley, K. Sengupta and S. Sachdev,

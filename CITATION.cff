@@ -10,12 +10,15 @@ authors:
   - given-names: Peiwei
     family-names: Wu
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.0.0"
+version: "2.0.0"
+license: CC-BY-4.0
 date-released: "2026-12-29"
 repository-code: "https://github.com/zxcipo753/exact-critical-fugacity-phase-transition-hard-hexagon-model"
 keywords:
   - hard-hexagon model
   - critical fugacity
   - Gibbs measures
+  - phase coexistence
+  - translation invariance
   - transfer matrices
   - Rogers-Ramanujan identities

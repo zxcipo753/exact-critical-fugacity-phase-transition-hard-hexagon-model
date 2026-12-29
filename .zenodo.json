@@ -5,14 +5,17 @@
   "creators": [
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485"
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
     },
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669"
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
     }
   ],
-  "version": "1.0.0",
+  "version": "2.0.0",
   "publication_date": "2026-12-29",
-  "description": "We prove that the hard-core lattice gas on the triangular lattice (the hard-hexagon model) has critical fugacity z_c = (11 + 5√5)/2, with a unique infinite-volume DLR Gibbs measure, exponential decay of covariances and exponential mixing in total variation for every 0 ≤ z < z_c, and exactly three periodic extremal DLR measures for every z > z_c. Each of the three is extremal among all DLR measures, and their convex combinations exhaust the periodic DLR measures. Thus inf{z ≥ 0 : |𝒢(z)| > 1} = z_c, where 𝒢(z) is the set of DLR measures. In the Rogers–Ramanujan parameter x, Baxter’s sublattice order parameter is A − B = Q(x)Q(x⁵)/Q(x³)² > 0, where Q(x) = ∏_{n≥1}(1 − xⁿ). As z decreases to z_c, it is asymptotic to (3/√5)((z − z_c)/(5√5 z_c))^(1/9). We derive the spectral estimates and product formulas from finite transfer identities and use them to control Gibbs boundary conditions. We leave open uniqueness at z_c and the existence of nonperiodic extremal measures above z_c. The companion script verify.py checks the two product identities through degree 432 and tests finite transfer matrices, spectral gaps, contours, pinned occupation probabilities, torus pressures and near-critical product bounds."
+  "description": "For the nearest-neighbor hard-core gas on the triangular lattice, the critical fugacity is z_c = (11 + 5√5)/2. For 0 ≤ z < z_c there is a unique infinite-volume DLR Gibbs measure. Local covariances decay exponentially. In a square of radius R, the influence of an arbitrary exterior on the joint law within radius ⌊R/4⌋ is exponentially small in total variation. For every finite z > z_c the entire Gibbs simplex is the convex hull of three extremal states, each favoring a different color class. No nonperiodic extremal measure exists. The classification extends from periodic states to all Gibbs measures by comparing the joint law on a square boundary with its translate inside the same annulus. Every DLR measure is invariant under the index-three sublattice of color-preserving translations for z ≥ z_c. At z = z_c uniqueness remains open. For a fixed window and a fixed color-preserving translation in a square of radius R, the total variation distance between the two window laws is O(R^(-1/2)) uniformly in the exterior. In the Rogers–Ramanujan parameter x, Baxter’s sublattice order parameter is A − B = Q(x)Q(x⁵)/Q(x³)² with Q(x) = ∏_{n≥1}(1 − xⁿ). As z decreases to z_c from above it is asymptotic to (3/√5)((z − z_c)/(5√5 z_c))^(1/9).",
+  "license": "cc-by-4.0"
 }
