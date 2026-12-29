@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Exact finite checks for the hard-hexagon model (Python 3.8+, standard library).
+"""Finite checks for the hard-hexagon model. Run with Python 3.8 or later.
 
-Run with python3 verify.py. The integer coefficient test in Section 13.3
-is the computational step in the proof. The other tests illustrate finite
-cases, including the two orientations of a translated boundary test.
-Estimates for arbitrary widths and infinite-volume laws are analytic.
+All calculations use standard-library integers and rational numbers. The two
+product identities use exact initial coefficients. The critical estimates use
+directed bounds for the moment, zero exclusion and the Perron integral.
+The remaining tests check finite identities or illustrate finite examples.
+See the paper for the analytic arguments, including the infinite-volume limits.
 """
 
 from collections import Counter
 from fractions import Fraction as F
 from functools import lru_cache
 from itertools import product
-from math import gcd
+from math import gcd, isqrt
 
 
 def require(condition, context):
@@ -828,7 +829,7 @@ def check_near_critical_products():
         11 < zl <= zh and disc(zl) > 0 > disc(zh - F(1, 10**28)), "near-critical activity"
     )
     require(F(32465, 10**8) < ml <= mh < F(32466, 10**8), "near-critical product value")
-    print("PASS  x=9/10: 0 < z-z_* < 10^-28, 0.00032465 < M < 0.00032466")
+    print("PASS  x=9/10: 0 < z-z_c < 10^-28, 0.00032465 < M < 0.00032466")
 
     # Test the cubic of the high-density pressure and the signed branch.
     f5, g5 = bounds(lambda j: j % 5 == 0)
@@ -857,7 +858,7 @@ def check_near_critical_products():
     low_l = vl**2 * q5**3 * q2**2 * q3**3 / (uh**3 * Q6**6 * Q1)
     low_h = vh**2 * Q5**3 * Q2**2 * Q3**3 / (ul**3 * q6**6 * q1)
     require(F(23144002, 10**7) < low_l <= low_h < F(23144003, 10**7), "disordered pressure")
-    print("PASS  Signed nome -9/10: 0 < z_*-z < 10^-6, both pressure intervals")
+    print("PASS  Signed nome -9/10: 0 < z_c-z < 10^-6, both pressure intervals")
 
 
 # Translation of a boundary test and the finite-volume estimate.
@@ -1190,6 +1191,242 @@ def check_ring_law():
     print("PASS  5 by 5 ring disintegration, prediction losses and rounded bins")
 
 
+# Critical row algebra and alternating transfer.
+def paths(size):
+    """Independent words on a path, with both endpoints retained."""
+    return [a for a in product(range(2), repeat=size)
+            if all(i*j == 0 for i, j in zip(a, a[1:]))]
+
+
+def check_theta():
+    # Return the j in a signed [x+j], or None if unsupported.
+    def shift(i, s, t):
+        if s[:i] != t[:i] or s[i+1:] != t[i+1:]:
+            return None
+        neighbors = s[i-1] + s[i+1]
+        if neighbors:
+            return 1 if neighbors == 1 else -1
+        return (4*s[i]-2) if s[i] == t[i] else 0
+
+    states = paths(4)
+    table = {}
+    for s, t in product(states, repeat=2):
+        left, right = [], []
+        for m, l in product(states, repeat=2):
+            a, b, c = shift(1, s, m), shift(2, m, l), shift(1, l, t)
+            if None not in (a, b, c):
+                left.append((a, b, c))
+            c, b, a = shift(2, s, m), shift(1, m, l), shift(2, l, t)
+            if None not in (a, b, c):
+                right.append((a, b, c))
+        if s[::3] != t[::3]:
+            require(not (left or right), "endpoint sectors")
+            continue
+        residues = {(a+b) % 5 for a, b, c in left+right}
+        require(left and right and len(residues) == 1, (s, t, residues))
+        table[s, t] = residues.pop()
+        if table[s, t] == 0:
+            require(left == right == [(0, 0, 1)], (s, t, left, right))
+    require(len(table) == 18, "face coefficients")
+    require([st for st in table if not table[st]] ==
+            [((0, 1, 0, 0), (0, 0, 1, 0))], "exceptional coefficient")
+    # Entries follow the order within each endpoint sector in the paper.
+    for labels, expected in [
+        (("0000", "0010", "0100"), ((1, 3, 1), (1, 3, 1), (3, 0, 3))),
+        (("0001", "0101"), ((4, 4), (1, 1))),
+        (("1000", "1010"), ((4, 1), (4, 1))),
+        (("1001",), ((2,),)),
+    ]:
+        sector = [tuple(map(int, label)) for label in labels]
+        found = tuple(tuple(table[s, t] for t in sector) for s in sector)
+        require(found == expected, ("theta table", labels, found))
+    print("PASS  18 theta multipliers and the exceptional coefficient")
+
+
+def check_local():
+    # Polynomials in t=sqrt(phi), reduced by t^4=t^2+1.
+    def reduce_poly(p):
+        p = list(p)
+        while len(p) > 4:
+            a = p.pop()
+            p[-2] += a
+            p[-4] += a
+        return tuple(p+[0]*(4-len(p)))
+
+    def add(*polys):
+        return tuple(map(sum, zip(*polys)))
+
+    def mul(*polys):
+        out = (1, 0, 0, 0)
+        for y in polys:
+            out = reduce_poly(sum(a*y[k-j] for j, a in enumerate(out)
+                                  if 0 <= k-j < 4) for k in range(7))
+        return out
+
+    def power(x, m):
+        return mul(*([x]*m))
+
+    zero, one = reduce_poly([]), mul()
+    t = reduce_poly([0, 1])
+    phi = mul(t, t)
+    inv = reduce_poly([-1, 0, 1])
+    neg = reduce_poly([1, 0, -1])
+    off = mul(t, neg)
+    require(mul(inv, phi) == one and mul(off, off) == inv, "inverses")
+    pr = reduce_poly([0, 0, 0, -1])
+
+    def e(a, b):
+        if a[::2] != b[::2] or a[0] != a[2]:
+            return zero
+        if a[0]:
+            return phi
+        return power(off, a[1]+b[1])
+
+    def block(a, b):
+        if any(i*j for i, j in zip(a, b)):
+            return zero
+        return mul(power(pr, a[1]+b[1]),
+                   power(neg, a[1]*(b[0]+b[2])+b[1]*(a[0]+a[2])))
+
+    words = paths(3)
+    for a, b in product(words, repeat=2):
+        require(add(*(mul(e(a, l), block(l, b)) for l in words)) ==
+                add(*(mul(block(a, l), e(l, b)) for l in words)), (a, b))
+        require(add(*(mul(e(a, l), e(l, b)) for l in words)) ==
+                mul(phi, e(a, b)), "rank-one relation")
+    d = [phi, one]
+    for a, b in product(range(2), repeat=2):
+        values = [d[q] for q in (1, 0)
+                  if (a == b if q else not (a*b))]
+        require(add(*values) == mul(d[a], d[b]), "basis constant")
+    print("PASS  two-face limit, local generator and dimension factors")
+
+
+# Represent real endpoints by integers in units of 1/SCALE.
+SCALE = 10**10
+C_LO = isqrt(3*SCALE*SCALE)//2
+PHI_HI = (SCALE+isqrt(5*SCALE*SCALE)+2)//2
+PI_LO = 314*SCALE//100
+
+
+def up(num, den):
+    require(den > 0, "positive divisor")
+    return (num+den-1)//den
+
+
+def sqrt_up(square):
+    return isqrt(square)+1
+
+
+def expneg_hi(x):
+    """An upper bound for exp(-x/SCALE), scaled by SCALE."""
+    require(x >= 0, "nonnegative argument")
+    total = term = SCALE
+    for j in range(1, 51):
+        term = (term*x)//(SCALE*j)
+        total += term
+    return up(SCALE*SCALE, total)
+
+
+def expneg_lo(x):
+    """Lower bound using the geometric tail after the 40th term."""
+    require(0 <= x <= 10*SCALE, "exponential range")
+    total = term = SCALE
+    for j in range(1, 41):
+        term = up(term*x, SCALE*j)
+        total += term
+    return SCALE*SCALE//(total+2*term)
+
+
+def check_constants():
+    # pi/4 = 4 atan(1/5) - atan(1/239).
+    require(4*(4*(F(1, 5)-F(1, 375))-F(1, 239)) > F(PI_LO, SCALE), "pi")
+    require(2*C_LO > 1732*SCALE//1000 and 2*(C_LO+1) < 1733*SCALE//1000, "sqrt 3")
+    require(PHI_HI < 16181*SCALE//10000, "phi")
+    require(expneg_hi(18*SCALE) < SCALE//10**7, "integral tails")
+    require(F(197, 100) > F(23, 100)+F(2*(C_LO+1), SCALE), "Bessel comparison")
+    require(F(1, 1)/(F(1732, 1000)*F(82, 100)) < F(84, 100)**2,
+            "large I cutoff")
+    require(2*F(PHI_HI, PI_LO)*F(82, 100) < F(85, 100), "large I slope")
+    print("PASS  scalar cutoffs and strict projection comparison")
+
+
+def check_integrals():
+    # Left rectangles on 0 <= v <= 32. All contributions rounded up.
+    steps = 1024
+    grid = []
+    total = 0
+    for j in range(32*steps):
+        v = j*SCALE//steps
+        r = isqrt(SCALE*SCALE+v*v)
+        k = up(SCALE**3, 2*C_LO*(r+C_LO))
+        p = up(SCALE**3, 4*r*r-SCALE*SCALE)
+        grid.append((k, up(k+p, 2), expneg_hi(3*r//2)))
+        total += expneg_hi(2*C_LO*r//SCALE)
+    perron = up(4*(C_LO+1)*total, PI_LO*steps) + SCALE//10000
+    require(perron < 23*SCALE//100, ("Perron", perron))
+    require(F(perron, SCALE) == F(2212120849, 10000000000), "Perron rounding")
+    print("PASS  Perron integral upper bound", F(perron, SCALE))
+
+    def term(j, k, w):
+        lower = SCALE-sqrt_up(j*k)
+        if lower <= 0:
+            return PHI_HI
+        u = up(SCALE*w, lower)
+        return min(PHI_HI, 2*u+up(u*u, SCALE))
+
+    j = 30*SCALE
+    upper_bounds = []
+    for step in range(12):
+        total = sum(term(j, k, w)+term(j, pair, w) for k, pair, w in grid)
+        whole = up(SCALE*total, PI_LO*steps) + SCALE//10000
+        j = 197*SCALE//100+whole
+        upper_bounds.append(up(1000*j, SCALE))
+        require(j <= 30*SCALE, "integral tail regime")
+        if j < 38*SCALE//10:
+            break
+    require(j < 38*SCALE//10, ("moment", j))
+    require(upper_bounds == [14678, 7885, 5104, 4170, 3892, 3811, 3788],
+            ("moment enclosure sequence", upper_bounds))
+    print("PASS  moment upper bounds rounded up in thousandths", upper_bounds)
+
+
+def check_zeros():
+    # u in [1/2,1] and r in [1,3.3], mesh 1/1000 by 1/200.
+    # b(u)=u/2+c*sqrt(1-u*u) is decreasing here.
+    def b_lo(u):
+        return u//2 + C_LO*isqrt(SCALE*SCALE-u*u)//SCALE
+
+    def b_hi(u):
+        return min(SCALE, up(u, 2) + up((C_LO+1)*sqrt_up(SCALE*SCALE-u*u), SCALE))
+
+    # Precompute decreasing exp(-x) bounds at multiples of .001.
+    lo = [expneg_lo(i*SCALE//1000) for i in range(6001)]
+    hi = [expneg_hi(i*SCALE//1000) for i in range(6001)]
+    threshold = 38*SCALE*SCALE//10
+    discarded = tested = 0
+    for i in range(500, 1000):
+        u = i*SCALE//1000
+        b = b_lo(u+SCALE//1000)
+        B = b_hi(u)
+        for j in range(200, 660):
+            r, R = j*SCALE//200, (j+1)*SCALE//200
+            if 2*u*(r+u) > threshold:
+                discarded += 1
+                continue
+            l = 2000*C_LO*r*b//SCALE**3
+            h = up(2000*(C_LO+1)*R*B, SCALE**3)
+            v, V = lo[h], hi[l]
+            cos_lower = max(-SCALE, SCALE-up(3*(R*R-SCALE*SCALE)*(SCALE*SCALE-b*b), 2*SCALE**3))
+            mod_sq = SCALE*SCALE+v*v+2*cos_lower*(v if cos_lower >= 0 else V)
+            require(2*b*(r+b)*mod_sq > threshold*SCALE*SCALE, ("zero", i, j))
+            tested += 1
+    require(discarded + tested == 230000, "complete rectangle cover")
+    require(tested == 89194, "zero interval count")
+    print("PASS  zero exclusion over 230000 rectangles,", tested,
+          "requiring the second bound")
+
+
 def main():
     check_algebra()
     check_spectra()
@@ -1203,6 +1440,12 @@ def main():
     check_geometry()
     check_endpoint_bins()
     check_ring_law()
+    check_local()
+    check_theta()
+    check_constants()
+    check_integrals()
+    check_zeros()
+    print("PASS  All critical finite certificates")
     print("PASS  All finite checks")
 
 
