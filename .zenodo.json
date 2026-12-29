@@ -1,5 +1,5 @@
 {
-  "title": "Exact Critical Fugacity and Phase Transition for the Hard-Hexagon Model",
+  "title": "Gibbs Measures for the Hard-Hexagon Model at All Activities",
   "upload_type": "publication",
   "publication_type": "preprint",
   "creators": [
@@ -14,8 +14,8 @@
       "affiliations": []
     }
   ],
-  "version": "3.0.0",
+  "version": "3.1.0",
   "publication_date": "2026-12-29",
-  "description": "For the hard-hexagon model on the triangular lattice, with z_c = (11 + 5√5)/2, we prove uniqueness of the infinite-volume DLR Gibbs measure and exponential mixing in total variation for 0 ≤ z < z_c, uniqueness at z = z_c with occupation probability (5 − √5)/10, and, for every finite z > z_c, the classification 𝒢(z) = conv{μ₀, μ₁, μ₂} with exactly three extremal states, all periodic, and order parameter M(z) ∼ (3/√5)((z − z_c)/(5√5 z_c))^(1/9) as z decreases to z_c. In a square of radius R below the transition, the estimate holds on the concentric square of radius ⌊R/4⌋. At the transition the maximal total variation distance between the laws on any fixed window tends to zero over all pairs of legal exteriors. To prove critical uniqueness we show that a single row determines the plane law and that each extremal law is translation invariant. Two distinct such laws would yield asymptotically orthogonal vectors whose squared projections onto the same Perron line both exceed one half by a fixed amount.",
+  "description": "For the hard-core gas with nearest-neighbor exclusion on the triangular lattice, we classify all Gibbs measures at every finite nonnegative activity. The measure is unique up to and including the critical activity (11 + 5√5)/2. Above it every measure is a unique mixture of three ordered extreme laws, and the sublattice density contrast vanishes with exponent 1/9. Below the transition the influence of arbitrary exteriors decays exponentially with depth. At criticality every fixed window loses its dependence on the exterior uniformly. The oscillation of a finite linear combination of occupations is o(R^(-2/15)) exactly when its three color sums agree. Critical uniqueness follows from entropy comparisons for rows and a bound on the second singular value of an alternating critical transfer matrix. For two independent Gibbs samples at any positive finite activity, there is almost surely at most one infinite disagreement component. When present it has one end and its convex hull is the plane. For every positive activity up to and including criticality, all monochromatic occupied clusters at spacing √3 are finite and the even and odd disagreement connection probabilities have equal limits.",
   "license": "cc-by-4.0"
 }

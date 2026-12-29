@@ -1,37 +1,46 @@
-# Exact Critical Fugacity and Phase Transition for the Hard-Hexagon Model
+# Gibbs Measures for the Hard-Hexagon Model at All Activities
 
-Qian Peng and Peiwei Wu · December 29, 2026  
-Corresponding author [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
+Qian Peng and Peiwei Wu · v3.1.0 · December 29, 2026  
+Correspondence to Qian Peng at [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au).
 
-[Paper](main.pdf) · [LaTeX source](main.tex) · [Verification script](verify.py) · [Citation](CITATION.cff)
+[Article](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Citation](CITATION.cff)
 
-The hard-hexagon model is the nearest-neighbor hard-core gas on the triangular lattice. Let $\mathcal G(z)$ denote its infinite-volume DLR Gibbs measures and set $z_c=(11+5\sqrt5)/2$.
+The [previous release](https://doi.org/10.5281/zenodo.25763078) appeared under the title *Exact Critical Fugacity and Phase Transition for the Hard-Hexagon Model*. The present article gives an analytic proof of critical uniqueness and studies the geometry of two independent samples. A subsequent companion preprint ([doi:10.5281/zenodo.25765768](https://doi.org/10.5281/zenodo.25765768)) treats the critical torus partition function in the same alternating-transfer normalization and derives the matching gap limit along widths divisible by $6$.
 
-- **Below the transition** ($0\le z<z_c$), there is one Gibbs measure. Local covariances decay exponentially. For a square of radius $R$, changing the legal exterior changes the joint law within radius $\lfloor R/4\rfloor$ by at most $C(z)e^{-c(z)R}$ in total variation.
-- **At the transition** ($z=z_c$), there is one Gibbs measure. The maximal total variation distance on every fixed finite window tends to zero over all pairs of legal exteriors. The result gives no critical rate. Each site is occupied with probability $(5-\sqrt5)/10$. Each of the three color classes contributes $(5-\sqrt5)/30$ particles per vertex of the whole lattice.
-- **Above the transition** (finite $z>z_c$), every Gibbs measure is a unique mixture of $\mu_0,\mu_1,\mu_2$. Each favors one color class. These are all the extremal states, so no nonperiodic extremal state occurs.
+## Gibbs measures and boundary conditions
 
-In the Rogers–Ramanujan parameter $x$ specified in the main theorem, the difference between favored and unfavored site probabilities is
+The hard-hexagon model is the nearest-neighbor hard-core gas on the triangular lattice. Theorem A classifies its Gibbs measures at every finite activity $z\ge0$. Write $z_c=(11+5\sqrt5)/2$.
 
-$$
-M(z)=\frac{Q(x)Q(x^5)}{Q(x^3)^2}
-\sim \frac{3}{\sqrt5}\left(\frac{z-z_c}{5\sqrt5\,z_c}\right)^{1/9}
-\quad(z\downarrow z_c),\qquad Q(x)=\prod_{n\ge1}(1-x^n).
-$$
+- At zero activity only the empty configuration occurs. For $0<z<z_c$ there is a unique law with exponential correlation decay. In any finite region a single coupling controls disagreement at all sites exponentially in their distance to the whole complement. Theorem 10 also treats slowly varying subcritical activities.
+- At $z_c$ the unique law has density $(5-\sqrt5)/10$. The three-color pressure is differentiable there, and the influence of arbitrary legal exteriors tends uniformly to zero on each fixed window. For a finite linear combination of occupations the oscillation is $o(R^{-2/15})$ exactly when the coefficient sums on the three colors agree (Theorem 19). For one site the scaled oscillation has positive limsup. A matching upper bound remains open.
+- For $z>z_c$ every law is a unique mixture of three color-ordered extreme laws. Theorem A gives the Rogers–Ramanujan product for their density contrast $M(z)$ and its exponent $1/9$ as $z$ decreases to $z_c$.
+
+## Independent samples
+
+Theorem B bounds the total variation on a window by its probability of meeting an infinite disagreement component. Long simple disagreement paths from a fixed site use each contact label with positive linear frequency. At any positive finite activity there is almost surely at most one infinite component. When present it has one end and its convex hull is the plane. For distinct extreme laws it exists almost surely.
+
+For every $0<z\le z_c$, in two independent samples from $\mu_z$ the monochromatic occupied clusters at spacing $\sqrt3$ are finite. The even and odd connection probabilities both tend to $\tau_z^2/2$, where $\tau_z$ is the probability that the origin belongs to an infinite disagreement component. At criticality, whether $\tau_{z_c}=0$ remains open.
 
 ## Reproduction
 
-Run these commands from this directory before rebuilding the PDF.
+Run the following commands in this directory before rebuilding the article.
 
 ~~~sh
 shasum -a 256 -c SHA256SUMS.txt
-python3 verify.py
+OMP_NUM_THREADS=1 python3 -I -B verify.py
+OMP_NUM_THREADS=1 python3 -I -B -O verify.py
 ~~~
 
-The script uses only the Python 3.8 or later standard library. It exits zero on success and ends with `PASS  All finite checks`.
+Python 3.8 or later suffices, with only the standard library. Both runs execute the same 20 suites and exit with status zero. Their output is byte-for-byte identical, with 35 PASS lines ending in `PASS  All finite checks completed`.
 
-- Section 13.3 uses the two integer coefficient checks through degree 432.
-- Section 27.6 gives the directed bounds for the critical proof. The moment is at most 3.788. The zero exclusion covers 230,000 rectangles, of which 89,194 need the second bound. The upper bound for the Perron integral is 2212120849/10000000000. The script also checks the 18 theta multipliers, the local generator relations and the dimension factors.
-- Sections 27.1–27.5 describe finite tests of row transfers, spectral bounds, contours, torus series, products and boundary comparisons. The uniform estimates and infinite-volume arguments are proved in the paper.
+Section 13.3 gives the integer coefficient calculation for the two product identities through degree 432 inclusive. It enters the ordered densities and the quantitative conclusions using their contrast. The three-row identity in Section 21 separates the ordered states analytically. The phase count, critical uniqueness, strip estimates and infinite-volume arguments are proved in the article. The other suites are finite examples, described in Section 27, including the critical transfers, contour algebra and path geometry in Section 27.6.
 
-Rebuild with `tectonic main.tex`. The bibliography is included in the source. The manifest covers the distributed PDF, source, script, README and citation file. A rebuild can change the PDF timestamp and checksum.
+Rebuild the PDF using Tectonic. The bibliography is included in the source.
+
+~~~sh
+tectonic -X compile --keep-logs main.tex
+~~~
+
+The manifest covers the distributed PDF, TeX source, Python script, README and citation file. A rebuild may change the PDF timestamp and checksum.
+
+The article and accompanying materials are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Finite checks for the hard-hexagon model. Run with Python 3.8 or later.
+"""Exact finite checks for hard hexagons. Python 3.8+, standard library only.
 
-All calculations use standard-library integers and rational numbers. The two
-product identities use exact initial coefficients. The critical estimates use
-directed bounds for the moment, zero exclusion and the Perron integral.
-The remaining tests check finite identities or illustrate finite examples.
-See the paper for the analytic arguments, including the infinite-volume limits.
+The two product identities in Section 13.3 use exact integer coefficients
+through degree 432 for the ordered densities and their quantitative
+consequences. The other tests are finite examples. The phase count,
+critical uniqueness and the spectral estimates are proved analytically
+in the accompanying paper.
 """
 
 from collections import Counter
 from fractions import Fraction as F
 from functools import lru_cache
 from itertools import product
-from math import gcd, isqrt
+from math import gcd
 
 
 def require(condition, context):
@@ -247,7 +247,7 @@ def check_algebra():
             check_fusion(n, z, [X] * n, one)
             seq = [X, Y, shift(X, 1), shift(Y, -1), Y, X][:n]
             check_fusion(n, z, seq, [F(i + 2, 7) for i in range(n)])
-    print("PASS  Row commutation, local derivative, five steps, fusion, rotated traces")
+    print("PASS  Homogeneous commutation, local derivative, five steps, fusion, rotated traces")
     for first in (True, False):
         check_sweep(first)
     print("PASS  Exact open sweeps on both unitary boundaries, 3 and 6 faces")
@@ -858,7 +858,7 @@ def check_near_critical_products():
     low_l = vl**2 * q5**3 * q2**2 * q3**3 / (uh**3 * Q6**6 * Q1)
     low_h = vh**2 * Q5**3 * Q2**2 * Q3**3 / (ul**3 * q6**6 * q1)
     require(F(23144002, 10**7) < low_l <= low_h < F(23144003, 10**7), "disordered pressure")
-    print("PASS  Signed nome -9/10: 0 < z_c-z < 10^-6, both pressure intervals")
+    print("PASS  Lower product parameter sigma = -9/10: 0 < z_c-z < 10^-6, both pressure intervals")
 
 
 # Translation of a boundary test and the finite-volume estimate.
@@ -1191,240 +1191,535 @@ def check_ring_law():
     print("PASS  5 by 5 ring disintegration, prediction losses and rounded bins")
 
 
-# Critical row algebra and alternating transfer.
-def paths(size):
-    """Independent words on a path, with both endpoints retained."""
-    return [a for a in product(range(2), repeat=size)
-            if all(i*j == 0 for i, j in zip(a, a[1:]))]
+def vec_add(a, b):
+    return a[0]+b[0], a[1]+b[1]
 
 
-def check_theta():
-    # Return the j in a signed [x+j], or None if unsupported.
-    def shift(i, s, t):
-        if s[:i] != t[:i] or s[i+1:] != t[i+1:]:
-            return None
-        neighbors = s[i-1] + s[i+1]
-        if neighbors:
-            return 1 if neighbors == 1 else -1
-        return (4*s[i]-2) if s[i] == t[i] else 0
-
-    states = paths(4)
-    table = {}
-    for s, t in product(states, repeat=2):
-        left, right = [], []
-        for m, l in product(states, repeat=2):
-            a, b, c = shift(1, s, m), shift(2, m, l), shift(1, l, t)
-            if None not in (a, b, c):
-                left.append((a, b, c))
-            c, b, a = shift(2, s, m), shift(1, m, l), shift(2, l, t)
-            if None not in (a, b, c):
-                right.append((a, b, c))
-        if s[::3] != t[::3]:
-            require(not (left or right), "endpoint sectors")
-            continue
-        residues = {(a+b) % 5 for a, b, c in left+right}
-        require(left and right and len(residues) == 1, (s, t, residues))
-        table[s, t] = residues.pop()
-        if table[s, t] == 0:
-            require(left == right == [(0, 0, 1)], (s, t, left, right))
-    require(len(table) == 18, "face coefficients")
-    require([st for st in table if not table[st]] ==
-            [((0, 1, 0, 0), (0, 0, 1, 0))], "exceptional coefficient")
-    # Entries follow the order within each endpoint sector in the paper.
-    for labels, expected in [
-        (("0000", "0010", "0100"), ((1, 3, 1), (1, 3, 1), (3, 0, 3))),
-        (("0001", "0101"), ((4, 4), (1, 1))),
-        (("1000", "1010"), ((4, 1), (4, 1))),
-        (("1001",), ((2,),)),
-    ]:
-        sector = [tuple(map(int, label)) for label in labels]
-        found = tuple(tuple(table[s, t] for t in sector) for s in sector)
-        require(found == expected, ("theta table", labels, found))
-    print("PASS  18 theta multipliers and the exceptional coefficient")
+def vec_scale(k, v):
+    return k*v[0], k*v[1]
 
 
-def check_local():
-    # Polynomials in t=sqrt(phi), reduced by t^4=t^2+1.
-    def reduce_poly(p):
-        p = list(p)
-        while len(p) > 4:
-            a = p.pop()
-            p[-2] += a
-            p[-4] += a
-        return tuple(p+[0]*(4-len(p)))
+def radius(v):
+    return max(abs(v[0]), abs(v[1]), abs(v[0]+v[1]))
 
-    def add(*polys):
-        return tuple(map(sum, zip(*polys)))
 
-    def mul(*polys):
-        out = (1, 0, 0, 0)
-        for y in polys:
-            out = reduce_poly(sum(a*y[k-j] for j, a in enumerate(out)
-                                  if 0 <= k-j < 4) for k in range(7))
-        return out
+def edge(a, b):
+    return frozenset((a, b))
 
-    def power(x, m):
-        return mul(*([x]*m))
 
-    zero, one = reduce_poly([]), mul()
-    t = reduce_poly([0, 1])
-    phi = mul(t, t)
-    inv = reduce_poly([-1, 0, 1])
-    neg = reduce_poly([1, 0, -1])
-    off = mul(t, neg)
-    require(mul(inv, phi) == one and mul(off, off) == inv, "inverses")
-    pr = reduce_poly([0, 0, 0, -1])
+def edges(vs):
+    return {edge(x, y) for x in vs for y in around(x) if y in vs}
 
-    def e(a, b):
-        if a[::2] != b[::2] or a[0] != a[2]:
+
+def components(mask, adj):
+    while mask:
+        frontier = mask & -mask
+        group = 0
+        while frontier:
+            mask ^= frontier
+            group |= frontier
+            neighbors = 0
+            for j in bits(frontier):
+                neighbors |= adj[j]
+            frontier = neighbors & mask
+        yield group
+
+
+def swap_test():
+    # Compare each unordered pair of site bits with its full orientation
+    # fiber, also when unequal exterior pins force some components.
+    sites = sorted((i, j) for i in range(-2, 3) for j in range(-2, 3)
+                   if radius((i, j)) <= 1)
+    index = {x: 1 << j for j, x in enumerate(sites)}
+    adj = [sum(index.get(y, 0) for y in around(x)) for x in sites]
+    def nbr(x):
+        a = 0
+        for j in bits(x):
+            a |= adj[j]
+        return a
+    legal = [x for x in range(1 << len(sites)) if not nbr(x) & x]
+    outer = sorted(set().union(*(set(around(x)) for x in sites))-set(sites))
+    blocked = {0}
+    for mask in range(1 << len(outer)):
+        occ = {outer[j] for j in bits(mask)}
+        if not edges(occ):
+            blocked.add(sum(index[v] for v in sites if occ.intersection(around(v))))
+    count = free_count = forced_count = 0
+    for a, b in product(sorted(blocked), repeat=2):
+        pairs = [(x, y) for x, y in product(legal, repeat=2) if not (x & a or y & b)]
+        possible = set(pairs)
+        fibers = Counter((x ^ y, x & y) for x, y in pairs)
+        for x, y in pairs:
+            count += 1
+            d = x ^ y
+            exponent = pop(x)+pop(y)
+            free = 0
+            for group in components(d, adj):
+                require(not nbr(group) & (x & y), "shared vacancy screen")
+                require(not nbr(group) & (d ^ group), "component maximality")
+                for i in bits(group):
+                    other = y if x >> i & 1 else x
+                    require(adj[i] & d == adj[i] & other, "bipartition")
+                if group & (a | b):
+                    forced_count += 1
+                    require((x ^ group, y ^ group) not in possible, "forced orientation")
+                else:
+                    free_count += 1
+                    free += 1
+                    u, v = x ^ group, y ^ group
+                    require((u, v) in possible and (u ^ group, v ^ group) == (x, y),
+                            "involution")
+                    require(pop(u)+pop(v) == exponent, "weight at every z")
+            require(fibers[d, x & y] == 2**free, "conditional uniform product")
+    require(free_count and forced_count, "both cases covered")
+    print("PASS  %d paired fillings, %d free flips, %d forced components"
+          % (count, free_count, forced_count))
+
+
+def rotate(x, turns):
+    for _ in range(turns % 6):
+        x = -x[1], x[0]+x[1]
+    return x
+
+
+def hex_ring(r):
+    return [rotate((x, r), k) for k in range(6) for x in range(0, -r, -1)]
+
+
+def parity(run, offset):
+    step = vec_add(run[offset+1], vec_scale(-1, run[offset]))
+    a = vec_add(run[offset], rotate(step, 1))
+    b = vec_add(a, step)
+    require(vec_add(b, rotate(step, -1)) == run[offset+2], "detour endpoints")
+    return run[:offset+1]+[a, b]+run[offset+2:]
+
+
+def check_induced(paths, r):
+    vertices = set().union(*(set(p) for p in paths))
+    prescribed = {edge(a, b) for p in paths for a, b in zip(p, p[1:])}
+    require(len(vertices) == 1+sum(len(p)-1 for p in paths), "tree size")
+    require(len(prescribed) == len(vertices)-1 and edges(vertices) == prescribed,
+            "no extra bonds")
+    require({v for v in vertices if radius(v) >= r} ==
+            {v for p in paths for v in (p[0], p[-1]) if radius(v) == r}, "interior")
+
+
+def check_paths():
+    r = 312
+    inner = hex_ring(r-20)
+    lookup = {v: i for i, v in enumerate(inner)}
+    require(len(lookup) == 6*(r-20) and len(edges(set(inner))) == len(inner), "ring")
+    # Walk the inner arc counterclockwise from the first run to the second.
+    def run(k, i, step):
+        return [rotate(vec_add((-i, r), vec_scale(j, step)), k) for j in range(21)]
+    tests = 0
+    for face, start, end in ([(0, 101+gap, 101) for gap in (2, 3, 4, 50, 109)]
+                             + list(product(range(1, 6), (101, 156, 211), (101, 156, 211)))):
+        left, right = run(0, start, (0, -1)), run(face, end, (1, -1))
+        x, y = lookup[left[-1]], lookup[right[-1]]
+        arc = (inner+inner)[x+1:y+(len(inner) if y < x else 0)]
+        signs = set()
+        for first, last in product((0, 1), repeat=2):
+            a = parity(left, 9) if first else left
+            b = parity(right, 9) if last else right
+            path = a+arc+b[::-1]
+            check_induced([path], r)
+            signs.add((len(path)-1) % 2)
+            tests += 1
+        require(signs == {0, 1}, "both parities")
+    for a, b in product((40, 45, 54), (40, 43, 52)):
+        paths = [[(0, y) for y in range(21)],
+                 [(-x, 0) for x in range(a)]+[(-a, y) for y in range(1, 21)],
+                 [(0, 0)]+[(x, -1) for x in range(1, b+1)]+[(b, y) for y in range(21)]]
+        signatures = set()
+        for flips in product((0, 1), repeat=3):
+            branches = [[vec_add(p, (-156, r-20)) for p in (parity(v, len(v)-11) if f else v)]
+                        for v, f in zip(paths, flips)]
+            require(all(radius(p[-1]) == r for p in branches), "three tails")
+            check_induced(branches, r)
+            signatures.add(tuple((len(p)-1) % 2 for p in branches))
+            tests += 1
+        require(len(signatures) == 8, "arbitrary three signs")
+    print("PASS  %d induced paths and trees, including separation two" % tests)
+
+
+class Q5(tuple):
+    """a + b sqrt(5)."""
+    def __new__(cls, a, b=0):
+        if isinstance(a, Q5):
+            return a
+        return tuple.__new__(cls, (F(a), F(b)))
+
+    def __add__(self, other):
+        a, b = self
+        c, d = Q5(other)
+        return Q5(a+c, b+d)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return Q5(-self[0], -self[1])
+
+    def __sub__(self, other):
+        return self + (-Q5(other))
+
+    def __rsub__(self, other):
+        return Q5(other) + (-self)
+
+    def __mul__(self, other):
+        a, b = self
+        c, d = Q5(other)
+        return Q5(a*c+5*b*d, a*d+b*c)
+
+    __rmul__ = __mul__
+
+    def __truediv__(self, other):
+        a, b = Q5(other)
+        den = a*a-5*b*b
+        return self*Q5(a/den, -b/den)
+
+    def __pow__(self, n):
+        if n < 0:
+            return Q5(1)/(self**(-n))
+        v = Q5(1)
+        for _ in range(n):
+            v = v*self
+        return v
+
+    def __bool__(self):
+        return bool(self[0] or self[1])
+
+    def positive(self):
+        a, b = self
+        if b == 0:
+            return a > 0
+        if b > 0:
+            return a >= 0 or 5*b*b > a*a
+        return a > 0 and a*a > 5*b*b
+
+
+def check_density():
+    s = Q5(0, 1)
+    phi, rho = (1+s)/2, (5-s)/10
+    z = phi**5
+    require(z == (11+5*s)/2 and z**2 == 11*z+1, "critical point")
+    require((1-3*rho).positive() and (6*rho**2).positive(), "perfect packing example")
+    d, v = 2*rho*(1-rho), (1-rho)**2
+    require(d == Q5(F(2, 5)) and v == (3+s)/10, "one-site identities")
+    require((1-2*d).positive() and (2*v-1).positive(), "threshold inequalities")
+    require(2*rho**2 != d**2 and (1-2*rho)**2 != v**2, "edge dependence")
+    require(-2-4*(-phi/2)+6*((phi-1)/2) == 5*s*rho, "critical tangent")
+    print("PASS  Critical tangent, single-site and nearest-neighbor probabilities in Q(sqrt(5))")
+
+
+def cycle_tuples(n):
+    return [x for x in product((0, 1), repeat=n)
+            if all(not (x[i-1] and x[i]) for i in range(n))]
+
+
+def dot(a, b):
+    return [[sum(x*y for x, y in zip(r, c)) for c in zip(*b)] for r in a]
+
+
+def transfer_test():
+    # Two integer specializations allow marking each vertex asymmetrically.
+    # No assertion of integrability for these generic face parameters.
+    def tr(matrices):
+        m = matrices[0]
+        for t in matrices[1:]:
+            m = dot(m, t)
+        return sum(row[j] for j, row in enumerate(m))
+
+    def weight(x, y, i, vertical):
+        if any(a*b for a, b in zip(x, y)):
+            return 0
+        w = 1
+        for j, (a, b) in enumerate(zip(x, y)):
+            k = (j+1) % len(x)
+            flip = (j if vertical else i) % 2
+            r, s = (beta, alpha) if flip else (alpha, beta)
+            v, h = (X, Y) if not flip else (Y, X)
+            if not vertical:
+                v = h = pr
+            w *= v**a * h**b * r**(x[k]*b) * s**(a*y[k])
+            row, col = (j, i) if vertical else (i, j)
+            w *= (3 + row + 7*col + row*col)**a
+        return w
+
+    for X, Y, pr, alpha, beta in ((2, 8, 4, 3, 7), (25, 1, 5, 13, 2)):
+        require(X*Y == pr**2, "telescoping vertex factors")
+        for n, m in ((4, 3), (4, 5), (6, 4), (6, 7)):
+            def side(vertical):
+                cycle = cycle_tuples(n if vertical else m)
+                return tr([[[weight(a, b, i, vertical) for b in cycle] for a in cycle]
+                           for i in range(m if vertical else n)])
+            require(side(True) == side(False), "marked rotated partition sum")
+    print("PASS  8 marked rectangular tori, alternating orientations and vertex gauges")
+
+
+def gate_test():
+    # Conjugate the local generator by diag(phi^(particle count/2)) to stay in Q(sqrt(5)).
+    phi = (Q5(1, 1))/2
+    r = phi-1
+    zero, one = Q5(0), Q5(1)
+
+    def generator(a, b, c, d):
+        if b != c:
             return zero
-        if a[0]:
+        if b:
             return phi
-        return power(off, a[1]+b[1])
+        return ((one, -one), (-r, r))[a][d]
 
-    def block(a, b):
-        if any(i*j for i, j in zip(a, b)):
+    def gate(x, y, i, function):
+        if x[:i]+x[i+1:] != y[:i]+y[i+1:]:
             return zero
-        return mul(power(pr, a[1]+b[1]),
-                   power(neg, a[1]*(b[0]+b[2])+b[1]*(a[0]+a[2])))
+        return function(x[i], x[(i+1) % len(x)], x[i-1], y[i])
 
-    words = paths(3)
-    for a, b in product(words, repeat=2):
-        require(add(*(mul(e(a, l), block(l, b)) for l in words)) ==
-                add(*(mul(block(a, l), e(l, b)) for l in words)), (a, b))
-        require(add(*(mul(e(a, l), e(l, b)) for l in words)) ==
-                mul(phi, e(a, b)), "rank-one relation")
-    d = [phi, one]
-    for a, b in product(range(2), repeat=2):
-        values = [d[q] for q in (1, 0)
-                  if (a == b if q else not (a*b))]
-        require(add(*values) == mul(d[a], d[b]), "basis constant")
-    print("PASS  two-face limit, local generator and dimension factors")
+    legal = cycle_tuples(6)
+    identity = [[one if x == y else zero for y in legal] for x in legal]
+    e, f = [[[gate(x, y, i, generator) for y in legal] for x in legal] for i in (0, 1)]
+    for m, other in ((e, f), (f, e)):
+        require(dot(m, m) == [[phi*t for t in row] for row in m], "loop weight")
+        require(dot(dot(m, other), m) == m, "neighbor relation")
+        involution = [[2*t-phi*diag for t, diag in zip(row, unit)]
+                      for row, unit in zip(m, identity)]
+        require(dot(involution, involution) ==
+                [[phi**2*t for t in row] for row in identity], "odd gate square")
 
+    # Generic orthogonal odd gate divided by 5. The derivative gate is
+    # arbitrary on the seven allowed faces and can break every symmetry.
+    def factor(i, a, b, c, d, mark):
+        if (a or d) and (b or c):
+            return 0
+        if mark == i:
+            return 1+8*a+4*b+2*c+d
+        if i % 2 == 0:
+            return int(a == d)
+        if b or c:
+            return -5 if b and c else 5
+        return ((3, 4), (4, -3))[a][d]
 
-# Represent real endpoints by integers in units of 1/SCALE.
-SCALE = 10**10
-C_LO = isqrt(3*SCALE*SCALE)//2
-PHI_HI = (SCALE+isqrt(5*SCALE*SCALE)+2)//2
-PI_LO = 314*SCALE//100
+    def row(a, d, mark):
+        w = 1
+        for i in range(len(a)):
+            w *= factor(i, a[i], a[(i+1) % len(a)], d[i-1], d[i], mark)
+        return w
 
+    def op(i, mark):
+        return [[factor(i, x[i], x[(i+1) % n], x[i-1], y[i], mark)
+                 if x[:i]+x[i+1:] == y[:i]+y[i+1:] else 0 for y in legal]
+                for x in legal]
 
-def up(num, den):
-    require(den > 0, "positive divisor")
-    return (num+den-1)//den
-
-
-def sqrt_up(square):
-    return isqrt(square)+1
-
-
-def expneg_hi(x):
-    """An upper bound for exp(-x/SCALE), scaled by SCALE."""
-    require(x >= 0, "nonnegative argument")
-    total = term = SCALE
-    for j in range(1, 51):
-        term = (term*x)//(SCALE*j)
-        total += term
-    return up(SCALE*SCALE, total)
-
-
-def expneg_lo(x):
-    """Lower bound using the geometric tail after the 40th term."""
-    require(0 <= x <= 10*SCALE, "exponential range")
-    total = term = SCALE
-    for j in range(1, 41):
-        term = up(term*x, SCALE*j)
-        total += term
-    return SCALE*SCALE//(total+2*term)
-
-
-def check_constants():
-    # pi/4 = 4 atan(1/5) - atan(1/239).
-    require(4*(4*(F(1, 5)-F(1, 375))-F(1, 239)) > F(PI_LO, SCALE), "pi")
-    require(2*C_LO > 1732*SCALE//1000 and 2*(C_LO+1) < 1733*SCALE//1000, "sqrt 3")
-    require(PHI_HI < 16181*SCALE//10000, "phi")
-    require(expneg_hi(18*SCALE) < SCALE//10**7, "integral tails")
-    require(F(197, 100) > F(23, 100)+F(2*(C_LO+1), SCALE), "Bessel comparison")
-    require(F(1, 1)/(F(1732, 1000)*F(82, 100)) < F(84, 100)**2,
-            "large I cutoff")
-    require(2*F(PHI_HI, PI_LO)*F(82, 100) < F(85, 100), "large I slope")
-    print("PASS  scalar cutoffs and strict projection comparison")
+    for n in (4, 6, 8):
+        legal = cycle_tuples(n)
+        base = [[row(x, y, None) for y in legal] for x in legal]
+        adj = list(zip(*base))
+        require(dot(base, adj) ==
+                [[5**n*int(x == y) for y in legal] for x in legal], "row isometry")
+        for i in range(n):
+            derivative = [[row(x, y, i) for y in legal] for x in legal]
+            local = op(i, i)
+            j = i if i % 2 else (i-1) % n
+            u = op(j, None)
+            if i != j:
+                local = dot(u, local)
+            local = dot(local, list(zip(*u)))
+            require(dot(derivative, adj) ==
+                    [[5**(n-2)*t for t in line] for line in local],
+                    "log derivative support and order")
+    print("PASS  Temperley-Lieb algebra at n=6, marked local gate order at n=4,6,8")
 
 
-def check_integrals():
-    # Left rectangles on 0 <= v <= 32. All contributions rounded up.
-    steps = 1024
-    grid = []
-    total = 0
-    for j in range(32*steps):
-        v = j*SCALE//steps
-        r = isqrt(SCALE*SCALE+v*v)
-        k = up(SCALE**3, 2*C_LO*(r+C_LO))
-        p = up(SCALE**3, 4*r*r-SCALE*SCALE)
-        grid.append((k, up(k+p, 2), expneg_hi(3*r//2)))
-        total += expneg_hi(2*C_LO*r//SCALE)
-    perron = up(4*(C_LO+1)*total, PI_LO*steps) + SCALE//10000
-    require(perron < 23*SCALE//100, ("Perron", perron))
-    require(F(perron, SCALE) == F(2212120849, 10000000000), "Perron rounding")
-    print("PASS  Perron integral upper bound", F(perron, SCALE))
+def alternating_test():
+    # Exact specializations of the sine formulas. w^40=1 with order 40.
+    # Four times the parameter is an integer. The rows are conjugated
+    # by diag(p^popcount), removing all square roots of phi.
+    for prime in (241, 401):
+        w = next(h for h in range(2, prime) if pow(h, 40, prime) == 1
+                 and pow(h, 20, prime) != 1 and pow(h, 8, prime) != 1)
+        def inv(t):
+            require(t % prime != 0, "specialization denominator")
+            return pow(t % prime, prime-2, prime)
+        def sin(k):
+            return (pow(w, k % 40, prime) - pow(w, -k % 40, prime)) % prime
+        phi = sin(8)*inv(sin(4)) % prime
+        require((phi**2-phi-1) % prime == 0, "sine ratio")
+        z = phi**5 % prime
+        def r(t):
+            return -sin(t-8)*sin(t+8)*inv(phi*sin(t)**2) % prime
+        def face(t, j):
+            t += 10*(j % 2)
+            prev = t+10
+            d = inv(phi*sin(t)*sin(prev))
+            a = -sin(t-8)*sin(prev+8)*d % prime
+            b = -sin(t+8)*sin(prev-8)*d*z % prime
+            return a, b, r(t+8), r(t-8), inv(r(t)-1)
+        def mat(t):
+            gates = [face(t, j) for j in range(n)]
+            def entry(x, y):
+                if any(a*b for a, b in zip(x, y)):
+                    return 0
+                m = 1
+                for j, (vx, vy, da, db, b) in enumerate(gates):
+                    h = (j+1) % n
+                    m = m*b*vx**x[j]*vy**y[j]*da**(x[h]*y[j])*db**(y[h]*x[j]) % prime
+                return m
+            return [[entry(x, y) for y in legal] for x in legal]
+        def mult(a, b):
+            return [[t % prime for t in row] for row in dot(a, b)]
+        for n in (4, 6, 8):
+            legal = cycle_tuples(n)
+            y = {t: mat(t) for t in range(1, 20, 2)}
+            for t in y:
+                right = [[(v+int(i == j)) % prime for j, v in enumerate(row)]
+                         for i, row in enumerate(y[(t+10) % 20])]
+                require(mult(y[(t-2) % 20], y[(t+2) % 20]) == right,
+                        "staggered fusion and hat")
+                require(mult(y[t], y[5]) == mult(y[5], y[t]), "staggered commutation")
+                for i, x in enumerate(legal):
+                    for j, a in enumerate(legal):
+                        require((y[t][i][j]*z**sum(x)-y[20-t][j][i]*z**sum(a)) % prime == 0,
+                                "transpose after undoing diagonal similarity")
+    print("PASS  Alternating fusion, midpoint commutator and weighted transpose, 60 cases")
 
-    def term(j, k, w):
-        lower = SCALE-sqrt_up(j*k)
-        if lower <= 0:
-            return PHI_HI
-        u = up(SCALE*w, lower)
-        return min(PHI_HI, 2*u+up(u*u, SCALE))
 
-    j = 30*SCALE
-    upper_bounds = []
-    for step in range(12):
-        total = sum(term(j, k, w)+term(j, pair, w) for k, pair, w in grid)
-        whole = up(SCALE*total, PI_LO*steps) + SCALE//10000
-        j = 197*SCALE//100+whole
-        upper_bounds.append(up(1000*j, SCALE))
-        require(j <= 30*SCALE, "integral tail regime")
-        if j < 38*SCALE//10:
-            break
-    require(j < 38*SCALE//10, ("moment", j))
-    require(upper_bounds == [14678, 7885, 5104, 4170, 3892, 3811, 3788],
-            ("moment enclosure sequence", upper_bounds))
-    print("PASS  moment upper bounds rounded up in thousandths", upper_bounds)
+class Sixth(tuple):
+    # a + b*p, p=exp(i*pi/3), p^2=p-1.
+    def __new__(cls, a, b=0):
+        if isinstance(a, cls):
+            return a
+        return tuple.__new__(cls, (F(a), F(b)))
+
+    def __add__(self, other):
+        c, d = Sixth(other)
+        return Sixth(self[0]+c, self[1]+d)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return Sixth(-self[0], -self[1])
+
+    def __sub__(self, other):
+        return self+(-Sixth(other))
+
+    def __rsub__(self, other):
+        return Sixth(other)+(-self)
+
+    def __mul__(self, other):
+        a, b = self
+        c, d = Sixth(other)
+        return Sixth(a*c-b*d, a*d+b*c+b*d)
+
+    __rmul__ = __mul__
 
 
-def check_zeros():
-    # u in [1/2,1] and r in [1,3.3], mesh 1/1000 by 1/200.
-    # b(u)=u/2+c*sqrt(1-u*u) is decreasing here.
-    def b_lo(u):
-        return u//2 + C_LO*isqrt(SCALE*SCALE-u*u)//SCALE
+def contour_test():
+    # Coefficient pairs below refer to pi^2 and (log phi)^2.
+    def lin(*terms):
+        return tuple(sum(F(m)*v[k] for m, v in terms) for k in (0, 1))
+    pos = (F(1, 10), -1)
+    neg = (F(-1, 15), F(1, 2))
+    large = (F(-1, 10), -1)
+    square = (F(1, 6)-pos[0], -2-pos[1])
+    require(lin((1, pos), (1, neg)) == lin((F(1, 2), square)), "duplication")
+    require(lin((1, neg), (1, square)) == (0, F(-1, 2)), "fractional argument")
+    require(lin((1, large), (1, neg)) == (F(-1, 6), F(-1, 2)), "inversion")
+    require(lin((-1, neg), (F(1, 2), (0, 1))) == (F(1, 15), 0), "profile integral")
+    left = [lin((-2, d), (-2, (0, 1))) for d in (large, pos)]
+    require(left == [(F(1, 5), 0), (F(-1, 5), 0)], "two small endpoints modulo 2 pi^2")
 
-    def b_hi(u):
-        return min(SCALE, up(u, 2) + up((C_LO+1)*sqrt_up(SCALE*SCALE-u*u), SCALE))
+    p = Sixth(0, 1)
+    q = 1-p
+    require(p*q == Sixth(1) and (p-q)*(p-q) == Sixth(-3), "sixth roots")
+    # In the upward integral use s+i*t and X=exp(s). Divide the logs
+    # by i*pi, with X in units i*pi and C in units (i*pi)^2.
+    for angle in (F(0), F(2, 3), F(-2, 3)):
+        for c in (0, 1):
+            # A(t) = X*e^it + angle + c/X*e^-it, and opposite angle.
+            # Integrals of nonconstant Fourier modes are elementary.
+            # The zero frequency carries a separate factor i*pi/3.
+            polynomial = Counter()
+            for sign in (1, -1):
+                for j, v in ((1, 1), (0, sign*angle), (-1, c)):
+                    for k, z in ((1, 1), (0, -sign*angle), (-1, c)):
+                        shift = {1:p, 0:Sixth(1), -1:q}[k]
+                        h = j+k
+                        coeff = v*z
+                        if h:
+                            low = {1:q, 2:q*q, -1:p, -2:p*p}[h]
+                            polynomial[h] += shift*F(coeff*k, h)*(1-low)
+                        else:
+                            polynomial["length"] += shift*(coeff*k)
+                        # Products with the negative shift and minus
+                        # half the unshifted square from Li_2 inversion.
+                        polynomial[h] += {1:q, 0:Sixth(1), -1:p}[k]*coeff
+                        polynomial[h] -= Sixth(F(v*z*(-1 if k == 0 else 1), 2))
+            require(all(polynomial[h] == Sixth(0) for h in (-2, -1, 1, 2)),
+                    "nonconstant modes cancel")
+            require(polynomial[0] == Sixth(-3*angle**2), "endpoint angle term")
+            require(polynomial["length"] == (p-q)*(2*c), "first correction factor")
+    allowed = {}
+    for a in (F(0), F(2, 3), F(-2, 3)):
+        for j, (x, _) in enumerate(left):
+            # 2*pi/sqrt(3) times C0 in units of pi^2 is 2/15.
+            val = (F(1, 3)+3*a*a-x)*F(15, 2)
+            require(val.denominator == 1, "quantization grid")
+            allowed[a, j] = int(val) % 15
+    for a in (F(0), F(2, 3), F(-2, 3)):
+        require([allowed[a, j] for j in range(2)] == ([1, 4] if a == 0 else [11, 14]),
+                "endpoint residues")
+        # Largest possible sum below the two equal ground corrections.
+        choices = [((allowed[a, j]-2) % 15)-13 for j in range(2)]
+        require(max(x+y for x in choices for y in choices if x+y < 2) <= -2,
+                "second line separation")
+    print("PASS  Dilogarithm coefficients, contour cancellations and residue grid")
 
-    # Precompute decreasing exp(-x) bounds at multiples of .001.
-    lo = [expneg_lo(i*SCALE//1000) for i in range(6001)]
-    hi = [expneg_hi(i*SCALE//1000) for i in range(6001)]
-    threshold = 38*SCALE*SCALE//10
-    discarded = tested = 0
-    for i in range(500, 1000):
-        u = i*SCALE//1000
-        b = b_lo(u+SCALE//1000)
-        B = b_hi(u)
-        for j in range(200, 660):
-            r, R = j*SCALE//200, (j+1)*SCALE//200
-            if 2*u*(r+u) > threshold:
-                discarded += 1
-                continue
-            l = 2000*C_LO*r*b//SCALE**3
-            h = up(2000*(C_LO+1)*R*B, SCALE**3)
-            v, V = lo[h], hi[l]
-            cos_lower = max(-SCALE, SCALE-up(3*(R*R-SCALE*SCALE)*(SCALE*SCALE-b*b), 2*SCALE**3))
-            mod_sq = SCALE*SCALE+v*v+2*cos_lower*(v if cos_lower >= 0 else V)
-            require(2*b*(r+b)*mod_sq > threshold*SCALE*SCALE, ("zero", i, j))
-            tested += 1
-    require(discarded + tested == 230000, "complete rectangle cover")
-    require(tested == 89194, "zero interval count")
-    print("PASS  zero exclusion over 230000 rectangles,", tested,
-          "requiring the second bound")
+
+def contact_test():
+    def color(p):
+        return (p[0]-p[1]) % 3
+
+    def length_squared(p):
+        x, y = p
+        return x*x+x*y+y*y
+
+    for h in (1, -1):
+        t = {(0, 0), (h, 0), (0, h)}
+        require(len(set(map(color, t))) == 3, "three contact labels")
+        ports = Counter()
+        for b in DIRECTIONS:
+            shared = t.intersection(vec_add(a, b) for a in t)
+            require(len(shared) == 1, "unique contact")
+            ports[next(iter(shared))] += 1
+        for a in t:
+            options = [vec_add(a, vec_scale(-1, b)) for b in t if a != b]
+            require(ports[a] == 2 and len(edges(set(options))) == 1, "adjacent choices")
+
+    origin = (0, 0)
+    nbr = list(DIRECTIONS)
+    triangles = [frozenset([origin, u, v]) for i, u in enumerate(nbr)
+                 for v in nbr[:i] if edge(u, v) in edges({u, v})]
+    require(len(triangles) == 6, "triangle star")
+    for tri in triangles:
+        require(sum(len(tri & other) == 2 for other in triangles) == 2, "dual cycle")
+    for x, y in product(range(-2, 3), repeat=2):
+        p = (x, y)
+        if radius(p) != 2:
+            continue
+        val = length_squared(p)
+        require((val == 3 and not color(p)) or (val == 4 and color(p)),
+                "same-layer displacements")
+        star = [frozenset(vec_add(a, p) for a in tri) for tri in triangles]
+        touches = sum(len(a & b) == 2 for a in triangles for b in star)
+        require(touches == (1 if val == 3 else 0), "dual contact distance")
+    for m in range(1, 11):
+        counts = Counter(t.count(0) for t in product(range(3), repeat=m)
+                         if all(x != y for x, y in zip(t[1:], t)))
+        coeff = 1
+        for j in range(m+1):
+            require(counts[j] <= coeff*2**(j+1), "alternating run count")
+            coeff = coeff*(m-j)//(j+1)
+    print("PASS  Color domains, trimer contacts and sparse-label word counts")
 
 
 def main():
@@ -1440,14 +1735,15 @@ def main():
     check_geometry()
     check_endpoint_bins()
     check_ring_law()
-    check_local()
-    check_theta()
-    check_constants()
-    check_integrals()
-    check_zeros()
-    print("PASS  All critical finite certificates")
-    print("PASS  All finite checks")
-
+    check_density()
+    swap_test()
+    check_paths()
+    transfer_test()
+    gate_test()
+    alternating_test()
+    contour_test()
+    contact_test()
+    print("PASS  All finite checks completed")
 
 if __name__ == "__main__":
     main()
