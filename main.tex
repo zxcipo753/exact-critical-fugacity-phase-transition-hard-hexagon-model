@@ -1,0 +1,3462 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1.07in,top=0.98in,bottom=1.03in,footskip=0.43in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={Exact Critical Fugacity and Phase Transition for the Hard-Hexagon Model},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfsubject={Gibbs measures of the hard-core gas on the triangular lattice},
+  pdfkeywords={hard hexagons, critical fugacity, Gibbs measures, transfer matrices, order parameter}
+}
+
+\newtheorem*{maintheorem}{Main theorem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{1.25em}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\title{Exact Critical Fugacity and Phase Transition for the Hard-Hexagon Model}
+\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}.}
+  \and Peiwei Wu}
+\date{December 29, 2026}
+
+\begin{document}
+\makeatletter
+\let\fulltitle\@title
+\renewcommand{\@title}{\parbox{0.71\linewidth}{\centering\fulltitle}}
+\makeatother
+\maketitle
+
+\begin{abstract}
+We prove that the hard-core lattice gas on the triangular lattice
+(the hard-hexagon model) has critical fugacity
+\(z_c=(11+5\sqrt5)/2\), with a unique infinite-volume DLR Gibbs
+measure, exponential decay of covariances and exponential mixing
+in total variation for every \(0\le z<z_c\), and exactly three
+periodic extremal DLR measures for every \(z>z_c\).
+Each of the three is extremal among all DLR measures, and their
+convex combinations exhaust the periodic DLR measures. Thus
+\(\inf\{z\ge0:|\mathcal G(z)|>1\}=z_c\), where \(\mathcal G(z)\)
+is the set of DLR measures. In the Rogers--Ramanujan parameter
+\(x\), Baxter's sublattice order parameter is
+\[
+ A-B=\frac{Q(x)Q(x^5)}{Q(x^3)^2}>0,\qquad
+ Q(x)=\prod_{n\ge1}(1-x^n).
+\]
+As \(z\downarrow z_c\), it is asymptotic to
+\(\frac{3}{\sqrt5}\bigl((z-z_c)/(5\sqrt5\,z_c)\bigr)^{1/9}\).
+We derive the spectral estimates and product formulas from finite
+transfer identities and use them to control Gibbs boundary conditions.
+We leave open uniqueness at \(z_c\) and the existence of nonperiodic
+extremal measures above \(z_c\).
+\end{abstract}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+Baxter's exact solution of the hard-hexagon model~\cite{Baxter1980,Baxter1981}
+predicts both the critical fugacity and the sublattice order parameter. The issue is how to pass
+from the transfer spectrum and the corner calculation to DLR measures.
+For example, two boundary sectors can have the same limiting free energy
+per site while differing in every fixed neighborhood. Even a uniform
+bound \(q<1\) on the ratio of two successive spectral bands can lose
+a factor exponential in the circumference in a trace.
+
+Baxter and
+Pearce~\cite{Pearce} studied the correlation length and interface
+tension, and Joyce~\cite{Joyce} studied the modular functions of the
+model. Peled and Spinka~\cite[\S3.4.1]{PeledSpinka} discuss the
+justification problem. For sufficiently large activity the three-phase
+result also follows from high-density contour theory
+\cite[Theorem III and Theorem 1(ii) with \(D^2=3\)]{Mazel}.
+Our classification of periodic states covers the full interval \(z>z_c\).
+We assume none of Baxter's
+predicted thermodynamic or spectral formulas. The proof is independent
+of unrefereed work from 2025--2026.
+
+Let \(\mathcal G(z)\) be the set of infinite-volume
+Dobrushin--Lanford--Ruelle (DLR) Gibbs measures for independent sets
+of the triangular lattice at activity \(z\). A measure is periodic
+if it is invariant under a finite-index sublattice of translations.
+We write \(z_*=z_c=(11+5\sqrt5)/2\).
+
+\begin{maintheorem}
+\textup{(i)} For \(0\le z<z_c\) there is exactly one infinite-volume DLR
+measure. Covariances of bounded local observables decay
+exponentially in their separation. In a coordinate square of
+radius \(d\), changing an arbitrary admissible exterior changes
+the joint law in the central square of radius \(\lfloor d/4\rfloor\)
+by at most \(C(z)e^{-c(z)d}\) in total variation.
+
+\smallskip\noindent\textup{(ii)} For \(z>z_c\) there are exactly three periodic extremal DLR
+measures. Each is extremal even among all DLR measures.
+Every periodic DLR measure is a mixture of them. Each of the three favors one
+of the classes of \(s-t\bmod 3\). If the
+occupation probabilities on the preferred and the other two
+classes are \(A,B,B\), then
+\[
+        A-B=\frac{Q(x)Q(x^5)}{Q(x^3)^2}>0,\qquad
+                Q(x)=\prod_{n\ge1}(1-x^n).
+\]
+The parameter \(0<x<1\) is uniquely specified by
+\[
+    z=\frac1x
+    \left(\prod_{k\ge0}
+       \frac{(1-x^{5k+2})(1-x^{5k+3})}
+            {(1-x^{5k+1})(1-x^{5k+4})}\right)^5 .
+\]
+The separate probabilities are given in~\eqref{eq:54}. As \(z\) decreases
+to \(z_c\) from above, the difference is asymptotic to
+\(\frac{3}{\sqrt5}((z-z_c)/(5\sqrt5\,z_c))^{1/9}\).
+
+In particular,
+\[
+             \inf\{z\ge0:|\mathcal G(z)|>1\}=z_c .
+\]
+\end{maintheorem}
+
+The theorem includes \(z=0\) on the lower side. It does not decide
+uniqueness at \(z=z_c\) or whether additional, nonperiodic extremal
+Gibbs states exist for \(z>z_c\).
+
+\subsection*{Proof strategy}
+
+The proof keeps the scalar term in a finite row identity.
+Its spectral parameter lives on a double cover whose real
+form changes at \(z_c\). This leads to two distinct estimates.
+
+\begin{itemize}
+\item \textbf{The leading space (\S\S\ref{sec:1}--\ref{sec:3}).} Remove the possible poles of
+  each eigenvalue in a strip by one common factor. A disk average
+  bounds the effect of zeros. The finite identity and a second
+  disk estimate separate the normalized moduli into an
+  exponentially narrow band at one and a band bounded away
+  from one.
+  Continuation from zero or infinite activity counts the
+  leading dimensions separately on the two intervals.
+\item \textbf{The rest of the spectrum (\S\ref{sec:4}).} Rotate an alternating row
+  product on a torus. Its two parameters give zeros on both
+  sides of the relevant strip for the rotated matrix. This
+  controls the sum of high powers of \emph{all} singular values
+  even for propagation over a logarithmic distance.
+\end{itemize}
+
+On the lower side, \S\S\ref{sec:5}--\ref{sec:8} first exclude another translation-invariant
+state, then remove the invariance assumption. In the first step
+a triangle with its complete boundary retained is compared with
+eighteen reflected copies on a torus. In the second step a
+closed boundary is cut into four separated segments. Couplings
+of the missing portions control how much an exceptional
+boundary can change a local probability. Section~\ref{sec:17} strengthens
+this argument to the exponential finite-volume estimate.
+
+On the upper side, \S\S\ref{sec:9}--\ref{sec:11} transport the three perfect rows
+using a local generator. This gives a precise meaning to the
+weights at a cut, in terms of the singular values after fixing
+one spin. Two unitary factorizations of a strip of faces force
+a spacing rule for these weights. Sections~\ref{sec:12}--\ref{sec:14} use this rule
+to separate the three sublattice probabilities from their mean.
+Sections~\ref{sec:15}--\ref{sec:16} construct the plane states, prove extremality
+and classify periodic states. Section~\ref{sec:18} specifies exactly
+which calculations are reproduced by the accompanying script.
+
+\section{Setup and the finite identities}\label{sec:1}
+
+The vertices are \(\mathbb Z^2\). The positive edge differences are
+\((1,0),(0,1),(1,-1)\), and the color is \(i-j\bmod 3\). A configuration
+is an independent set. In a finite region, with an independent exterior,
+give an admissible filling of size \(k\) probability proportional to
+\(z^k\). A DLR state has these conditional distributions in every finite
+region. Write
+\[
+ z_*=(11+5\sqrt5)/2,\qquad p=\sqrt z .
+\]
+At \(z=0\) the law is concentrated on the empty set, so in what follows
+\(z>0\).
+
+Take cyclic rows of length \(n\ge3\), indexed by independent sets on
+the cycle. Write \(R\) for the shift increasing a site index by one.
+For a point \(X=(r,u,v)\) on
+\begin{equation}\label{eq:1}
+ u+v=1+(z-1)r,\qquad uv=zr^2(1-r),
+\end{equation}
+put \(a=u/(zr^2), b=v/(zr^2)\), and define
+\begin{equation}\label{eq:2}
+ T_X(A,B)= \mathbf{1}_{A\cap B=\varnothing}
+ (pr)^{|A|+|B|}a^{|A\cap RB|}b^{|B\cap RA|}.
+\end{equation}
+All algebraic identities will first be used at generic points and
+extended by continuity at removable singularities. At \(X=(1,0,z)\)
+this is the physical row matrix \(H_n\), with the older row indexed
+by \(A\). Each end of a transfer contributes half a site weight.
+The square of \(H_n\) has strictly positive entries by the empty
+intermediate row. Interchanging \(u,v\) transposes \(T_X\).
+
+\subsection{Commutation}\label{sec:1.1}
+
+Here are details that also fix the boundary convention in the algebra.
+For a second point \(X'=(s,u',v')\) use letters \(c,d\) in place of
+\(a,b\). In the product \(T_X T_{X'}\) fix two outer rows. Each column
+nonempty in those rows has type \(A,C,D\) according as its occupied
+outer sites are upper only, lower only, or both. Between consecutive
+such columns \(i,j\) with \(k\) empty columns in between, the middle
+row is a hard-core path with activity \(w=zrs\) and endpoint multipliers
+\(L_i,R_j\), as follows.
+\[
+\begin{array}{c|ccc}
+ &A&C&D\\ \hline
+ L&b&c&bc\\
+ R&a&d&ad\\
+ L'&d&a&da\\
+ R'&c&b&cb
+\end{array}
+\]
+The primed rows apply to the reversed product. With both multipliers
+on the unique site if \(k=1\), the path sums are
+\[
+ F_0=1,\quad F_1(L,R)=1+wLR,\quad F_2(L,R)=1+w(L+R),
+ \qquad F_k=F_{k-1}+wF_{k-2}\quad(k\ge3).
+\]
+Indeed one can propagate the unweighted interior by the two-state
+path matrix with characteristic polynomial \(x^2-x-w\).
+
+For \(k\ge1\) the ratios of the unprimed to the primed path sums are
+the entries of
+\begin{equation}\label{eq:3}
+ \begin{pmatrix}s/r&1&h\\1&r/s&(r/s)h\\
+ (s/r)/h&1/h&1\end{pmatrix},\qquad
+ h=\frac{1+wabd}{1+wbcd}.
+\end{equation}
+To check the table, use
+\(a+b=[1+(z-1)r]/(zr^2),\ ab=(1-r)/(zr^2)\)
+and the same formulas with \(s,c,d\). For example, the \(AA\)
+numerators for \(k=1,2\) are \((r+s-rs)/r\) and
+\((r+s+(z-1)rs)/r\) respectively. For \(AD\) the two ratios agree by
+\[
+ (1+w(b+ad))(1+wbcd)=(1+w(d+bc))(1+wabd).
+\]
+For \(CD\) interchange \(a,b\) and \(c,d\) in this calculation
+and use
+\[
+ s(1+wacd)(1+wbcd)=r(1+wabc)(1+wabd).
+\]
+The incoming entries for \(D\) follow by reversing left and right
+(interchanging \(a,b\) and \(c,d\) in the outgoing entries).
+Alternatively all nine entries follow by substitution in \(F_1,F_2\)
+and the recurrence. The only allowed \(k=0\) entries are \(AC,CA\),
+for which the table is still valid. Table~\eqref{eq:3} has entry
+\(g_i h_j/h_i\) with \(g=(s/r,r/s,1)\) and
+\((h_A,h_C,h_D)=(s/r,1,h)\). The \(h\)'s telescope around the cycle,
+and the \(g\)'s cancel the ratio of the outer weights. With both rows
+empty the cyclic one-dimensional sum depends only on \(w\). This proves
+commutation. In particular the family commutes with its adjoints
+and has a common orthonormal eigenbasis.
+
+\subsection{A five-step identity}\label{sec:1.2}
+
+The map
+\[
+ \tau X=(b,zrb^2,1+(z-1)b-zrb^2)
+\]
+has inverse obtained by interchanging \(u,v\) before and after the map.
+These claims follow from~\eqref{eq:1}, or from intersecting the cubic with
+the line of constant \(v/r\) and then interchanging the two roots
+\(u,v\) at the new abscissa. Write \(X_\pm=\tau^{\pm1}X\). Then
+\(r_-=a,\ r_+=b\), and the two diagonal multipliers at \(X_-,X_+\)
+are respectively \((\alpha,r),(r,\beta)\) with
+\[
+ \alpha=\frac{1/a-r}{1-r},\qquad
+ \beta=\frac{1/b-r}{1-r},\qquad
+ \alpha\beta=-\frac r{1-r}.
+\]
+We claim
+\begin{equation}\label{eq:4}
+ T_{X_-}T_{X_+}=(1-1/r)^n I+r^{-n}T_X .
+\end{equation}
+To see this use the same gaps, now with \(w=(1-r)/r^2\),
+\(L=(r,r,r^2)\), \(R=(\alpha,\beta,\alpha\beta)\). Write
+\(\lambda=1/r,\ \lambda_-=1-1/r\), the two roots of \(x^2=x+w\).
+For a single left type \(A\) or \(C\) and \(k\ge1\) the path sum is
+\(\lambda^k[r+(1-r)R_j]\), by its first two values.
+The bracket is \(1/a,1/b,0\) for \(j=A,C,D\), respectively.
+Thus mixed single and double types give zero. With single types
+only, each incoming bracket cancels the extra \(a\) or \(b\) in
+the respective outer weight \(pa\) or \(pb\), leaving
+\(\lambda^n(pr)^{|A|+|C|}\) before accounting for zero gaps.
+For \(AC\) and \(CA\) at gap zero restore \(b\) and \(a\),
+respectively, exactly the factors in~\eqref{eq:2}. With only double types,
+\(k\ge1\) and \(F_k(r^2,\alpha\beta)=(1-r)\lambda_-^{k-1}\).
+The outer weight \(w\) at a double type makes this \(\lambda_-^{k+1}\).
+Finally the sum with no occupied outer site is
+\(\lambda^n+\lambda_-^n\), the trace of the path matrix to power \(n\).
+This proves~\eqref{eq:4} including its scalar term.
+
+Set \(Y_X=T_X/(r-1)^n\). Since \((a-1)(b-1)=1-1/r\),
+\begin{equation}\label{eq:5}
+                  Y_{X_-}Y_{X_+}=I+Y_X .
+\end{equation}
+This normalization retains the scalar term at finite circumference.
+
+\section{The parameter plane}\label{sec:2}
+
+Work away from \(z_*\). For the double cover in~\eqref{eq:1} write
+\[
+ D(r)=(u-v)^2=(1+(z-1)r)^2-4zr^2(1-r),\qquad
+ \operatorname{disc}_r D=16z^3(z^2-11z-1).
+\]
+There are no nonnegative roots, by
+\(D(r)=(1-r-zr)^2+4zr(1-r)^2\).
+Let \(r_0\) be the leftmost real root and put
+\[
+ C=\int_0^1\frac{dr}{\sqrt{D(r)}},\quad
+ I_0=\int_{-\infty}^{r_0}\frac{dr}{\sqrt{-D(r)}},\qquad
+ L=2I_0/C .
+\]
+The integral of \(dt=dr/[C(u-v)]\) from the point at infinity
+\(O\) identifies the curve with a complex torus. We record the
+details of the periods to avoid choosing the wrong real form.
+
+On the smooth compact double cover the differential has no zeros
+or poles, as the local coordinates at a finite branch point and at
+infinity are \(\sqrt{r-r_j}\) and \(1/\sqrt r\), respectively.
+Its local primitives give a flat metric without cone points.
+The universal cover develops isometrically onto the plane. Indeed
+straight segments lift for arbitrary length by completeness of the
+lifted metric (the base is compact), so the developing map is a
+covering of the plane and is one-to-one. Deck transformations are
+translations, forming a lattice by compactness. Conjugation acts
+as \(t\mapsto\bar t\) and the sheet interchange as \(t\mapsto-t\).
+
+The map \(\tau\) preserves the differential, by differentiating
+\(b=v/(zr^2)\) using~\eqref{eq:1}, which gives
+\(db/(2zrb^2-1-(z-1)b)=dr/(u-v)\). Hence it is a translation.
+In order its orbit of \(O\) is
+\[
+ O,\quad P=(0,1,0),\quad B=(1,0,z),\quad
+ A=(1,z,0),\quad Q=(0,0,1),\quad O .
+\]
+For instance \(b\sim1\) at \(P\) and \(b\) has a double pole at
+\(Q\). On the real oval through \(O\) these points, in order of
+increasing \(t\), are \(O,B,Q,P,A,O\). Thus the spacing is one
+fifth the real period, which equals 1 between \(B,Q\) by definition
+of \(C\). The real period is 5 and \(\tau\) adds \(-2\).
+Along the imaginary axis \(r\) runs from negative infinity to \(r_0\)
+and back on the opposite sheet, giving the least purely imaginary
+period \(iL\). Stability of the lattice under conjugation now leaves
+only the rectangular lattice \(\langle 5,iL\rangle\) or its extension
+by \((5+iL)/2\). In the former case the conjugation-fixed set has
+two components, in the latter one (inspect \(2i\operatorname{Im}t\)
+modulo the periods). The two cases thus apply for \(z>z_*\) and
+\(0<z<z_*\), respectively, by the number of real roots of \(D\).
+
+Use \(t\) on the plane and henceforth use the period \(iL\) in both
+cases. Every joint eigenvalue \(y(t)\) of \(Y\) satisfies
+\begin{equation}\label{eq:6}
+ y(t-2)y(t+2)=1+y(t),\qquad
+ y(-\bar t)=\overline{y(t)},\qquad y(t+5)=y(t+iL)=y(t).
+\end{equation}
+Its only possible poles occur at translates of \(1,-1\) by the
+full lattice, of order at most \(n\). It vanishes to order at least
+\(n\) at \(0\). Indeed, at \(P,Q\) one of \(a,b\) can have pole
+order two, absorbed by the two end weights of each corresponding
+pair, which are disjoint for that orientation. At \(O\), \(r\)
+has pole order two and \(a,b\) vanish to order one. If \(m\) columns
+are occupied in a nonzero entry of~\eqref{eq:2} and \(j\) pairs of occupied
+columns are adjacent then \(j\ge 2m-n\). The pole of \(T_X\) has
+order at most \(2m-j\le n\), while \((r-1)^n\) has pole order \(2n\).
+At \(t=2\), \(Y(2)=(-1)^n\) times a row shift. At \(t=1\) the
+coefficient of \((t-1)^{-n}\) in \(Y(t)\) is \(H_n/(-Cz)^n\).
+
+\subsection{Product coordinates and endpoint estimates}\label{sec:2.1}
+
+Let \(\omega=iL\) for \(z>z_*\) and \(\omega=(5+iL)/2\)
+for \(0<z<z_*\). With \(Q_0=\exp(2\pi i\omega/5)\), put
+\[
+ \vartheta(t)=\sin(\pi t/5)\prod_{k\ge1}
+ (1-Q_0^k e^{2\pi it/5})(1-Q_0^k e^{-2\pi it/5}),
+                    \qquad F=\vartheta(2)/\vartheta(1).
+\]
+The product converges normally on compact sets and gives simple
+zeros precisely on \(\langle 5,\omega\rangle\). It is odd, real
+on the real axis, positive on \((0,5)\), and changes sign
+under translation by 5. Under translation by \(\omega\) its
+multiplier is \(-\exp(-\pi i\omega/5-2\pi it/5)\), by shifting
+indices. Matching zeros and poles and evaluating at 1 or 2
+gives
+\[
+ r(t)=-F^{-1}\frac{\vartheta(t-2)\vartheta(t+2)}{\vartheta(t)^2},
+ \qquad
+ 1-r(t)=F\frac{\vartheta(t-1)\vartheta(t+1)}{\vartheta(t)^2}.
+\]
+Indeed the quotients of the two sides are holomorphic and
+nonvanishing on a compact torus. Substitute in
+\(r(t)^2r(t-2)r(t+2)=(1-r(t))/z\) and differentiate \(r\)
+at 2 to obtain
+\begin{equation}\label{eq:7}
+     z=F^5,\qquad C=-r'(2)=
+                F^{-1}\frac{\vartheta'(0)\vartheta(1)}
+                                {\vartheta(2)^2}.
+\end{equation}
+
+In particular \(L\) has a finite upper bound on either interval
+\(0<z\le z_0<z_*\) or \(z\ge z_1>z_*\). Indeed \(L\to\infty\)
+would give \(Q_0\to0\), hence \(F\to2\cos(\pi/5)\) and
+\(z\to z_*\). Also \(L\to0\) both for \(z\to0\) and for
+\(z\to\infty\), since \(F\) stays bounded above and bounded
+away from zero for \(L\) bounded away from zero. The integrals
+defining \(L\) are continuous off \(z_*\), by the substitution
+\(r=r_0-s^2\) at the simple left root and local domination by
+\(C'/(1+s^2)\) after that substitution. At \(z_*\) the double
+root is \((1-\sqrt5)/2\) and the remaining root lies to its
+right, by direct substitution and the product of roots. The
+integral \(I_0\) diverges on approach from either side. On
+any compact interval strictly left of the double root the
+integrand converges to its limiting value there, which has a
+nonintegrable simple inverse-distance singularity at the double
+root. Meanwhile \(C\) has a finite positive limit. Hence
+\(L\to\infty\) at \(z_*\).
+
+Use the real parameter \(\xi=e^{-2\pi/L}\), and write
+\[
+ (\sigma,k)=
+ \begin{cases}
+    (\xi,1)& z>z_*,\\
+    (-\sqrt{\xi},2)&0<z<z_* .
+ \end{cases}
+\]
+For \(|s|<1\) define
+\[
+ \begin{aligned}
+ Q(s)&=\prod_{j\ge1}(1-s^j),\\
+ U(s)&=\prod_{j\ge1,\ j\bmod5\in\{0,2,3\}}(1-s^j),\qquad
+ V(s)=\prod_{j\ge1,\ j\bmod5\in\{0,1,4\}}(1-s^j),\\
+ P(w;s)&=(1-w)\prod_{j\ge1}(1-s^j w)(1-s^j/w)\qquad(w\ne0).
+ \end{aligned}
+\]
+In product formulas through~\S\ref{sec:3} write \(Q_d=Q(\sigma^d)\) for positive \(d\) and
+similarly for \(U,V\), dropping the subscript 1. Thus
+\(UV=Q Q_5\). These \(U,V\) are \(Q\) times the two
+Rogers--Ramanujan products of~\cite[(24)--(25)]{Assis}, respectively.
+
+A convenient rescaling of \(\vartheta\) is
+\[
+             \Theta(t)=\xi^{k t^2/10-t/2}P(\xi^t;\sigma^5).
+\]
+To verify this, its zeros coincide with those of \(\vartheta\)
+in both cases. The multiplier for translation by 5 is \(-1\)
+by \(P(sw;s)=-P(w;s)/w\) and \(\xi^5=(\sigma^5)^k\).
+The multiplier for translation by \(iL\) is
+\(-\exp(k\pi L/5-2k\pi it/5)\), also that of \(\vartheta\)
+since \(iL=2\omega-5\) in the second case. Their ratio is
+constant on the common rectangular cover. We have
+\(\Theta'(0)=(-\log\xi)Q_5^2\), and the remaining values
+in~\eqref{eq:7} are given by
+\[
+\begin{array}{c|cc}
+ & \Theta(1)&\Theta(2)\\ \hline
+ z>z_* &\xi^{-2/5}V/Q_5 &\xi^{-3/5}U/Q_5\\
+ z<z_* &\xi^{-3/10}U/Q_5 &\xi^{-1/5}V/Q_5 .
+\end{array}
+\]
+For instance when \(\sigma<0\) we have \(\xi=\sigma^2\),
+so the arguments in \(P\) at 1 and 2 select residues
+\(\pm2,\pm4\bmod5\). Consequently
+\[
+ \begin{array}{c|cc}
+     & z & Cz/((-\log\xi)Q_5^3)\\ \hline
+ z>z_* & U^5/(\sigma V^5) & U^2/V^3\\
+ z<z_* & -\sigma V^5/U^5 & \xi^{1/2} V^2/U^3 .
+ \end{array}
+\]
+In particular \(Cz\sim\log z\) at infinity. The signed parameter
+\(\sigma\) runs once through \((0,1)\) above \(z_*\) and
+\((-1,0)\) below. Continuity and the endpoint limits give
+surjectivity, and the displayed formulas recover \(z\) uniquely
+from \(\sigma\) on each interval.
+
+\section{A spectral separation uniform in circumference}\label{sec:3}
+
+\begin{theorem}\label{thm:1}
+There is a positive continuous scale \(K=K(z)\)
+off \(z_*\) such that, for sufficiently large \(n\), the following
+hold. In the upper interval require \(3\mid n\). The constants
+\(c>0,\ q<1\) and the starting width can be taken uniformly on
+either of the intervals in~\S\ref{sec:2.1}.
+\begin{itemize}
+\item Below \(z_*\) exactly one eigenvalue of \(H_n/K^n\) has modulus
+  \(1+O(e^{-cn})\). It is the positive Perron eigenvalue.
+\item Above \(z_*\) exactly three do, one in each row translation
+  sector \(1,\exp(2\pi i/3),\exp(-2\pi i/3)\).
+\item Every other eigenvalue has modulus at most \(q\).
+\end{itemize}
+\end{theorem}
+
+Here and below, counts are with multiplicity. In particular the theorem
+is about all row sectors, including sectors invisible to a constant
+boundary vector.
+
+\subsection{The bounded strips}\label{sec:3.1}
+
+Write \(\rho=\operatorname{Re}t\) when specifying a vertical line. Let \(M_0,M_1\) be the maximum
+of \(|y|\) on \(\rho=0,5/2\) respectively. The maximum modulus
+principle on the pole-free strips \(|\rho|\le1/2,\ |\rho-5/2|\le1/2\)
+and~\eqref{eq:6} give
+\[
+ M_0^2\le1+M_1,\qquad M_1^2\le1+M_0.
+\]
+Indeed on the boundary \(\rho=2\),
+\(|y(2+is)|^2=1+y(is)\), and on \(\rho=1/2\),
+\(|y(1/2+is)|^2=1+y(5/2+is)\). Thus on both closed strips
+\(|y|\le\varphi=(1+\sqrt5)/2\). Moreover on every smaller closed
+strip about 0,
+\begin{equation}\label{eq:8}
+                         |y(t)|\le C_1 e^{-c_1 n}.
+\end{equation}
+For instance map the open strip to the disk sending \(0\) to \(0\),
+apply Schwarz's lemma to order \(n\), and restrict to
+\(|\operatorname{Im} t|\le L/2\). The bound on \(L\) is important
+here. In the lower interval~\eqref{eq:8} holds also about \(5/2\) by the
+extra period.
+
+\subsection{The scale}\label{sec:3.2}
+
+Use the strip \(S=\{1/2<\rho<2\}\) with imaginary period \(iL\).
+Let \(G(t)\) be the sum of its positive Dirichlet Green functions
+with logarithmic singularities \(-\log|t-t_j|\) at
+\[
+ t_1=1,\qquad t_2=3/2+iL/2\quad\text{(the second only below \(z_*\))}.
+\]
+Concretely, for a source at \(a+ib\) sum over its imaginary translates
+the ordinary infinite-strip Green function
+\(\log |(w-\overline{w_j})/(w-w_j)|\) with
+\(w=\exp(i\pi(t-1/2)/(3/2))\) and \(w_j\) its value at the source.
+This converges locally away from sources by geometric decay. On every
+closed interior substrip \(G\) has a strictly positive lower bound
+uniformly for bounded \(L\), by retaining a nearest translate of
+the first source. Put
+\begin{equation}\label{eq:9}
+ g=\lim_{t\to1}\{G(t)+\log|t-1|\},\qquad K=Cz e^g.
+\end{equation}
+There is a holomorphic \(f\) on the unwrapped strip \(S\) with
+\[
+             |f|=|y|\exp(-nG),\qquad |f|\le\varphi .
+\]
+Indeed exponentiate \(-nG\) with its harmonic conjugate. Each
+singularity has integral multiplicity and becomes a zero cancelling
+a possible pole of \(y\). The modulus is periodic and its bound
+follows from the two boundary bounds. At \(1\) the value of
+\(|f|\) is the corresponding eigenvalue modulus of \(H_n/K^n\).
+
+To compute the scale explicitly put
+\[
+ [t]_3=\xi^{t^2/6-t/2}P(\xi^t;\xi^3),\qquad
+ \mathcal B(t)=\frac{[t-1]_3}{[t]_3}
+ \begin{cases}
+ 1 & z>z_*,\\[2pt]
+ \displaystyle\frac{[t-3/2-iL/2]_3}{[t+1/2-iL/2]_3}
+                                  & z<z_* .
+ \end{cases}
+\]
+The bracket is odd, is antiperiodic under translation by 3
+and has multiplier \(-\exp(\pi L/3-2\pi i t/3)\) for \(iL\).
+Each ratio uses a zero and its mirror in the left edge, with
+real period 3 for the ratio. Thus \(\mathcal B\) has the
+prescribed simple zeros, no poles on the closed strip,
+periodic modulus and unit modulus on both edges. The maximum
+principle applied to \(\log|\mathcal B|+G\), with removable
+singularities filled, gives \(|\mathcal B|=e^{-G}\).
+In particular one may take \(f=y\mathcal B^n\).
+
+Now \(e^g=1/|\mathcal B'(1)|\). The first factor contributes
+\[
+            \frac{[1]_3}{[0]'_3}
+         =\xi^{-1/3}\frac{Q(\xi)}{(-\log\xi)Q(\xi^3)^3}.
+\]
+For \(z<z_*\) the remaining factor in \(e^g\) is
+\[
+ \begin{aligned}
+ \left|\frac{[3/2-iL/2]_3}{[1/2-iL/2]_3}\right|
+ &=\xi^{-1/6}
+ \prod_{j\ge0}\frac{(1-\sigma^{6j+3})^2}
+ {(1-\sigma^{6j+1})(1-\sigma^{6j+5})}\\
+ &=\xi^{-1/6}\frac{Q_3^3 Q_2}{Q_6^3 Q}.
+ \end{aligned}
+\]
+Here \(\xi^{iL/2}=-1\). Combining with~\S\ref{sec:2.1} gives the two
+pressure products, in the normalization of~\cite[(26)--(29)]{Assis},
+\[
+ K=
+ \begin{cases}
+ \displaystyle \xi^{-1/3}\frac{U^3 Q_5^2}{V^2 Q_3^3}
+                                       & z>z_*,\\[5pt]
+ \displaystyle \frac{V^2 Q_5^3 Q_2^2 Q_3^3}{U^3 Q_6^6 Q}
+                                       & z<z_* .
+ \end{cases}
+\]
+Since the products tend to 1 as \(\sigma\to0\), this proves
+\begin{equation}\label{eq:10}
+                   K\longrightarrow1\quad(z\downarrow0),
+ \qquad K/z^{1/3}\longrightarrow1\quad(z\uparrow\infty).
+\end{equation}
+
+\subsection{Excluding intermediate eigenvalues}\label{sec:3.3}
+
+Here is a finite-width estimate that also controls the interior
+line needed for the generator in~\S\ref{sec:9}. Write \(L_0\) for an upper
+bound on \(L\) in the chosen parameter interval, and let
+\[
+ \mathcal K=\{9/16\le \rho\le31/16,\ |\operatorname{Im}t|\le L_0/2+1\}.
+\]
+For an individual eigenvalue suppose first that \(|f(a)|\ge1/2\)
+somewhere in \(\mathcal K\). Although \(f\) may have zeros, the
+area integral of \(\log(\varphi/|f|)\) over \(\mathcal K\) is bounded
+by a constant depending just on \(L_0\). Indeed write
+\[
+ \begin{aligned}
+ h(t)&=\exp(2\pi i(t-1/2)/3),&
+ \psi_a(t)&=\frac{h(t)-h(a)}{h(t)-\overline{h(a)}},\\[3pt]
+ R_0&=\max_{a,t\in\mathcal K}|\psi_a(t)|<1,&
+ J_0&=\max_{a,t\in\mathcal K}|\psi'_a(t)|^{-2}<\infty.
+ \end{aligned}
+\]
+The map \(\psi_a\) sends \(S\) onto the unit disk and \(a\) to zero.
+In the disk the nonnegative superharmonic function
+\(\log(\varphi/|f\circ\psi_a^{-1}|)\) has circular means about
+zero at most \(\log(2\varphi)\). Integrate up to radius \(R_0\)
+and change variables to get the area bound
+\(\pi J_0 R_0^2\log(2\varphi)\).
+
+For any \(|s|\le L/2\), use the disk of radius \(1/16\) about
+\(9/4+is\). At \(w\) in that disk, \eqref{eq:6} gives
+\[
+ y(w)y(w-4)=1+y(w-2),\qquad
+ |y(w-4)|=|y(4-\bar w)|.
+\]
+Now \(|y(w-2)|\le\varphi\) and \(u=4-\bar w\) belongs to
+\(\mathcal K\), with \(27/16\le\operatorname{Re} u\le29/16\). On this last substrip
+\(G(u)\ge g_0>0\) uniformly, by the nearest-source bound in
+\S\ref{sec:3.2}. Thus almost everywhere on the disk
+\[
+ \log|y(w)|\le
+ \log((1+\varphi)/\varphi)-ng_0+\log(\varphi/|f(u)|).
+\]
+Taking the area mean bounds \(\log|y(9/4+is)|\) from above
+by \(-ng_0+\log((1+\varphi)/\varphi)
++256 J_0 R_0^2\log(2\varphi)\).
+Reflection gives the same bound at \(11/4+is\).
+Hence \(|y|\) is exponentially small everywhere in
+\(9/4\le \rho\le11/4\), by periodicity and the maximum principle.
+Together with~\eqref{eq:8} this gives
+\[
+ \sup_{\{|\rho|\le1/4\}\,\cup\,\{|\rho-5/2|\le1/4\}} |y(t)|
+                                    \le \epsilon_n=C_2 e^{-c_2n}.
+\]
+In particular this implication holds on the upper interval,
+where the center \(5/2\) lacks an imposed zero.
+
+Take \(n\) large enough that \(\epsilon_n<1/2\). By~\eqref{eq:6}
+the boundary values of \(|f|^2\) on \(S\) belong to
+\([1-\epsilon_n,1+\epsilon_n]\). Also \(y\) has no zeros
+within distance \(1/4\) of either boundary. In fact~\eqref{eq:6}
+centered near 0 or \(5/2\) has nonzero right side and neither
+factor on the left has a pole there. Thus any zero of the
+pole-removed \(f\) in \(S\), even one due to a deficient
+pole order, can be translated by an imaginary period into
+\(\mathcal K\). If there is such a zero \(b\), apply Schwarz's lemma
+to \(f/\sqrt{1+\epsilon_n}\) using \(\psi_b\). Then
+\(|f(t)|\le R_0\sqrt{1+\epsilon_n}\) on \(\mathcal K\).
+If there is no zero, apply the maximum and minimum principles
+to the periodic modulus to obtain
+\begin{equation}\label{eq:11}
+                 1-\epsilon_n\le|f(t)|^2\le1+\epsilon_n
+                               \quad(t\in S).
+\end{equation}
+
+If there was no point \(a\) with \(|f(a)|\ge1/2\) in \(\mathcal K\),
+the small bound there already holds. Consequently for any
+\(q\) strictly between \(\max(R_0,1/2)\) and 1, and all sufficiently
+large widths uniformly in the indicated parameter interval,
+each eigenvalue satisfies either~\eqref{eq:11} or
+\[
+                 |f(t)|\le q\quad(9/16\le \rho\le31/16).
+\]
+Here we used periodicity of the modulus once more.
+The two alternatives are separated already at \(t=1\).
+Continuity of the multiset of physical eigenvalues in each
+translation sector and continuity of \(K\) make their counts
+constant on each connected parameter interval in~\S\ref{sec:2.1}.
+
+At \(z\downarrow0\), \(H_n\) tends to the rank-one projection
+onto the empty row. At \(z\uparrow\infty\) with \(3\mid n\),
+\(H_n/z^{n/3}\) tends to a three-cycle on the three perfect rows
+and zero elsewhere. Indeed no three consecutive columns in a
+compatible pair can all be occupied. Equality at \(2n/3\) occupied
+columns requires pairs of occupied columns separated by one vacant
+column, and the forbidden diagonal fixes their orientation. The three
+row translations give exactly the stated sectors. This and~\eqref{eq:10}
+prove Theorem~\ref{thm:1}. In the upper interval the phases of the three
+eigenvalues also agree exactly with their limiting phases. To see
+this note \(H_n^*=R^{-1} H_n\) for the shift convention
+\((R\psi)(A)=\psi(R^{-1}A)\). This follows by comparing the two forbidden
+overlaps. In each sector it fixes the argument modulo \(\pi\), and
+the leading eigenvalue in that sector cannot pass through zero.\qed
+
+\section{Counting the small eigenvalues on both intervals}\label{sec:4}
+
+A gap by itself loses a factor exponential in the circumference
+when taking traces. Rotating an alternating product, with the two
+parameters differing by \emph{half the real period}, removes that
+loss. In this section \(z>0,\ z\ne z_*\) is fixed.
+
+\begin{theorem}\label{thm:2}
+For all \(m,n\ge3\), with constants depending on \(z\),
+\begin{equation}\label{eq:12}
+ \sum_j |\lambda_j(H_n)/K^n|^{3m}
+       \ \le\  \exp(C_5 m+C_5 n e^{-c_5 m}).
+\end{equation}
+In particular, subject to the circumference condition of Theorem~\ref{thm:1},
+the sum over the eigenvalues outside the leading space to power
+\(h\) is at most \(C_6 n^{C_6}q^h\) for \(h\ge C_6\log n\)
+and large \(n\), possibly enlarging \(q<1\). Use \(m\) a sufficiently
+large multiple of \(\log n\) rounded up and apply Theorem~\ref{thm:1} to the
+remaining powers. The same estimate holds with the Perron eigenvalue
+as denominator by slightly enlarging \(q\).
+\end{theorem}
+
+\subsection{Unequal parameters}\label{sec:4.1}
+
+We need the identity~\eqref{eq:5} with the parameter varying from column
+to column. It will suffice to use matrix norms, without simultaneous
+diagonalization in this part.
+
+Choose meromorphic functions \(e(t),d(t)=e(-t)\) such that
+\begin{equation}\label{eq:13}
+ e(t)d(t)=p r(t),\qquad
+ e(t+2)/e(t)=c_0/r(t),\qquad d(t+2)/d(t)=r(t+2)/c_0.
+\end{equation}
+They have simple poles at the lattice of periods and simple zeros
+at \(2,-2\) respectively modulo that lattice. Use
+\[
+ e(t)=k_0\vartheta(t-2)/\vartheta(t),\qquad
+             k_0^2=-p/F,\qquad c_0=-1/F .
+\]
+These give~\eqref{eq:13} by~\S\ref{sec:2.1}.
+The possible common imaginary phase in \(e,d\) cancels under
+conjugation of any product of an even number of these factors.
+
+Use \(t_i=t+\delta_i\), with each
+\(\delta_i\in\{0,5/2\}\), cyclically indexed. Subscripts denote
+evaluation at \(t_i\), and the arguments \(t_i\) are assigned
+to the edges \(i\) from site \(i\) to \(i+1\) in a row.
+Use~\eqref{eq:2} with top and bottom site factors and diagonal factors
+\[
+ x_i=e_i d_{i-1},\qquad y_i=d_i e_{i-1},\qquad
+ a_i=r(t_i+2),\quad b_i=r(t_i-2).
+\]
+Thus \(a_i\) multiplies a top particle at \(i+1\) paired with
+a bottom particle at \(i\), and \(b_i\) multiplies the opposite pair.
+Write \(\mathcal T(t)\) for the resulting matrix, and
+\(\mathcal Y(t)=\mathcal T(t)/\prod_i(r_i-1)\).
+It has imaginary period \(iL\), since the constant multipliers
+of \(e,d\) are reciprocal. Since \(e,d\) have period 5 and
+\(-\delta_i=\delta_i\bmod 5\), we have
+\(\mathcal Y(-\bar t)=\mathcal Y(t)^*\).
+Each local edge factor is one of
+\[
+                  1,\quad e_i,\quad d_i,\quad
+                  a_i d_i^2,\quad b_i e_i^2
+\]
+on allowed faces. Each has at worst a simple pole at \(t_i=0\)
+modulo periods, as is immediate by cancellation in~\eqref{eq:13} or the
+theta quotients. Consequently after division by \(r_i-1\)
+each has at least a simple zero there, and possible simple poles
+only at \(t_i=\pm1\).
+
+We claim
+\begin{equation}\label{eq:14}
+              \mathcal Y(t+2)\mathcal Y(t-2)=I+\mathcal Y(t).
+\end{equation}
+For clarity, in the gap calculation for \(\mathcal T(t+2)\mathcal
+T(t-2)\), the middle activity at \(l\) is now
+\(w_l=(1-r_l)/(r_l r_{l-1})\), by~\eqref{eq:13}. The two outer site factors
+relative to \(x_l,y_l\) are \(a_{l-1}/r_l,b_{l-1}/r_l\),
+respectively. Use the left endpoint multipliers of~\S\ref{sec:1.2} on edge
+\(i\) and the right endpoint multipliers on edge \(j-1\) in the
+gap from \(i\) to \(j\). For a single type at \(i\) and a nonempty
+gap its sum is
+\[
+ \left(\prod_{l=i+1}^{j-1}1/r_l\right)
+ \big[r_{j-1}+(1-r_{j-1})R_j\big].
+\]
+Indeed the successive ratios of prefix partition sums with the
+left multiplier, before inserting the right multiplier, are
+\(1/r_l\), by \(1+w_l r_{l-1}=1/r_l\). The bracket gives
+\(1/a_{j-1},1/b_{j-1},0\) as before. For a double-to-double gap
+the sum is
+\[
+ (1-r_i)\prod_{l=i+1}^{j-2}(1-1/r_l).
+\]
+To check this write \(P_l\) for the prefix without right multiplier,
+\(P_i=1,\ P_{i+1}=1+w_{i+1}r_i^2\).
+The gap ending at \(j\) is \(P_{j-2}-P_{j-3}/r_{j-2}\)
+for \(j\ge i+3\), so the recurrence
+\(P_l=P_{l-1}+w_lP_{l-2}\) gives the product, starting with
+the one-site gap \(1-r_i\) and two-site gap
+\((1-r_i)(1-1/r_{i+1})\).
+The double outer site factor at \(j\) is
+\((1-r_{j-1})/(r_j r_{j-1})\). Thus all double types give
+\(\prod_l(1-1/r_l)\) after telescoping. For no outer sites
+the cyclic path matrix product has eigenvalue
+\(\prod_l 1/r_l\) by the same prefix ratios, and second eigenvalue
+\(\prod_l(1-1/r_l)\) by its determinant \(\prod_l(-w_l)\).
+Together with the zero gaps as in~\S\ref{sec:1.2} this proves~\eqref{eq:14}.
+
+\subsection{A trace in the other direction}\label{sec:4.2}
+
+Use \(2m\) columns, \(m\) of each of the two offsets \(0,5/2\).
+On the two center lines the products in~\eqref{eq:14} are an operator
+times its adjoint or the reverse. Applying the maximum principle
+to each scalar matrix coefficient between unit vectors gives
+the bounds of~\S\ref{sec:3.1} in operator norm for \(\mathcal Y\). On each
+center line the matrix vanishes to order at least \(m\) at a
+point of that line, respectively \(0,5/2\), by the local zeros. Thus
+the Schwarz estimate holds at both lines, and the two boundary norms on \(S\) are
+at most \(1+C e^{-cm}\). Removing the possible poles yields
+\begin{equation}\label{eq:15}
+ \|\mathcal Y(t)\|\le(1+C e^{-cm})
+               \exp\!\left(mG(t)+mG(5/2-\bar t)\right) \qquad(t\in S).
+\end{equation}
+
+Indeed the poles of the second group are the reflections of
+the first in the middle line of \(S\), since the full pole
+set is invariant under \(t\mapsto-\bar t\).
+
+Let \(t=5/4+is\). The parameter \(-\bar t\) is \(t+5/2\)
+modulo the full lattice. Rotate the sum
+\(\operatorname{tr}((Y(t)Y(t)^*)^m)\) by interchanging its
+two coordinate indices, on a torus of sizes \(n,2m\).
+It is \(\operatorname{tr}\mathcal Y(t)^n\), with the offsets
+alternating. Indeed each original vertex gets the product
+\(p^2 r_i r_{i-1}=x_i y_i\), and the two diagonal orientations
+are preserved by interchanging axes. The denominators also agree.
+On this line \(5/2-\bar t=t\). The dimension of the rotated matrix is at most
+\(2^{2m}\). By~\eqref{eq:15} and normality in the original direction,
+\begin{equation}\label{eq:16}
+                 \sum_j |f_j(5/4+is)|^{2m}
+                   \le 2^{2m}\exp(C n e^{-cm}) .
+\end{equation}
+
+Finally apply the subharmonic bound for \(\log |f_j|\) between
+\(\rho=1/2\) and \(\rho=5/4\), at \(t=1\). The right boundary has
+harmonic measure of total mass \(2/3\), by linear interpolation.
+If \(\nu\) is that boundary's harmonic measure normalized to a
+probability, Jensen's inequality gives
+\[
+            |f_j(1)|^{3m}\le \varphi^m
+                      \int |f_j(5/4+is)|^{2m}\,d\nu(s).
+\]
+For example this bound follows directly from the disk mean inequality
+after mapping the substrip to a disk, with \(\log(|f_j|+\epsilon)\)
+and then \(\epsilon\downarrow0\). Sum and use~\eqref{eq:16} to obtain~\eqref{eq:12}.\qed
+
+\section{Triangles with all boundary spins retained}\label{sec:5}
+
+In~\S\S\ref{sec:5}--\ref{sec:8} fix \(0<z<z_*\). We normalize \emph{each unit
+triangle} by \(K^{-1/2}\), give a triangle with \(k\) occupied
+vertices weight \(z^{k/6}\) times this normalization for \(k\le1\),
+and give it zero weight otherwise. In the plane six triangles
+contribute at a vertex. For an equilateral lattice triangle of side
+\(l\) with axes along the bonds, let \(F_l\) be the tensor of sums
+over its interior, indexed by the words along the three sides.
+Corner spins are copied to both incident sides, with inconsistent
+values given weight zero. Denote by \(D_l=\|F_l\|_2\) the Euclidean
+norm over all boundary words. For an event \(E\), use \(F_l(E)\)
+for the tensor with the extra indicator.
+
+\begin{lemma}\label{thm:3}
+For some finite \(b,C>0\), \(D_l\le C l^b\).
+Moreover if \(E\) concerns only the central triangle left after
+cutting off strips of thickness \(\lceil A\log(l+2)\rceil\)
+along all three sides, then
+\begin{equation}\label{eq:17}
+              \|F_l(E)\|_2\ \le\ C l^b
+                     \mathbb P_{3l,3l}(E)^{1/162},
+\end{equation}
+where the probability is on the ordinary torus with both coordinate
+periods \(3l\). Here \(A\) is a sufficiently large constant. The
+event is placed in a specified one of the 18 triangles of side \(l\)
+on this torus. No symmetry of \(E\) is required.
+\end{lemma}
+
+\begin{proof}
+The normalized partition sum \(Z\) on this torus is
+\(1+O(e^{-c l})\) by~\eqref{eq:12} and Theorem~\ref{thm:1}, since it is
+\(\operatorname{tr}(H_{3l}/K^{3l})^{3l}\). The constants may change
+at each use. Set \(h=\lceil A\log(l+2)\rceil\) and suppose \(l>3h\).
+The inner triangle has side \(l-3h\). Separate the three corner
+regions by cutting the frame into three parallelograms of sides
+\(l-3h,h\) and pieces of total boundary length \(O(h)\).
+For example on each inner side extend its two endpoints to the
+outer side by \(h\) steps parallel to one of the other sides.
+In barycentric lattice coordinates \((i,j,k)\) with sum \(l\),
+the strip adjoining \(i=h\) has \(0\le i\le h,\ j,k\ge h\).
+Extending parallel to constant \(j\) uses
+\(h\le j\le l-2h\), leaving the corner pieces of diameter \(O(h)\).
+The triangles of the pieces partition the unit triangles, with
+common vertices identified. Condition all words on cuts of length
+\(O(h)\), and on the outer portions omitted from the three large
+parallelograms. There are \(\exp(O(h))\) choices.
+
+We need two elementary bounds for these tensors.
+\begin{itemize}
+\item The normalized weight of each corner piece with fixed boundary
+  is at most \(\exp(O(h))\). To prove this, slice each convex
+  lattice polygon into consecutive lattice rows.
+  Each row endpoint and each top and bottom site costs at most a
+  fixed factor. Each parallel-sided portion propagates with norm
+  at most \(C K^w\) per step for a row of length \(w\), by padding
+  the two rows with a vacant site and using~\eqref{eq:2} at \(t=1\)
+  and Theorem~\ref{thm:1}. Rows with a change of length by a bounded amount
+  use the union of the two intervals, padding vacant sites outside
+  each interval. The number of unit triangles between these rows is
+  \(2w+O(1)\), cancelling the bulk factor. This gives the bound
+  in \(O(h)\) steps, including the norms of the end vectors.
+  The finitely many polygon shapes can be split into convex pieces
+  at additional cost \(\exp(O(h))\).
+\item For a long parallelogram with its two short ends fixed, the
+  matrix \(M\) from inner long side to outer long side satisfies
+  \(\|M\|_{\rm HS}\le\exp(O(h))\). In fact, drop the end restrictions
+  and embed the rows of length \(w+1\), \(w=l-3h\), into the cycle
+  of length \(w+2\) by one empty site. Up to \(\exp(O(h))\) for
+  boundary weights and the two extra columns, the entries are
+  dominated by the corresponding submatrix of
+  \((H_{w+2}/K^{w+2})^h\) or its transpose. Along the open long
+  sides the noncorner weights are the half weights in \(H\), so
+  this comparison costs nothing per unit length there.
+  The Hilbert--Schmidt norm is bounded by~\eqref{eq:12} and Theorem~\ref{thm:1}
+  for the chosen \(h\).
+\end{itemize}
+
+Consequently the tensor for the event can be written as a sum
+of nonnegative simple tensors of unit factors
+\begin{equation}\label{eq:18}
+         F_l(E)=\sum_\alpha w_\alpha
+              v_{\alpha 1}\otimes v_{\alpha 2}\otimes v_{\alpha 3},
+        \qquad \sum_\alpha w_\alpha=B\le e^{C h}D_{l-3h}.
+\end{equation}
+For each choice of the cut words and the inner triangle boundary
+take the three columns of the long matrices, extending by the
+specified outer end words. Absorb their norms into the weights.
+Sum over the inner boundary by Cauchy--Schwarz, using the inner
+tensor norm and the product of the three Hilbert--Schmidt norms.
+This proves~\eqref{eq:18}, including the possible corner consistency
+restrictions. Zero terms are discarded.
+
+Reflect the triangle and its event into the entire \(3l\) torus.
+To see consistency, the coarse lattice vertices of coordinates
+\((al,bl)\) have three labels \(a-b\bmod3\), and matching the
+three vertex labels fixes the map of each triangle. Shared sides
+are therefore the same tensor index on both sides, with the same
+ordering by vertex labels. The dual graph has 9 up and 9 down
+triangles, and every edge joins unlike types. There are no parallel
+edges. Suppose \(B>0\). Sample independent indices with probabilities
+\(w_\alpha/B\), one at each triangle, and write
+\[
+ W(\alpha,\beta)=\prod_{i=1}^3\langle v_{\alpha i},v_{\beta i}\rangle
+ \in[0,1],\qquad
+ \mathbb E W=\|F_l(E)\|_2^2/B^2.
+\]
+The partition sum with all events imposed is \(B^{18}\) times
+the expectation of the product of the matching inner products.
+It is bounded \emph{below} by including every factor in \(W\) at every
+pair of opposite types, even nonneighbors, since each factor lies
+in \([0,1]\). Two applications of Jensen, first conditioning on
+the nine indices of one type and then integrating the other type,
+bound this complete bipartite product expectation below by
+\((\mathbb E W)^{81}\). Explicitly it is
+\(\mathbb E_{\boldsymbol\alpha}
+ [\mathbb E_\beta\prod_{j=1}^9 W(\alpha_j,\beta)]^9
+ \ge [\mathbb E_\beta(\mathbb E_\alpha W)^9]^9\).
+The same partition sum is at most \(Z\mathbb P_{3l,3l}(E)\).
+Thus
+\begin{equation}\label{eq:19}
+            \|F_l(E)\|_2^{162}
+               \le Z\mathbb P_{3l,3l}(E)\, B^{144}.
+\end{equation}
+For the unrestricted tensor this gives
+\(\log D_l\le(8/9)\log D_{l-3h}+O(\log(l+2))\).
+Induction proves the polynomial bound, and substituting it into
+\eqref{eq:19} proves~\eqref{eq:17}.
+\end{proof}
+
+\section{The plane limit and translation-invariant states}\label{sec:6}
+
+Throughout~\S\S\ref{sec:6}--\ref{sec:8} the activity is fixed in \(0<z<z_*\). Total
+variation is the supremum over events. Write \(Q_r=[-r,r]^2\)
+in lattice coordinates, with boundary \(\partial Q_r\) the sites
+of maximum coordinate norm \(r\).
+
+\subsection{Separation on the torus and in its limit}\label{sec:6.1}
+
+There is a plane limit \(\nu\) of the coordinate square tori. For
+sets of sites in \(Q_r\) separated by a coordinate line with a gap
+of \(d\) coordinate levels, the joint law under \(\nu\) differs from
+the product of its marginals by at most
+\begin{equation}\label{eq:20}
+                         C(r+2)^b e^{-c d}
+\end{equation}
+in total variation. The constants need not be those of Lemma~\ref{thm:3}.
+This bound applies also when one of the sets is a union of pieces
+on its side of the gap.
+
+To prove it, put \(P=H_n/\lambda_{\max}(H_n)\), and let
+\(\Pi=v v^{\mathsf T}\) be the Perron projection, \(v>0\) of
+unit length. Theorem~\ref{thm:2} gives
+\(\|P^d-\Pi\|_{\rm HS}\le C n^b e^{-cd}\)
+for \(d\ge C'\log n\). For a periodic string of \(N\) rows
+with \(N\) comparable to \(n\), the normalization
+\(\operatorname{tr}P^N\) differs from 1 by an exponentially small
+quantity. Replace the kernel on a gap of \(d\) steps by \(\Pi\).
+The sum of absolute changes of the unnormalized weights of all
+observed row strings is at most
+\[
+   \sum_{a,b}|(P^d-\Pi)_{ab}|(P^{N-d})_{ba}
+   \le \|P^d-\Pi\|_{\rm HS}\|P^{N-d}\|_{\rm HS}.
+\]
+Here the unobserved rows are summed first. If the complementary
+length is macroscopic the last norm is bounded. After one replacement
+the remaining product across a second gap has rank-one end data
+with norm at most 1, so the same estimate applies. With two gaps
+replaced the intervening strings are independent, each distributed
+by the stationary row chain with probabilities \(v_a^2\) and
+transition \(P_{ab}v_b/v_a\). The direction with coordinates
+interchanged uses the same graph.
+
+For the local convergence assertion, doubling one period while
+keeping the other fixed changes the law in a central box of side
+at most half the shorter period by \(O(e^{-c n})\) in total
+variation. In both cases replace the long complementary gap by
+\(\Pi\). Double alternately and sum the bounds. The limit is
+independent of the starting period since we can change comparable
+periods one at a time to match, by the same argument.
+Thus the local law on each such box differs from that on the plane
+by \(O(e^{-c n})\). This gives~\eqref{eq:20} using periods of size at least
+\(8(r+2)\), with an enlarged polynomial to cover small \(d\).
+The limit is translation invariant and satisfies DLR, since each
+finite specification involves only the nearest exterior layer.
+
+For \emph{bounded functions on fixed finite supports} one also has
+exponential covariance decay without the polynomial in their
+location. In the stationary row chain the centered transition
+has operator norm at most \(q<1\) in \(L^2(v^2)\), by the diagonal
+conjugation to \(P\). Conditioning on the two ends of the separating
+gap bounds the covariance by \(q^d\) times the product of the
+standard deviations. Pass to the plane and use either coordinate.
+In particular any two fixed local functions have exponentially
+decaying correlation under relative translation, since graph
+distance and maximum coordinate distance are comparable.
+
+\subsection{Local averages}\label{sec:6.2}
+
+For any fixed bounded real local observable \(g\) and fixed
+\(\epsilon>0\), an average over the translates centered in a
+coordinate square of side proportional to \(l\), placed well inside
+a triangle of side \(l\), differs from \(\nu(g)\) by more than
+\(\epsilon\) on the \(3l\) torus with probability at most
+\(C e^{-c l}\). Here and below the constants for this assertion
+can depend on the square proportion, \(g,\epsilon,z\).
+
+For details, it suffices by a union bound to control vertical
+segments one at a time. The preceding comparison replaces the
+law of the necessary rows by the stationary chain with exponentially
+small error. Split a segment into finitely many residue classes so
+the fixed row windows of \(g\) do not overlap. The averages in
+one class are observations on successive blocks of a stationary
+Markov chain. Conditioning on the last row of one block and
+the first of the next gives a centered \(L^2\) transition norm
+of at most \(q\) for the chain of blocks. Windows can be padded to full blocks.
+The mean differs from \(\nu(g)\) by an exponentially small amount.
+
+Here is an elementary concentration bound for the chain just used.
+For a centered observation \(g_0\) bounded by \(M\), let \(D\)
+be multiplication by \(\exp(tg_0/2)\) and \(U\) the transition.
+Decompose into constants and their orthogonal complement. For
+small \(|t|\), the norms of the four blocks of \(DUD\) are bounded
+entrywise by the respective entries of
+\[
+ \begin{pmatrix}1+C t^2&C|t|\\ C|t|&q+C|t|\end{pmatrix}.
+\]
+This follows by Taylor expansion, using centering for the top left.
+The norm of this numerical matrix is at most \(1+C' t^2\) since
+\(q<1\). Bounding the moment generating function on \(k\) blocks by
+\(\|D1\|_2^2\|DUD\|^{k-1}\), and using small fixed \(t\) of either
+sign, proves exponential concentration. All constants are uniform
+in the row length.
+
+\begin{lemma}\label{thm:4}
+The only translation-invariant DLR state is \(\nu\).
+\end{lemma}
+
+\begin{proof}
+Suppose another such state \(\mu\) has a different
+expectation of \(g\). In a fixed small central square in each large
+up-triangle of side \(l\), consider the event that its translate
+average differs from \(\nu(g)\) by more than half this discrepancy.
+By boundedness and translation invariance its probability under
+\(\mu\) is at least some \(\delta>0\). By~\eqref{eq:17} and the preceding
+estimate, its restricted triangle tensor has norm at most \(e^{-c l}\)
+for large \(l\).
+
+Tile a parallelogram of side \(Nl\) by \(2N^2\) such triangles,
+half up. For any specified \(k\) up-triangles require those events.
+Their normalized weight with exterior fixed is bounded by
+\[
+                   e^{O(Nl)} (C l^b)^{2N^2}e^{-c l k}.
+\]
+Indeed sum over the boundary words, using Cauchy--Schwarz on
+each shared index. More explicitly, combine all up-tensors in
+one product and all down-tensors in another, one variable per
+shared edge, and apply Cauchy--Schwarz to the two products. Corner
+copies impose exactly the matching constraints. Exterior indices
+and the change between triangle and site weights cost only
+\(\exp(O(Nl))\). To lower bound the unrestricted
+normalized weight, start with the coordinate torus of side \(Nl\).
+Erase its seam rows and columns and if needed another nearest
+layer, at cost at most \(1+z\) per erased vertex. This gives
+a uniform lower bound of \(e^{-O(Nl)}\). Erasing the exterior-adjacent sites permits every
+exterior. Normalization discrepancies involve only boundary sites.
+
+Choose \(l\) sufficiently large, then let \(N\to\infty\).
+Even after a factor \(2^{N^2}\), the probability of at least
+\(\delta N^2/2\) such events tends to zero. This contradicts their
+expected count.
+\end{proof}
+
+It follows that the spatial average of any fixed local test over
+a square tending to infinity converges to its \(\nu\)-mean
+\emph{uniformly for laws that satisfy DLR inside that square only}.
+Otherwise take a subsequential limit of the averages of the
+translated laws. A diagonal subsequence on cylinder probabilities
+exists by compactness, and the vanishing boundary fraction gives
+translation invariance and the DLR equations in the limit.
+This assertion concerns spatial averages, and by itself says
+nothing about a particular central site.
+
+\section{Joining separated boundary segments}\label{sec:7}
+
+We give the quantitative consequence of Lemma~\ref{thm:4} needed for
+arbitrary DLR states. A connector will be revealed in blocks.
+It is important to distinguish information \emph{on average over
+positions} from information at an endpoint chosen by a boundary.
+
+For distributions on binary strings use \(W(P,Q)\) for the minimum
+expected Hamming distance in a coupling. We use natural logarithms
+for Shannon entropy \(H\), relative entropy \(D(P\|Q)\), and mutual
+information \(I\). All uses below involve finite alphabets.
+We recall the elementary estimates used in the argument.
+The chain rule for \(D\) follows by factoring joint probabilities
+into conditional probabilities. Summing over a coordinate decreases
+\(D\) by convexity of \(x\log x\). Consequently
+\(\|P-Q\|_{\rm TV}^2\le D(P\|Q)/2\), by grouping the event
+\(\{P>Q\}\) and its complement and using the second derivative
+\(1/[x(1-x)]\ge4\) of binary relative entropy in its first
+argument. If a variable of alphabet size \(M\) can be coupled
+to another with error \(d\), its conditional entropy given the
+other is at most \(h_2(d)+d\log M\), by recording the error
+indicator, where \(h_2\) is binary entropy. Total variation error
+\(d\) is attained by coupling the common mass first.
+
+\subsection{Average cost on a row}\label{sec:7.1}
+
+Let \(V\) be a \(k\)-by-\(k\) coordinate square with row words
+\(X_1,\ldots,X_k\). Let \(B\) be its external neighbor layer.
+For \(\nu\), write \(P_j\) for the row marginal and \(P_j^B\)
+for the conditional marginal. Then
+\begin{equation}\label{eq:21}
+                 \frac1{k^2}\sum_j
+                   \mathbb E_\nu W(P_j^B,P_j)\longrightarrow0.
+\end{equation}
+
+To prove this choose \(d=\lceil A\log k\rceil\) sufficiently large
+that~\eqref{eq:20} for separation \(d\) in the square is at most \(k^{-10}\).
+Group the row indices into residue classes \(J\) modulo \(d\).
+For each class the sum of the entropies of its rows exceeds the
+entropy of their joint law by \(o(1)\), uniformly in the class.
+Indeed the difference is the sum of mutual informations between
+each row and its predecessors. By~\eqref{eq:20} one can couple the conditional
+row to its marginal with mean error at most \(k^{-10}\), so each
+such information is at most \(h_2(k^{-10})+k^{-10}k\log2\).
+Conditional subadditivity now gives
+\[
+ \sum_{j\in J} I(X_j;B)\le I((X_j)_{j\in J};B)+o(1)
+                       \le H(B)+o(1)=O(k).
+\]
+In particular the mean \(I(X_j;B)\) is \(O(\log k)\).
+
+On a single row retain successive blocks of length
+\(b_k=\lceil\sqrt k\rceil\) (possibly a shorter last block)
+separated by gaps of \(d\) sites. The total length omitted is
+\(o(k)\). The same estimate in the other direction shows that
+the relative entropy of the retained marginal with respect to the
+product of its block marginals is \(o(1)\). For the conditional
+law given \(B\), the expected relative entropy to that same
+product is at most \(I(X_j;B)+o(1)\), by the chain rule.
+For any law \(P\) on \(s\) blocks of length at most \(b_k\) and
+any product law \(Q\), couple successively, each time using the
+conditional next block of \(P\) and the fixed next marginal of \(Q\).
+The expected Hamming cost is at most
+\(b_k\sqrt{sD(P\|Q)/2}\) by Cauchy--Schwarz and the preceding
+variation estimate. Apply this to the two laws via the common
+product and fill omitted sites at full cost. Averaging over the
+row and \(B\) proves~\eqref{eq:21}, since
+\(b_k\sqrt{(k/b_k+1)O(\log k)}=o(k)\).
+
+Now let \(P,Q\) be \emph{any two laws satisfying DLR inside} a
+coordinate rectangle of length \(M\) and width comparable to \(M\),
+with arbitrary and possibly different exteriors. Denote corresponding
+row marginals along its length by \(P_j,Q_j\). Uniformly as
+\(M\to\infty\) at any fixed positive aspect ratio,
+\begin{equation}\label{eq:22}
+                 \sum_j W(P_j,Q_j)=o(M^2).
+\end{equation}
+Tile with squares of side \(k\), separated by a one-site grid
+and leaving a margin at the edges. Condition on their complement.
+The squares are independent given that complement, with conditional
+row marginals given by the \emph{same functions of \(B\)} as in~\eqref{eq:21}.
+For any one row, couple separately in its squares through the
+unconditional \(P_j\) of~\eqref{eq:21} at the appropriate row offset, using
+arbitrary coupling of the complements. Different rows need not
+use a common coupling. The omitted fraction costs
+\(O(1/k+k/M)\). Average also over the \((k+1)^2\) placements
+of the grid. For fixed \(k\) the average of the local function
+\(\sum_j W(P_j^B,P_j)\) over the eligible lower corners tends
+uniformly to its \(\nu\)-mean, by Lemma~\ref{thm:4} and the spatial-average
+consequence (the proof is identical for fixed-aspect rectangles).
+Divide by \((k+1)^2\), take \(M\to\infty\), then \(k\to\infty\),
+and use~\eqref{eq:21}. This proves~\eqref{eq:22} in both coordinate directions.
+
+\subsection{A uniform comparison along a path}\label{sec:7.2}
+
+We use two geometries.
+\begin{itemize}
+\item On the four sides of \(\partial Q_s\) keep the straight portions
+  obtained by trimming \(R\) steps at both ends of each side,
+  where \(s\ge 3R\). Call the retained sites \(B\). The remaining
+  four corners are to be joined by paths between the retained ends,
+  within distance \(R/4\) of the original sides.
+\item With no prescribed sites use the whole boundary of \(Q_s\), set
+  \(R=s\), and allow the same displacement.
+\end{itemize}
+
+Suppose two laws agree on any prescribed spins of \(B\) and
+satisfy the specification at all unpinned sites in the band
+of width \(R/2\) on either side of this boundary. We use only
+admissible, common pins. For every \(\epsilon>0\) and all sufficiently
+large \(R\), there is a common rule for revealing paths that close
+the boundary, such that the two laws \(P',Q'\) of the record
+(locations and spins) satisfy
+\begin{equation}\label{eq:23}
+ P'\left\{\log\frac{dP'}{dQ'}>\epsilon R\right\}
+                \le e^{-c_\epsilon R},\qquad
+                1-\|P'-Q'\|_{\rm TV}\ge \tfrac12 e^{-\epsilon R}.
+\end{equation}
+Constants are independent of \(s\) and the particular laws and
+pins. A rule may depend on the two laws. It must make the same
+choice for matching histories and inspect only revealed spins.
+
+Here are the details. For a deterministic set of sites away from
+any noncommon pins or edge of the band, the admissible marginal
+words have common support. They are exactly the independent words
+compatible with immediately adjacent pins. Indeed any such word
+can be installed by emptying its unpinned neighbors. For words
+differing by insertion of one permitted particle, the ratio of
+their probabilities is between \(z(1+z)^{-6}\) and \(z\), by
+emptying at most six neighbors, then inserting the particle.
+This argument still holds after any common observations. Deleting
+the difference first and then inserting shows that the two log
+probabilities are Lipschitz in Hamming distance with a fixed
+constant \(C_z\). In particular for any such word laws \(P_0,Q_0\)
+\begin{equation}\label{eq:24}
+ D(P_0\|Q_0)\le D(P_0\|Q_0)+D(Q_0\|P_0)
+    \le 2 C_z W(P_0,Q_0),
+\end{equation}
+by evaluating the difference of expectations of the log ratio in
+an optimal coupling. The absolute log ratio of a word of length
+\(l\) is at most \(2C_z l\), using the common support and
+normalization.
+
+Fix a small \(\eta>0\), then a large, \emph{fixed} integer \(M\).
+On each missing straight run reserve \(O(M)\) sites near the
+corners and ends, and split the rest into intervals of \(M\)
+steps with any remainder reserved. Fill reserved parts by the
+original straight path. On each full interval take the first and
+last \(g=\lfloor\eta M\rfloor\) steps as margins. Keep the
+endpoints on the original line. For the middle section choose
+a parallel segment at some offset of magnitude at most
+\(\lfloor g/2\rfloor\). Join it to the two endpoints by straight
+segments along the original line and transverse steps in the
+margins. Intervals are processed in an assigned order, using
+previously revealed endpoints only once. The central rectangle
+of possible middle segments is free of all previous observations
+and their neighbors if we reserve at least \(2M\) at turns
+and shorten the middle by one site at each end when necessary. The paths are simple, meet consecutive
+ones only at their ends, and the completed polygon separates
+the inner and outer parts of the band. This follows also by
+deforming the original sides inside their disjoint interval
+rectangles, leaving the turns fixed. No lattice edge crosses
+the polygon since all its edges are lattice edges.
+
+At the current common history, the conditional laws are DLR in
+the unused rectangle. By~\eqref{eq:22} some offset has middle-segment
+cost \(o(M)\), uniformly for fixed \(\eta\). Choose one by a
+fixed tie rule. Couple the whole interval using this coupling
+of middle words first and then filling its remaining sites,
+at additional cost \(O(\eta M+1)\). No margin spin needs to
+be inspected to choose the offset. By~\eqref{eq:24} the conditional
+relative entropy of this step is \(o(M)+O(\eta M+1)\).
+The runs total at most \(8R\) steps, with only \(O(M)\)
+additional cost from reserved parts. Choose \(\eta\) small and then
+\(M\) large so the sum of conditional means of the log ratios
+is at most \(\epsilon R/2\) for large \(R\). Each step has
+absolute log ratio \(O(M)\), and there are \(O(R/M+1)\)
+steps. The centered increments have exponential moments bounded
+by \(\exp(C t^2M^2)\) for \(|t|\le c/M\) by Taylor expansion.
+Iterating conditional expectations and using sufficiently small
+positive \(t\) proves the first part of~\eqref{eq:23}. On the complementary
+event the common mass is at least \(e^{-\epsilon R}\) times
+its \(P'\)-mass. This proves the second part.
+
+For a matching record the conditional law on the \emph{unconstrained}
+side of the polygon is the same for both measures if that side
+has common remaining boundary data and is governed by the same
+finite-volume specification. The record imposes no other
+conditions because the locations at each step were determined
+by earlier revealed values. We will apply this observation on
+either side, always to finite regions.
+
+\section{From straight gaps to arbitrary Gibbs boundaries}\label{sec:8}
+
+\begin{theorem}\label{thm:5}
+For every \(0\le z<z_*\) there is a unique DLR
+state on the plane. Its local correlations decay exponentially.
+\end{theorem}
+
+\begin{proof}
+The case \(z=0\) was treated in~\S\ref{sec:1}. For positive
+activity write \(B(s,R)\) for the four retained segments of~\S\ref{sec:7.2}.
+If \(s\ge3R\) and \(U\) is any collection of spins inside
+\(Q_{s-R}\), then under \(\nu\)
+\begin{equation}\label{eq:25}
+ \|\mathcal L(U,B)-\mathcal L(U)\otimes\mathcal L(B)\|_{\rm TV}
+                   \le C(s+2)^b e^{-cR}.
+\end{equation}
+Indeed each of the four segments is separated from all the others
+and \(U\) by a coordinate gap \(R\). Apply~\eqref{eq:20} successively
+to separate them, then do the same to \(\mathcal L(B)\).
+
+\paragraph{Typical effect of a closed boundary.}
+Fix a local event \(A\) of positive \(\nu\)-probability. Put
+\[
+ d(r)=\|\mathcal L_\nu(\partial Q_r\mid A)-
+                          \mathcal L_\nu(\partial Q_r)\|_{\rm TV},
+\]
+where the notation denotes the laws of the boundary spins.
+For \(A\) inside the square this is nonincreasing by the Markov
+property. For \(A\) inside \(Q_{s-R-1}\) we claim
+\begin{equation}\label{eq:26}
+ d(s+R)\le (1-\delta)d(s-R)+
+                \delta\,C_A(s+2)^b e^{-cR},
+ \qquad \delta=\tfrac12 e^{-\epsilon R},
+\end{equation}
+for every fixed \(\epsilon>0\) and all large \(R\).
+
+Let \(X,Y\) be the spins on \(\partial Q_{s-R}\) and
+\(\partial Q_{s+R}\) respectively. Under the two laws, ordinary
+and conditioned on \(A\), the distribution of \(B,Y\) given
+\(X\) is the same. Given in addition the same \(B\), any two
+values of \(X\) of positive conditional probability give laws of
+\(Y\) at variation distance at most \(1-\delta\). Indeed apply
+\eqref{eq:23} to the two conditional laws and couple their path records.
+For matching records the conditional exterior laws agree
+because, under the single reference law \(\nu\), the finite
+interior DLR kernel makes the inner data independent of the
+exterior given the completed polygon. This also holds with the
+adaptive choice, by the record observation above. No uniqueness
+of an exterior specification is being assumed.
+
+For completeness, a signed difference of laws on \((X,B)\)
+has in each \(B\)-fiber positive and negative masses \(p_B,n_B\).
+After the channel to \(Y\) at least
+\(\delta\min(p_B,n_B)\) cancels, by the pairwise overlap just
+proved and convexity. Sum over \(B\). The original variation
+distance is \(d(s-R)\) and the sum of the minima equals this
+distance minus the variation distance on \(B\) alone.
+The latter is bounded by~\eqref{eq:25} divided by \(\nu(A)\). This proves
+\eqref{eq:26}, even after forgetting \(B\).
+
+For every fixed \(k\), choose \(R=\lceil D\log r\rceil\) with
+\(D\) so large that the error after the factor \(\delta\) in
+\eqref{eq:26} is \(O(r^{-k-1})\) for \(r/2\le s\le r\). More precisely
+we choose \(C_A(r+2)^b e^{-cR}=O(r^{-k-1})\).
+Then choose \(\epsilon\) so small that \(D\epsilon<1/2\).
+Iterate in steps \(2R\) from \(r/2\) to \(r\), using monotonicity
+for the remainder. The initial term is at most
+\(\exp(-c' r^{1/2}/\log r)\), and the weighted errors sum to
+\(O(r^{-k-1})\). Thus for every \(k\)
+\begin{equation}\label{eq:27}
+ \mathbb E_\nu |\nu(A\mid\partial Q_r)-\nu(A)|
+                         =2\nu(A)d(r)=O_k(r^{-k}).
+\end{equation}
+
+\paragraph{Excluding selection of exceptional boundaries.}
+Here we use the likelihood assertion in~\eqref{eq:23}, not just the
+coupling probability. Let \(\mu\) be an arbitrary DLR state.
+An event \(E\) on \(Q_r\) with
+\(\nu(E)\le e^{-a}\) will be replaced by an event on a larger
+square. Choose a fixed large \(D_1\), put
+\(R=\lceil D_1a\rceil,\ s=r+3R+2\), and use \(B=B(s,R)\).
+Given \(B\), \eqref{eq:23} applied to \(\mu,\nu\) with these common
+pins yields, for all sufficiently large \(R\),
+\begin{equation}\label{eq:28}
+          \mu(E\mid B)\le e^{\epsilon R}\nu(E\mid B)
+                                       +e^{-c_\epsilon R}.
+\end{equation}
+The interior law given the joining record agrees by DLR. Every
+admissible finite pin pattern has positive probability under
+both states, by emptying neighbors. Let
+\(E'=\{\nu(E\mid B)>e^{-a/2}\}\). Equation~\eqref{eq:25} and the
+conditional-expectation formula for total variation imply
+\begin{equation}\label{eq:29}
+ \nu(E')\le 2C(s+2)^b e^{-cR+a/2},\qquad
+ \mu(E')\ge\mu(E)-e^{\epsilon R-a/2}-e^{-c_\epsilon R} .
+\end{equation}
+Choose \(D_1\) with \(cD_1>5\), then
+\(\epsilon D_1<1/8\). There exist constants \(a_*,K_1,\eta_1>0\)
+such that whenever \(a\ge a_*+K_1\log(r+2)\), \eqref{eq:29} gives
+\begin{equation}\label{eq:30}
+ \nu(E')\le e^{-2a},\qquad \mu(E')\ge\mu(E)-2e^{-\eta_1 a}.
+\end{equation}
+The same size condition holds with \(s,2a\) in place of \(r,a\),
+increasing \(a_*\) if needed, since
+\(\log(s+2)\le\log(r+2)+\log(1+C' a)\).
+
+If some local \(A\) distinguishes \(\mu\) from \(\nu\), let
+\(\Delta=|\mu(A)-\nu(A)|>0\). The event
+\(E=\{|\nu(A\mid\partial Q_r)-\nu(A)|>\Delta/2\}\)
+has \(\mu\)-probability at least \(\Delta/2\) by DLR, and by~\eqref{eq:27}
+has \(\nu\)-probability smaller than any fixed inverse power of
+\(r\) for sufficiently large \(r\). Start with
+\(a=a_*+K_1\log(r+2)\) and \(r\) so large that all losses in~\eqref{eq:30}
+sum to less than \(\Delta/4\) on doubling \(a\) indefinitely.
+We obtain events \(E_j\) in \(Q_{r_j}\) with
+\[
+ \mu(E_j)\ge\Delta/4,\qquad \nu(E_j)\le e^{-a_j},\qquad
+ a_j=2^j a,\qquad r_j\le r+C''a_j .
+\]
+Apply the unpinned version of~\eqref{eq:23} to a full polygon at
+\(s=R=3r_j\). Since it encloses \(Q_{r_j}\),
+\(\mu(E_j)\le e^{3\epsilon' r_j-a_j}+e^{-3c_{\epsilon'} r_j}\).
+Choose \(\epsilon'>0\) small compared with \(1/C''\), then
+let \(j\to\infty\). This contradicts the positive lower bound.
+Therefore \(\mu=\nu\). Correlation decay was proved in~\S\ref{sec:6.1}.
+\end{proof}
+
+\section{The three leading vectors in the upper interval}\label{sec:9}
+
+We now fix \(z>z_*\), take \(3\mid n\), and use the upper-interval
+bounds of Theorem~\ref{thm:1}. We will need information about the leading
+\emph{space}, not just its three eigenvalues.
+
+\subsection{A local generator}\label{sec:9.1}
+
+The local operator below is a hard-boson Hamiltonian of the
+type studied in~\cite{Fendley}. Its role here is to make a change of
+parameter local in the row, even though the row matrix is
+dense on the space of independent sets.
+
+On the binary chain let \(N_i\) be multiplication by the bit at
+\(i\), \(P_i=1-N_i\), and \(X_i\) the bit flip. Set \(w=1/\sqrt z\)
+and
+\begin{equation}\label{eq:31}
+ \mathcal H_n(w)=\sum_i\{wP_{i-1}X_iP_{i+1}
+                    +(1-w^2)N_i-N_i N_{i+2}\}.
+\end{equation}
+It preserves the independent-row subspace. On that subspace this
+is \(z^{-1}\partial_r(T(t)R)|_{t=2}\). Since \(T(2)=R^{-1}\),
+we can align the rows so that one unmatched particle costs \(pr\).
+Each matched pair contributes \(v=1+(z-1)r+O(r^2)\), and
+the multiplier for a distance-two pair is
+\(a=(1-r)/v=1-zr+O(r^2)\). Two or more mismatches do not
+contribute at first order.
+
+The three leading vectors of Theorem~\ref{thm:1} are exactly the top
+three of~\eqref{eq:31}, separated from the rest by at least
+\begin{equation}\label{eq:32}
+                 g(w)=\frac{c}{1+|\log w|}
+\end{equation}
+uniformly for \(0<w\le w_0<1/\sqrt{z_*}\) and all large \(n\).
+We verify the derivative assertion underlying this estimate.
+For the top three, \S\ref{sec:3} gives \(|\log |f||=O(e^{-c n})\) on the
+whole strip. For every eigenvalue, on \(\rho=2\)
+\(\log|f|=\frac12\log(1+y(i\operatorname{Im}t))\).
+The latter data and their first two derivatives are exponentially
+small uniformly by~\eqref{eq:8} and Cauchy's estimate. There is a fixed
+zero-free collar of \(\rho=2\) for all \(y\), by~\eqref{eq:6}.
+The derivatives of \(\log|f|\) at this edge for the top three
+are \(O(e^{-c n})\). For example subtract there the harmonic
+extension \(\tfrac12\operatorname{Re}\log(1+y(t-2))\)
+in the collar, reflect oddly across the edge, and use the disk
+gradient estimate.
+
+For every other eigenvalue, on the line \(\rho=15/8\)
+we have \(|f|\le q<1\) by~\S\ref{sec:3.3}. The entire collar between
+that line and \(\rho=2\) is zero-free by~\eqref{eq:6} and~\eqref{eq:8}.
+Subtracting the same harmonic extension as above
+and comparing with a linear function across the collar gives
+\(\partial_\rho\log|f|(2)\ge c'>0\) for these eigenvalues.
+The common scalar normalization of \(f\) does not affect derivative
+differences. Since \(dr/dt=-C\) at 2, the corresponding gap in
+\eqref{eq:31} is at least \(c''/(Cz)\), giving~\eqref{eq:32} by the estimate for \(Cz\) in~\S\ref{sec:2.1}.
+
+Use the holomorphic normalization of~\S\ref{sec:3.2} on the upper interval,
+where \(\mathcal B(2)=1\) and \(\mathcal B\) is positive on
+\((1,2]\). Put
+\[
+             V_n(t)=\left(\frac{\mathcal B(t)}{1-r(t)}\right)^n
+                           T(t).
+\]
+The pole at 1 is removable. The normalized eigenvalue moduli are
+\(|f|\). On the leading three-dimensional space
+\begin{equation}\label{eq:33}
+                 V_n(t)=R^{-1}+O(e^{-c n})
+\end{equation}
+for \(t\) in compact subsets of \(S\), and at \(t=2\).
+Indeed the logarithmic derivative of each leading eigenvalue is
+exponentially small on interior compact sets by the harmonic
+gradient estimate on \(\log |f|\). The collar argument just
+given controls the connection to 2. In~\eqref{eq:33} as elsewhere the
+positive exponent can decrease. The full operator norm on \(S\)
+is at most \(\varphi\). By the bracket multiplier in
+\S\ref{sec:3.2} we have \(\mathcal B(t+iL)/\mathcal B(t)=\exp(2\pi i/3)\).
+
+\subsection{Transport from perfect rows}\label{sec:9.2}
+
+We use quasiadiabatic continuation~\cite{Hastings,Bachmann}. We give the estimates
+because the gap bound used in the filter tends to zero at the
+initial endpoint, and because the gap is only asserted within
+the legal subspace. In this section ``rapid''
+means \(O_p(l^{-p})\) for every fixed \(p>0\) as an indicated
+distance \(l\) tends to infinity. The following construction works
+on the full binary chain, with the subspace of legal rows invariant.
+Only this subspace needs a spectral gap.
+
+There are real orthogonal operators \(U_n(w)\), commuting with
+translations and reflection, which take the span of the three
+perfect rows onto the three-dimensional space in~\eqref{eq:32}. They
+transport local observables with rapid tails, uniformly for
+\(0\le w\le w_0\). We spell out the construction, including
+the finite-interval approximation we need.
+
+Choose a smooth even cutoff \(\chi\), zero on \([-1/2,1/2]\) and
+one off \([-1,1]\). There is a real odd integrable function \(\mathfrak f\)
+of arbitrarily fast power decay with
+\(\int \mathfrak f(t)e^{iut}\,dt=i\chi(u)/u\). Indeed take the inverse
+Fourier transform, using the bounded sine integral for the
+\(1/u\) tail near \(t=0\) and integration by parts arbitrarily
+often away from zero. Define
+\begin{equation}\label{eq:34}
+ \mathcal D_n(w)=i\int_{\mathbb R} \mathfrak f(g(w)t)
+    e^{it\mathcal H_n(w)}\mathcal H_n'(w)e^{-it\mathcal H_n(w)}\,dt,
+ \qquad U_n'=\mathcal D_n U_n,\quad U_n(0)=I .
+\end{equation}
+The generator is real skew-symmetric by oddness and reality.
+For eigenvalues \(E_a,E_b\) on opposite sides of the gap its
+entry is \((\mathcal H_n')_{ab}/(E_b-E_a)\). Differentiating
+the spectral projection in these entries verifies that the
+top projection solves \(\Pi'=[\mathcal D_n,\Pi]\).
+To check the starting space, at zero~\eqref{eq:31} counts particles
+whose next particle is at least three sites away. Equality at \(n/3\)
+forces every spacing three. The top space tends to this space
+for each fixed large \(n\), and~\eqref{eq:34} is integrable at zero.
+This proves the transport statement.
+
+Here are explicit locality estimates and their justification.
+For a finite-interval sum of local skew generators \(\sum_Z D_Z(s)\)
+write
+\[
+ J_p(s)=\sup_i\sum_{Z\ni i}|Z|(1+\operatorname{diam} Z)^p
+                                  \|D_Z(s)\|.
+\]
+If \(J_p\) is integrable, conjugating an operator supported on
+\(X\) and commuting it with one on a disjoint \(Y\) gives a
+norm bound
+\begin{equation}\label{eq:35}
+ 2\|A_X\|\|B_Y\|\, |X|\,(1+\operatorname{dist}(X,Y))^{-p}
+                     \exp(2\int J_p).
+\end{equation}
+For details let \(U'=D(s)U\), \(D=\sum_Z D_Z\), and put
+\(A(s)=U(s)^*A_X U(s)\), \(F(s)=[A(s),B_Y]\). Only terms
+meeting \(X\) contribute to \(A'(s)\). With
+\(\widetilde D_X(s)\) here denoting the conjugate by \(U\) of the sum
+of those terms, Jacobi's identity gives
+\[
+       F'=[F,\widetilde D_X]+[A(s),[\widetilde D_X,B_Y]].
+\]
+The second term has norm bounded by \(2\|A_X\|\sum_{Z\cap X\ne\varnothing}
+\|D_Z(s)\| C_B(Z,s)\), where \(C_B\) is the supremum of
+\(\|[U(s)^*A_Z U(s),B_Y]\|\) over unit-norm \(A_Z\)
+supported in \(Z\). The first term is removed by unitary conjugation. Iteration of the integral
+inequality starts at \(2\|B\|\) for sets meeting \(Y\) and zero
+elsewhere. Each chain of overlapping supports reaching \(Y\)
+has product of the distance weights at least
+\((1+\operatorname{dist}(X,Y))^p\). Summing the choices of an
+intersection site at each step costs at most the factors
+\(|Z|\) in \(J_p\). Ordered time integration gives the exponential.
+For a bounded finite-range generator the same proof with weights
+\(e^{\operatorname{diam} Z}\) gives
+\(C|X|\|A_X\|\|B_Y\|e^{v|t|-\operatorname{dist}(X,Y)}\).
+These arguments apply in either time direction.
+
+For a local term at \(i\) in \(\mathcal H_n'\), truncate
+the evolution of that term inside~\eqref{eq:34} to the interval of
+radius \(l\ge2\) about \(i\), keeping whole interaction terms
+only. Call the resulting generator term \(D_{i,\le l}\).
+To bound an evolution difference we use the elementary
+Duhamel comparison. If the two skew generators are \(D,E\)
+and \(U_D(t,s)\) denotes evolution from \(s\) to \(t\), then
+for \(t\ge0\)
+\[
+ \begin{aligned}
+ &\|U_D(t,0)^* A U_D(t,0)-U_E(t,0)^* A U_E(t,0)\|\\
+ &\hspace{12mm}\le\int_0^t
+   \|[D(s)-E(s), U_E(t,s)^* A U_E(t,s)]\|\,ds .
+ \end{aligned}
+\]
+This follows by differentiating the conjugation by
+\(U_E(t,s)U_D(s,0)\). In the Hamiltonian evolution only
+a bounded number of omitted terms meet the truncation interval,
+each at distance \(l-O(1)\) from the starting term. For
+\(|t|\le l/(2v)\), the exponential version of~\eqref{eq:35} gives error
+\(O((1+l)e^{-l/2})\). For larger \(|t|\), use twice the norm
+of the term. Integrating against \(|\mathfrak f(g(w)t)|\),
+the error in a truncated generator term is bounded by
+\[
+           C_p(1+l)^{-p}(1+g(w)^{-1})^{p+2}.
+\]
+Indeed on the tail multiply by \((2v|t|/l)^p\) and use the
+finite \(p\)-th absolute moment of the filter.
+
+Take \(D_{i,\le2}\) and then successive differences
+\(D_{i,\le l}-D_{i,\le l-1}\) as the local terms of~\eqref{eq:34},
+assigning each the \emph{whole} interval of radius \(l\) as
+its support. Use the full chain when the interval first covers
+the circle. Every \(J_p\) of this interaction is bounded by
+\(C_p(1+|\log w|)^{p+8}\), integrable uniformly in \(n\).
+In fact take decay exponent \(p+5\) above and count at most
+\(2l+1\) centers per site and \(2l+1\) sites per support.
+The symmetric assignment commutes with reflection at the
+level of the sum. Each individual term commutes with every
+projector \(N_j N_{j+1}\) onto a forbidden bond because a
+flip always carries its two neighbor projectors. This remains
+true upon restricting to collections of whole terms, and for
+the evolutions and their inverses.
+
+In particular, in any of these evolutions we can compute the
+conjugate of a local \(A_X\) using just terms contained in
+the \(l\)-neighborhood of \(X\), with error bounded by
+\[
+                     C_p\|A_X\|(1+|X|)^2(1+l)^{-p} .
+\]
+To check this, apply the Duhamel comparison above. Group
+omitted supports \(Z\) by \(d=\operatorname{dist}(X,Z)\).
+At distance \(d\) there are at most \(2|X|\) possible closest
+sites in \(Z\) on a line or circle. If \(d<l/2\), an omitted
+support has diameter at least \(l/2\), so the sum of its
+possible norms per closest site is at most
+\(J_{p+2}(s)(1+l/2)^{-p-2}\). Use the trivial commutator
+bound there. If \(d\ge l/2\) use~\eqref{eq:35} with exponent \(p+2\)
+and sum the interaction norms per closest site. Summation
+over \(d\) and integration give the claim. A ball support
+in a circle can be counted by its radius as above even if a
+shorter distance is available through the other side.
+
+All terms with fixed assigned radius agree in sufficiently
+large volumes. It follows that the conjugated local observables
+have norm limits on the infinite chain, uniformly in \(w\).
+Here a local operator acts as identity on all factors outside
+its support, and the infinite spin algebra means the norm
+completion of such operators. The two conjugations by \(U_n\)
+and \(U_n^*\) induce inverse maps on this algebra, as one sees
+by approximating the first conjugate by a fixed local operator
+before applying the second. We will use the limiting matrix
+elements on the three perfect backgrounds.
+
+The three vector sequences
+\begin{equation}\label{eq:36}
+                  \Omega_{p,n}=U_n(w)|p\rangle,\qquad
+       |p\rangle=\mathbf{1}_{\{\text{row occupied exactly at } i=p\bmod3\}}
+\end{equation}
+are cycled by translation and permuted by reflection.
+Here \(p\) as a phase index ranges over \(0,1,2\), distinct
+from the earlier scalar \(\sqrt z\). Correlations of local
+observables in any limiting chain state decay rapidly, by
+truncating the two conjugates to disjoint sets in the product
+state. Matrix elements between different phases of a fixed
+local observable tend rapidly to zero by the same truncation.
+
+\subsection{Cutting the transport at specified sites}\label{sec:9.3}
+
+We describe the cut Hilbert spaces explicitly. In an infinite
+interval use the completion of the span of binary strings equal
+to the given perfect row except on a finite set, with those strings
+orthonormal. For a finite set of cut sites \(D\), omit from the
+generator~\eqref{eq:34} all localized summands except those supported wholly
+inside one component of the complement. The resulting evolution
+\(U^{\rm sep}\) leaves the cut spins alone.
+On finite chains put \(W_D=(U^{\rm sep})^*U\).
+For fixed \(D\) this \emph{relative} operator has a norm limit which
+is a unitary in the infinite spin algebra. Indeed its generator
+is the sum of the omitted terms conjugated by \(U^{\rm sep}\).
+Before conjugation the terms meeting a cut or straddling it
+have summable norms with rapid tails about that cut. This follows
+by counting at most \(O(l+1)\) choices of the center at radius \(l\)
+per cut, using the interval supports of~\S\ref{sec:9.2}. After conjugation
+the same assertion holds by~\eqref{eq:35}, by restricting first to radius
+\(l/2\) and then conjugating only in radius \(l\). The error in
+the evolution is bounded by the integral of the generator error
+by unitarity. Thus truncation at radius \(l\) costs at most
+\(|D|C_p (1+l)^{-p}\) for every \(p\), when cut neighborhoods
+are disjoint and separated by more than \(4l\). For a single cut
+the same estimate compares the truncations with the infinite
+relative unitary. These assertions apply also when one further
+site is removed from an already separated interval. We use
+truncations by whole terms and evolutions so they are themselves
+real orthogonal and preserve legality. This construction avoids
+assuming an infinite product of the unmodified \(U_n\)'s exists
+as a vector-space operator.
+
+Fix the perfect background, with its period three. At one cut
+site \(j\), let \(\Xi_j=W_{\{j\}}|p\rangle\). In the separated
+representation write the conditional Schmidt expansion
+\begin{equation}\label{eq:37}
+ \Xi_j=\sum_i d_{j,i}\ L_{j,i}\otimes|a_i\rangle\otimes R_{j,i},
+ \qquad d_{j,i}>0,\quad \sum_i d_{j,i}^2=1.
+\end{equation}
+There is a separate singular value decomposition for each
+spin \(a_i=0,1\). The vectors on each side are orthonormal
+within a spin value, and real bases may be used. This expansion
+is just the spectral decomposition of a positive trace-class
+operator, equivalently a limit of finite singular value
+decompositions. The mass \(\sum_{i:a_i=1}d_{j,i}^2\) is the
+physical row occupation probability at \(j\), since separated
+evolution does not touch \(j\). The lists depend continuously
+in squared-sum norm on \(w\) when sorted within each spin and
+padded with zeros. In fact the relative unitary is norm
+continuous by the uniform truncations and integrability at
+zero. For singular values one may first use convergence of
+each value by the min-max characterization, then convergence
+of the sum of squares.
+
+We will use these expansions at consecutive sites. In the
+representation with both \(j,j+1\) cut, the two-site vector has
+the expansion
+\begin{equation}\label{eq:38}
+ \Xi_{\{j,j+1\}}=\sum_{i,h} m_{ih}
+       L_{j,h}\otimes|b_h,a_i\rangle\otimes R_{j+1,i},
+ \quad b_h=\text{spin at }j,\quad a_i=\text{spin at }j+1.
+\end{equation}
+In this formula indices \(i\) are from \(j+1\) and \(h\) from
+\(j\). To obtain it from either single cut, remove the evolution
+at the other site on its side only. The resulting isometries
+act on the right vectors of the first cut or the left vectors
+of the second. Thus~\eqref{eq:38} belongs to both required spans, and
+\begin{equation}\label{eq:39}
+ \begin{aligned}
+ m_{ih}&=d_{j,h}\langle a_i,R_{j+1,i}\mid
+                         \widehat R_{j,h}\rangle\\
+       &=d_{j+1,i}\langle\widehat L_{j+1,i}\mid L_{j,h},b_h\rangle .
+ \end{aligned}
+\end{equation}
+The hats indicate removal of the additional site. The isometries
+here follow by taking the norm limits of the relative unitaries
+just described. The changes of representation satisfy the
+corresponding identities already in each finite volume.
+In particular \(\sum |m_{ih}|^2=1\).
+
+\section{Two unitary boundaries of the strip}\label{sec:10}
+
+Use \(\vartheta,F\) of~\S\ref{sec:2.1} with \(\omega=iL\) and \(F^5=z\).
+We need a gauge in which an open row propagates with norm
+one on the edges of \(S\). The two propagation directions will
+give complementary bounds on the weights at the ends of a cut.
+
+For a face with upper bits \((a,b)\) and lower bits \((c,d)\)
+in left-to-right order, weights are zero when neighbors on the
+square are both occupied. For the seven remaining faces use the
+following weights, including a common factor
+\(B(t)=\mathcal B(t)/(1-r(t))\) omitted from the table.
+With \(\eta=(2-t)/(3/2)\) the entries are
+\begin{equation}\label{eq:40}
+ \begin{array}{c|c}
+ \text{occupied corners}&\text{weight before multiplication by } B(t)\\ \hline
+ \varnothing &1\\
+ a\ \text{or}\ d & e=-F^{(1+\eta)/2}\vartheta(t-2)/\vartheta(t)\\
+ b\ \text{or}\ c & f= F^{1-\eta/2}\vartheta(t+2)/\vartheta(t)\\
+ b,c & u_0=F^{1-\eta}\vartheta(t-1)/\vartheta(t)\\
+ a,d & v_0=F^\eta\vartheta(t+1)/\vartheta(t).
+ \end{array}
+\end{equation}
+Here \(ef=\sqrt z\,r,\ u_0=a(t)f^2,\ v_0=b(t)e^2\),
+with \(a(t),b(t)\) as in~\S\ref{sec:1}. Thus the full row product is exactly
+\(V_n(t)\). The weights are holomorphic on a neighborhood of the
+closed strip, by reflection and the cancellation at 1.
+
+On \(\rho=2\), for fixed \(b,c\), \eqref{eq:40} is a unitary gate from
+\(d\) to \(a\) on the legal alternatives. On \(\rho=1/2\), for
+fixed \(a,d\), it is a unitary gate from \(c\) to \(b\).
+For the first assertion the nontrivial block before scalar
+normalization is \(\left(\begin{smallmatrix}1&e\\e&v_0\end{smallmatrix}\right)\).
+The one-dimensional cases have entries \(f,u_0\).
+On \(\rho=2\) we have \(e+\bar e v_0=0\),
+\(|v_0|=1\), \(|f|=|u_0|=|1-r|\), and
+\(1+|e|^2=|1-r|^2\).
+On \(\rho=1/2\) the analogous relations hold after swapping
+\(e,f\) and \(u_0,v_0\). These follow by conjugating the products,
+using \(\vartheta(5-t)=\vartheta(t)\) and
+\begin{equation}\label{eq:41}
+ F^2\vartheta(1+h)\vartheta(1-h)=
+   \vartheta(2+h)\vartheta(2-h)-F\vartheta(h)^2.
+\end{equation}
+For~\eqref{eq:41} the difference is even, has common theta multipliers
+of degree two and vanishes at \(0,1,-1\). A nonzero such
+function has just two zeros per parallelogram by integrating
+its logarithmic derivative round the boundary (opposite sides
+cancel except for the derivative of the exponential multiplier).
+Use \(h\) imaginary on the first edge and \(h\) translated by
+\(5/2\) for the second. Since \(|\mathcal B|=1\) on both edges
+this proves unitarity. At 2 the gate is exactly
+\(\mathbf{1}_{a=d}\) on admissible faces.
+
+For a segment of \(m\) faces denote by \(T_{ac;bd}^{[m]}(t)\)
+the matrix between its two strings of interior spins with
+upper endpoints \(a,c\) and lower endpoints \(b,d\), respectively.
+Here the endpoint letters are newly assigned. At \(\rho=2\)
+the block matrix from \((\text{lower interior},d)\)
+to \((a,\text{upper interior})\) with \(b,c\) fixed has norm
+one as the right-to-left sweep of the first gates.
+At \(\rho=1/2\) the reverse sweep has \(a,d\) fixed and includes
+\(b,c\) among the variable indices. On the strip each fixed
+endpoint matrix has norm at most one by the three-lines
+principle. To check vertical periodicity of the moduli, under
+\(t\mapsto t+iL\) the face factors \(e,f\) acquire reciprocal
+unit multipliers, that of \(e\) being
+\[
+                    \gamma=e^{4\pi i/5} F^{-iL/3},\qquad i=i_{\rm im}=\sqrt{-1}.
+\]
+The double occupations have the corresponding squared
+multipliers. For \(3\mid m\) the scalar \(B(t)^m\) is unchanged.
+Only the endpoints survive, giving the segment multiplier
+\(\gamma^{a-b-c+d}\).
+
+\section{Spacing of the cut spectrum}\label{sec:11}
+
+\begin{theorem}\label{thm:6}
+Fix any one of the three backgrounds and any cut.
+For any two positive entries of~\eqref{eq:37},
+\begin{equation}\label{eq:42}
+ \frac{d_{j,i}^2}{d_{j,h}^2}
+    \in S_0^{\,a_i-a_h}\,(x^3)^{\mathbb Z},
+ \qquad x=e^{-2\pi/L},\qquad S_0=x^{-6/5}F^{-1}.
+\end{equation}
+\end{theorem}
+
+We prove this using finite segments. In particular no limit of
+a corner matrix raised to a complex power is needed.
+
+\subsection{A matrix on pairs of cut labels}\label{sec:11.1}
+
+Take \(m\to\infty\) through multiples of 3. In a circle of \(k m\)
+sites approximate~\eqref{eq:36} by separating at the sites \(j+lm\).
+Use the truncated single-cut \(W\)'s of radius \(\lfloor m/10\rfloor\)
+in~\S\ref{sec:9.3} and then the evolution within each open interval.
+The norm error is rapid in \(m\) times \(k\). In each truncated
+conditional Schmidt decomposition discard values below \(e^{-2m}\)
+and renormalize the total sum of squares to 1. This adds only
+an exponentially small error per cut since there are at most
+\(2^{1+\lfloor m/10\rfloor}\) labels. The retained values are
+in \([e^{-2m},1]\).
+
+Use the input phase \(p\) and output phase \(p-1\). Thus in the
+same background the input cut is at \(j\), the output cut at
+\(j+1\). Write \(h,l\) for input labels, \(i,k'\) for output
+labels, with spins \(b_h,b_l,a_i,a_{k'}\), and respective
+truncated Schmidt values \(s_h,s_l,r_i,r_{k'}\) (the letters
+\(r_i\) here are unrelated to spectral abscissas).
+The interval vector \(\phi^{\rm in}_{hl}\) on its \(m-1\) sites
+is obtained by putting in the right part of the left cut vector,
+the unchanged background in the middle and the left part of the
+right cut vector, then applying the interval evolution.
+Define \(\phi^{\rm out}_{ik'}\) in the same way. They are
+orthonormal within fixed endpoint bits on each row and supported
+on the compatible strings. The entire approximate circle vector
+is the sum over one label per cut of the product of the interval
+vectors, the recorded bits at the cuts and one Schmidt value per
+cut. This follows by expanding the product of the disjoint
+truncated cut unitaries. Because \(3\mid m\), the same interval
+vectors work at every segment.
+
+Form
+\begin{equation}\label{eq:43}
+ \begin{aligned}
+ A_{ih,k'l}(t)&=\langle\phi^{\rm out}_{ik'}|
+      T^{[m]}_{a_i a_{k'};b_h b_l}(t)|\phi^{\rm in}_{hl}\rangle,\\
+ E_{ih,k'l}(t)&=r_i^\eta s_h^{1-\eta}
+                    r_{k'}^{1-\eta}s_l^\eta A_{ih,k'l}(t).
+ \end{aligned}
+\end{equation}
+Real logarithms are used for the powers. Contracting segments
+around the circle gives the \emph{exact} identity
+\begin{equation}\label{eq:44}
+ \operatorname{tr} E(t)^k=
+ \langle\widetilde\Omega_{p-1,km}| V_{km}(t)|
+                                    \widetilde\Omega_{p,km}\rangle.
+\end{equation}
+Each exponent pair at a shared end sums to one. By~\eqref{eq:33}, at
+\(t_c=5/4\) this trace is \(1+O_P(m^{-P})\) for every \(P\)
+if \(k\ge3\) grows at most as a fixed power of \(m\).
+
+We have
+\begin{equation}\label{eq:45}
+                 \|E(t)\|\le1\quad(1/2\le\operatorname{Re} t\le2),\qquad
+                 \|E(t_c)\|_{\rm HS}\le4.
+\end{equation}
+For the first assertion at \(\rho=2\) the absolute weights in~\eqref{eq:43}
+are \(s_h r_{k'}\). For fixed \(b_h,a_{k'}\), the matrix before
+weighting, oriented from \((h,l)\) to \((i,k')\), is a compression
+of a unitary. Contract against two unit arrays \(\alpha_{ih}\)
+and \(\beta_{k'l}\). The absolute contraction is at most the
+product of the trace norms of
+\((\bar\alpha_{ih}s_h)_{i,h:b_h=b}\) and
+\((r_{k'}\beta_{k'l})_{k':a_{k'}=c,l}\), because the remaining
+pairing is with their tensor product up to transposes. The
+imaginary powers are row and column phases. The sum of the first
+trace norms over \(b\) is at most
+\(\sum_b\|\alpha_{:,b}\|_{\rm HS}\|s_{b}\|_2\le1\), using
+\(\|UV\|_1\le\|U\|_{\rm HS}\|V\|_{\rm HS}\), which is
+Cauchy--Schwarz after a polar decomposition. The other sum is
+bounded identically. At \(\rho=1/2\) interchange the fixed ends and
+use the other unitary. Vertical translates act by unitary
+diagonal conjugation, so interpolation gives the first assertion.
+At the midpoint the squared weights are \(r_i r_{k'}s_h s_l\).
+Within a fixed set of four endpoint spins, the matrix
+\(|A|^2\) oriented from \((h,l)\) to \((i,k')\) is doubly
+substochastic, since the unweighted map is a contraction.
+Cauchy--Schwarz with the two unit-bounded vectors of products
+of Schmidt values gives at most 1 for the squared-norm
+contribution. There are at most 16 endpoint choices.
+
+\subsection{From the middle back to the shift}\label{sec:11.2}
+
+It follows that \(1-\|E(t_c)\|\) is rapid in \(m\). Indeed
+\(|\operatorname{tr}E^k|\le16\|E\|^{k-2}\) there, and in~\eqref{eq:44}
+we may choose any fixed power of \(m\) for \(k\). Choose unit
+arrays \(\alpha_m,\beta_m\) with
+\(\langle\alpha_m,E(t_c)\beta_m\rangle=\|E(t_c)\|\).
+Then
+\begin{equation}\label{eq:46}
+ |\langle\alpha_m,E(t)\beta_m\rangle-1|=o(1)
+                        \quad(t=2,\ 2+iL).
+\end{equation}
+To justify approaching the boundary, \(1-\operatorname{Re}
+\langle\alpha_m,E(t)\beta_m\rangle\) is nonnegative harmonic.
+At either point moved inside by \(m^{-3}\) it is at most
+\(C m^3\) times its midpoint value by the disk Harnack inequality
+(map the strip to a disk and compare Poisson kernels). It tends
+to zero there. In the last distance \(m^{-3}\) the derivative
+in operator norm is \(O_z(m)\). In fact a face gate is smooth
+on either boundary line and its derivative is uniformly bounded
+there by the explicit formulas with unit-modulus multipliers.
+The sweep at \(2+iy\), continued a distance \(2/m\) on either
+side of that line, has norm \(\le(1+C_z/m)^m\) for each fixed
+pair of spectator bits. The extra real powers in~\eqref{eq:43} change
+the trace-norm bound by at most a fixed factor since the logarithms
+of all retained values are bounded by \(2m\) in magnitude.
+Cauchy's derivative estimate on disks of radius \(1/m\) now
+suffices. This proves~\eqref{eq:46}.
+
+At 2 the physical map simply identifies top sites \(0,\ldots,m-1\)
+with bottom sites \(1,\ldots,m\). In particular \(E(2)\)
+is, up to \(o(1)\) in norm, a rank-one matrix with left vector
+tending to the array \(m_{ih}\) of~\eqref{eq:38} and right vector tending
+to the same array. We give the details of this factorization,
+since a bound on the scalar trace alone would not imply~\eqref{eq:42}.
+
+Translate the indices so \(j=0\) temporarily. With \(b_h,a_{k'}\)
+fixed, the unweighted matrix is exactly the overlap of
+\[
+          |a_i\rangle\,\phi^{\rm out}_{ik'}
+       \quad\hbox{and}\quad \phi^{\rm in}_{hl}\,|b_l\rangle
+\]
+on the aligned sites \(1,\ldots,m\). The two interval evolutions
+in this inner product are those on \([2,m]\) and \([1,m-1]\),
+by translation. Cancel the common evolution on \([2,m-1]\)
+by applying its adjoint on both sides. The two relative
+operators left over are localized near \(m\) and 1 respectively,
+by~\S\ref{sec:9.3}. Truncate them to radius \(\lfloor m/5\rfloor\).
+The error is rapid in \emph{operator norm} before taking the
+overlaps. The middle backgrounds now match and the overlap
+factors into a left and a right overlap. Multiplying by the
+weights \(s_h r_{k'}\) gives vectors
+\[
+    u_{ih}=s_h\langle a_i,R_i\mid\widehat R_h\rangle,\qquad
+    v_{k'l}=r_{k'}\langle\widehat L_{k'}\mid L_l,b_l\rangle
+\]
+with the truncated vectors and endpoint operations. The
+operator-norm error after reshaping and weighting remains
+rapid, by exactly the trace-norm argument for the first edge
+of~\eqref{eq:45}. Both arrays have Euclidean norm at most one, by
+orthogonality with each explicit spin included.
+
+For passage to the limit, choose a subsequence of the sorted
+singular systems converging on every positive singular subspace.
+Norm convergence of the cut vector ensures such a subsequence
+exists. A positive singular value has finite multiplicity and is isolated
+from the other distinct values, so the corresponding subspaces
+converge by the spectral projection formula, or the min-max
+principle and compactness. Choose simultaneous left and right
+vectors via the singular vector equations. The truncated relative
+operators at the ends converge in norm. Hence each entry with
+positive limiting labels converges to~\eqref{eq:39}. That array already
+has norm one, proving convergence of both arrays in squared-sum
+norm, with zero padding for omitted labels. This proves the
+factorization assertion also in case of multiplicities.
+
+Now \(E(2+iL)=D_m E(2)D_m^{-1}\), where
+\[
+             (D_m)_{ih,ih}=\gamma^{a_i-b_h}
+                         (s_h/r_i)^{2i_{\rm im}L/3}.
+\]
+By~\eqref{eq:46}, the same pair of unit vectors asymptotically attains
+equality for both rank-one limits. Cauchy--Schwarz equality thus
+implies that the array in~\eqref{eq:38} is an eigenvector of the limiting
+diagonal unitary on its support. More explicitly,
+\begin{equation}\label{eq:47}
+ \gamma^{a_i}d_{j+1,i}^{-2i_{\rm im}L/3}
+   =c_j\,\gamma^{b_h}d_{j,h}^{-2i_{\rm im}L/3}
+                  \quad\text{whenever }m_{ih}\ne0,
+\end{equation}
+with a common unit scalar \(c_j\). Convergence of the diagonal
+action on the array follows by retaining finitely many positive
+labels, then using its unit norm. Rotations within equal singular
+values at fixed spin do not affect~\eqref{eq:47}.
+
+\subsection{The phase in \texorpdfstring{\eqref{eq:47}}{(47)} is constant at each cut}\label{sec:11.3}
+
+In the separated one-cut representation multiply each term of
+\eqref{eq:37} by \(\gamma^{a_i}d_{j,i}^{-2i_{\rm im}L/3}\).
+Map this vector back to the fixed perfect-background Hilbert
+space by \(W_{\{j\}}^*\), obtaining a unit vector \(v_j\).
+In the two-cut representation the modified vectors at \(j\)
+and \(j+1\) differ by \(c_j\) by~\eqref{eq:38}--\eqref{eq:39} and~\eqref{eq:47}.
+Consequently all \(v_j\) span one line. Translation by three
+takes \(v_j\) to \(v_{j+3}\), since the multiplier on degenerate
+subspaces is basis independent. On the perfect-background
+Hilbert space the only eigenvectors of that translation are
+multiples of the background since every other finite perturbation
+has an infinite orbit and a square-summable eigenvector must
+vanish on it. Therefore the multiplier is constant across
+all labels at the same cut. Taking arguments and using the
+value of \(\gamma\) proves~\eqref{eq:42}.\qed
+
+\section{Occupation probabilities as functions of the nome}\label{sec:12}
+
+\subsection{Normalizations}\label{sec:12.1}
+
+In~\S\S\ref{sec:12}--\ref{sec:14} write \(x=\xi=e^{-2\pi/L}=\sigma\)
+for the upper interval. A subscript \(d\) on \(Q,U,V\) means
+evaluation at \(x^d\), with the subscript 1 omitted, as in~\S\ref{sec:2.1}.
+The letters \(U,V\) without operator indices denote the scalar
+products there. As \(z\) runs down from infinity to \(z_*\),
+\(x\) runs continuously and one-to-one from 0 to 1. We collect
+the formulas of~\S\S\ref{sec:2.1}, \ref{sec:3.2} and~\eqref{eq:42} in this notation,
+\begin{equation}\label{eq:48}
+       F=x^{-1/5}U/V,\quad z=U^5/(x V^5),\quad S_0=V/(xU),
+       \qquad K=x^{-1/3}\frac{U^3 Q_5^2}{V^2 Q_3^3}.
+\end{equation}
+
+\subsection{A row of the cylinder}\label{sec:12.2}
+
+Let \(A=A(x)\) be the limiting occupation probability at the
+preferred class \(i=p\bmod3\) in~\eqref{eq:36}, \(B=B(x)\) the corresponding
+one in either other class. The latter two are equal by reflection.
+The letters \(A,B\) will refer to probabilities in~\S\S\ref{sec:12}--\ref{sec:14}.
+They are continuous by~\S\ref{sec:9} and satisfy
+\[
+                A(0+)=1,\qquad B(0+)=0.
+\]
+Pressure differentiation gives the mean in the form
+\begin{equation}\label{eq:49}
+     (A+2B)\,\mathcal D_x\log z=3\mathcal D_x\log K,\qquad
+                       \mathcal D_x=x\,d/dx.
+\end{equation}
+
+For details let \(v_n\) be the positive unit Perron vector of
+\(H_n\), and \(\lambda_n\) its eigenvalue. For all sufficiently
+large multiples of three,
+\begin{equation}\label{eq:50}
+             v_n=3^{-1/2}\sum_p\Omega_{p,n}.
+\end{equation}
+Both sides are real unit vectors in the unique leading
+translation-fixed line. The sign is plus by continuity from
+\(w=0\), since the Perron line there has the nonnegative sum
+of perfect rows. Use the stationary row chain with matrix
+\(P=H_n/\lambda_n\) and transition \(P_{ab}(v_n)_b/(v_n)_a\).
+Normality makes \(v_n\) the left Perron vector too, so the row
+law is \(v_n^2\). Its local limit is the equal mixture of the
+three diagonal laws of~\eqref{eq:36}, by vanishing cross matrix elements
+in~\S\ref{sec:9.2}. These are probability laws on the infinite row, by
+consistency of the limiting diagonal expectations. The cylinder
+chain has the plane DLR specification on every fixed box once
+\(n\) is large compared with the box. This follows by cancellation
+of the Perron factors between fixed endpoint rows and the
+site weights in~\eqref{eq:2}. Any subsequential plane limit therefore
+satisfies DLR and has this row marginal.
+
+Both \(A,B\) lie strictly between zero and one for every finite
+\(z\) here. Indeed for the empirical mean of a fixed residue
+class on one row along lengths \(3\cdot 2^k\), the variance
+in each of the three diagonal laws is \(O(2^{-k})\) by the rapid
+correlation bounds. By summing the deviation probabilities the
+mean converges almost surely to the corresponding one-site
+mean. In the mixture, conditioning on any one of the distinct
+limits of this mean selects exactly the terms having that mean.
+This event is unchanged by finite modifications, hence preserves
+DLR on conditioning (it is measurable outside every finite set).
+In a DLR law the vacancy probability is at least \(1/(1+z)\)
+and the occupation probability at least \(z/(1+z)^7\), by
+vacating the neighbors and then using the one-site conditional.
+This proves the assertion even before distinguishing the phases.
+
+Differentiation of the simple Perron eigenvalue, using the half
+weights in \(H_n\), gives
+\[
+ \frac{d}{d\log z}\left(\frac1n\log\lambda_n\right)
+                    =\frac1n\sum_a |a|(v_n)_a^2 .
+\]
+Indeed sandwich the differentiated eigenvector equation between
+the Perron vectors. The derivative is bounded by 1 and tends
+to \((A+2B)/3\). By Theorem~\ref{thm:1} the functions converge to
+\(\log K\). Integrate on any compact subinterval in \(\log z\)
+and pass to the limit using bounded convergence and continuity
+of the limiting derivative. The chain rule now gives~\eqref{eq:49}.
+
+\subsection{A restriction stronger than the mean}\label{sec:12.3}
+
+For each \(P_0=A,B\) there is a function \(R_{P_0}\), meromorphic
+on the unit disk and positive finite on the positive radius,
+such that
+\begin{equation}\label{eq:51}
+                 \frac{P_0}{1-P_0}=S_0 R_{P_0}(x^3).
+\end{equation}
+In fact at the corresponding cut take the largest squared
+Schmidt value \(M_a\) within each spin \(a\). Both are positive.
+By~\eqref{eq:42} every other positive squared value in that spin is
+\(M_a x^{3l}\) for an integer \(l\ge0\), and
+\(M_1/M_0=S_0 x^{3h}\) for some integer \(h\).
+The integer \(h\) and the multiplicities \(n_{a,l}\) of each
+level are locally constant in \(0<x<1\), hence constant.
+For \(h\) use continuity and take logarithms. For a fixed
+level use the positive distance to its neighboring levels,
+and continuity of the sorted lists in~\S\ref{sec:9.3}. In a neighborhood
+of any fixed parameter only finitely many entries can exceed
+half the level by the sum-of-squares bound. This also handles
+missing levels. Thus
+\[
+       R_{P_0}(X)=X^h\frac{\sum_{l\ge0}n_{1,l}X^l}
+                                 {\sum_{l\ge0}n_{0,l}X^l}.
+\]
+The series converge for every \(0<X<1\) by normalization
+at \(x=X^{1/3}\), proving the claim. We will not need to
+compute any of the multiplicities.
+
+\section{Two product identities}\label{sec:13}
+
+The identities we need are
+\begin{equation}\label{eq:52}
+ \begin{aligned}
+ Q_3^2&=U U_9+x^2 V V_9,\\
+ (\mathcal D_x\log z)(UV+3x^2 V V_9)&=(3\mathcal D_x\log K)Q_3^2 .
+ \end{aligned}
+\end{equation}
+We give a finite proof, including the bound on how many integer
+coefficients must be checked. Throughout this section take
+\(x=\exp(2\pi i\tau)\) with \(\operatorname{Im}\tau>0\)
+and use that choice of \(\tau\) in fractional powers.
+
+\subsection{Theta series}\label{sec:13.1}
+
+We use
+\[
+ U=\sum_{j\in\mathbb Z}(-1)^j x^{(5j^2-j)/2},\quad
+ V=\sum_{j\in\mathbb Z}(-1)^j x^{(5j^2-3j)/2},\quad
+ Q=\sum_{j\in\mathbb Z}(-1)^j x^{(3j^2-j)/2}.
+\]
+For a short derivation, set \(P(s)=Q(q)\prod_{n\ge0}
+(1-s q^n)(1-q^{n+1}/s)\), \(0<|q|<1\).
+The Laurent coefficients are \(c_0(-1)^j q^{j(j-1)/2}\)
+by \(P(qs)=-P(s)/s\). The product \(\prod_{n\ge0}(1-s q^n)\)
+has coefficients \((-1)^j q^{j(j-1)/2}/\prod_{r=1}^j(1-q^r)\)
+for \(j\ge0\), by taking out its first factor. Thus
+\(c_0=Q(q)\sum_{j\ge0} q^{j^2}/\prod_{r=1}^j(1-q^r)^2=1\).
+Indeed the sum counts all integer partitions by the largest
+top-left square in the array of left-justified rows, with a
+partition of height at most \(j\) to its right and one of width
+at most \(j\) below. Reflection exchanges the two restrictions.
+Take \((q,s)=(x^5,x^2),(x^5,x),(x^3,x)\).
+
+For even \(N>0\) put
+\[
+ T_{N,r}(\tau)=\sum_{l\equiv r\bmod N}\exp(\pi i \tau l^2/N).
+\]
+Then
+\[
+ u=x^{1/40}U=T_{20,1}-T_{20,9},\quad
+ v=x^{9/40}V=T_{20,3}-T_{20,7},\quad
+ e=x^{1/24}Q=T_{12,1}-T_{12,5}.
+\]
+Write \(u_d=u(d\tau)\), and similarly for \(v,e\).
+Rescaling a theta series by \(d\) replaces \(N,r\) by \(dN,dr\).
+In this notation \(z=(u/v)^5,\ K=u^3 e_5^2/(v^2 e_3^3)\).
+Upon multiplying~\eqref{eq:52} by \(x^{1/4}\), the four products that
+occur are \(e_3^2,u u_9,v v_9,uv\).
+
+\subsection{The transformation needed for the bound}\label{sec:13.2}
+
+For a matrix \(g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)
+\in{\rm SL}_2(\mathbb Z)\) write \(g\tau=(a\tau+b)/(c\tau+d)\).
+With \(c>0,\ 2N\mid c\), the transformation is
+\begin{equation}\label{eq:53}
+ \begin{aligned}
+ T_{N,r}(g\tau)&=(c\tau+d)^{1/2}
+       J(c/N,a)\,\exp(\pi i ab r^2/N)\,T_{N,ar}(\tau),\\
+ J(h,a)&=\frac{e^{-\pi i/4}}{\sqrt h}
+                \sum_{l\bmod h}\exp(\pi i a l^2/h).
+ \end{aligned}
+\end{equation}
+Use the square root with argument between 0 and \(\pi/2\).
+Here \(h\) is even and \((a,h)=1\). The sum has absolute
+value \(\sqrt h\) by squaring and summing first over one index
+at fixed difference.
+
+For a proof write \(g\tau=a/c-1/[c(c\tau+d)]\) and group
+\(l\equiv r\) by its residue modulo \(cN\). Fourier expansion
+of the periodized Gaussian gives the factor
+\((c\tau+d)^{1/2}/\sqrt{i c N}\) times
+\[
+ \sum_{k\in\mathbb Z}\exp(\pi i\tau k^2/N)
+   \sum_{l=r+N j,\ j\bmod c}
+          \exp\!\left(\pi i\frac{a l^2+2kl+d k^2}{cN}\right).
+\]
+The Fourier expansion here follows by integrating
+\(\exp(-\pi A y^2-2\pi i \xi y)\) on the real line,
+giving \(A^{-1/2}\exp(-\pi \xi^2/A)\) for \(\operatorname{Re} A>0\)
+by the real Gaussian integral and continuation. Integrating the
+periodization over one period gives these coefficients divided
+by the period, with \(\xi\) the corresponding frequency.
+The sums converge absolutely. Shifting \(l\) by \(c\) in the
+inner sum forces \(k\equiv-ar\bmod N\). Substituting \(l=-dk+N j\),
+the cross term is a multiple of \(2cN\) and the constant
+contributes \(\exp(\pi i b d k^2/N)=\exp(\pi i ab r^2/N)\).
+The remaining sum is \(N\) times the sum for \(h=c/N\)
+in~\eqref{eq:53}. This proves the formula.
+
+Let \(\Gamma\) be the subgroup where \(360\mid c\) and
+\(a\equiv\pm1\bmod 5\). The four products above all transform
+by the \emph{same} unit scalar times \(c\tau+d\) on \(\Gamma\).
+To check it first suppose \(c>0\). For an argument \(s\tau\)
+use~\eqref{eq:53} with matrix
+\(\left(\begin{smallmatrix}a&sb\\c/s&d\end{smallmatrix}\right)\).
+Multiplication by \(a\equiv\pm1,\pm9\bmod20\) gives the same
+sign on the residue differences of \(u,v\). For \(e\) the
+sign from the residues modulo 12 disappears on squaring.
+All exponential factors for the four products give
+\(\exp(\pi i ab/2)\), since the two residues in each difference
+have equal squares modulo \(2N\). The remaining factors, with
+\(h=c/180\), are
+\[
+ J(5h,a)^2,\quad J(9h,a)J(h,a),\quad
+ J(9h,a)J(h,a),\quad J(9h,a)^2 .
+\]
+These agree. Indeed \(J(s^2 h,a)=J(h,a)\) for odd \(s\)
+coprime to \(a\), because grouping the sum by residue modulo \(sh\)
+forces that residue to be divisible by \(s\) and contributes
+a factor \(s\). For \(5\nmid h\), substitute
+\(l=5j+h k\) in the sum for \(5h\). The normalized factor
+from \(k\bmod5\) is real of modulus one, since
+\(2^2=-1\bmod5\). For the other factor,
+\(J(h,5a)^2=J(h,a)^2\) by the invertible change
+\((r,s)\mapsto(2r+s,2s-r)\) modulo \(h\), multiplying the
+sum of squares by 5. This proves \(J(5h,a)^2=J(h,a)^2\)
+in this case. For \(5\mid h\), remove factors \(5^2\)
+and use the same result. The cases \(c<0,c=0\) follow by
+changing the sign of the matrix or using translation directly.
+For the latter all four products have powers \(1/4\bmod1\).
+
+Each of \(u,v,e_3,e_5\) separately transforms by a constant
+times \((c\tau+d)^{1/2}\) on this subgroup, by the same
+calculation. Thus \(z,K\) transform by constants, and
+\(\mathcal D_x\log z,\mathcal D_x\log K\) transform with weight 2,
+i.e. by \((c\tau+d)^2\), by differentiation. They are holomorphic
+in the upper half-plane by the nonvanishing products. We have
+proved that the two differences in~\eqref{eq:52} multiplied by \(x^{1/4}\)
+transform with weights 1 and 3, respectively, allowing unit
+scalar multipliers.
+
+\subsection{A zero bound and its finite check}\label{sec:13.3}
+
+For every \(g\in{\rm SL}_2(\mathbb Z)\), after substitution
+of \(g\tau\) and removal of the weight factor, the differences
+just obtained have convergent expansions in nonnegative
+fractional powers of \(x\) near infinity. Here are details.
+The theta series for fixed \(N\) span a space preserved up to
+the square-root factor by \(\tau\mapsto\tau+1\) and
+\(\tau\mapsto-1/\tau\). For translation use the residues.
+For inversion the same Gaussian expansion as above gives
+\[
+ T_{N,r}(-1/\tau)
+   =\sqrt{-i\tau/N}\sum_{s\bmod N}
+                  \exp(2\pi i rs/N)T_{N,s}(\tau).
+\]
+These two maps generate the action by the Euclidean algorithm
+on the first column. This gives the assertion for all the
+products. For the logarithmic derivatives, the transformed
+weight-zero ratios have Laurent expansions in fractional powers
+with a nonzero leading coefficient, so their logarithmic
+derivatives have no negative powers. The inversion formula also
+shows \(e(-1/\tau)=\sqrt{-i\tau}\,e(\tau)\), by pairing \(s,-s\)
+modulo 12. Hence \(\Delta=e^{24}\) transforms with weight 12,
+has no zeros in the upper half-plane, and has order 1 in \(x\)
+at infinity.
+
+The index \(I=[{\rm SL}_2(\mathbb Z):\Gamma]\) is at most
+\(2\cdot360(1+1/2)(1+1/3)(1+1/5)=1728\).
+Indeed for \(360\mid c\) the cosets are distinguished by primitive
+bottom rows modulo 360 up to a unit factor. Proportional bottom
+rows put the quotient matrix in that subgroup. Modulo \(p^j\)
+the count is \(p^j+p^{j-1}\), according as the second entry is
+a unit or the first is a unit and the second is not. Multiply
+by the Chinese remainder theorem. The condition on \(a\) adds
+at most a factor two.
+
+A nonzero difference of weight \(k\) as above can have order
+at infinity at most \(kI/12\). Otherwise multiply the
+\(I\) functions \((c\tau+d)^{-k}f(g\tau)\) over representatives
+of \(\Gamma\backslash{\rm SL}_2(\mathbb Z)\), including the
+identity. The twelfth power of this product divided by
+\(\Delta^{kI}\) is holomorphic with invariant absolute value
+and tends to zero at infinity, by the bounds at all representatives.
+Its absolute value attains a maximum in the upper half-plane
+since each orbit meets \(|\operatorname{Re}\tau|\le1/2,\ |\tau|\ge1\), by choosing
+a primitive pair minimizing \(|c\tau+d|\) to maximize imaginary
+part, then translating. The maximum principle gives a
+contradiction. This proves the zero bound.
+
+Consequently it suffices to check coefficients 0 through 432
+in the two original differences. The following gives full
+integer arithmetic for this check. All arrays are indexed from
+0 through 432, all multiplications are truncated convolutions,
+and \(1\) denotes the array with only constant term 1.
+For a set of exponents \(S\) construct the pair \(P(S),L(S)\)
+by the following loops.
+\[
+\begin{array}{@{}l@{}}
+  P\gets 1,\quad L\gets 0\\
+  \textbf{for } j\in S\cap\{1,\ldots,432\}\ \textbf{do}\\
+  \quad\textbf{for } r=432,431,\ldots,j\ \textbf{do}\quad
+       P[r]\gets P[r]-P[r-j]\\
+  \quad\textbf{for } r=j,2j,\ldots,\lfloor432/j\rfloor j\
+       \textbf{do}\quad L[r]\gets L[r]-j .
+\end{array}
+\]
+
+This computes the product and its logarithmic derivative, since
+\(\mathcal D_x\log(1-x^j)=-j\sum_{s\ge1}x^{sj}\).
+Use exponent sets \(S_U,S_V\) given in~\S\ref{sec:2.1}, their multiples
+\(9S_U,9S_V\), and all positive multiples of 3 and 5 for
+\(Q_3,Q_5\). Write \(L_U,\ldots\) for the corresponding second
+arrays. The calculation is
+\[
+\begin{aligned}
+ Z&=-1+5L_U-5L_V,\\
+ T&=-1+9L_U-6L_V+6L_{Q_5}-9L_{Q_3},\\
+ W&=x^2 V V_9\pmod{x^{433}},\\
+ D_1&=Q_3^2-UU_9-W,\\
+ D_2&=Z(UV+3W)-TQ_3^2.
+\end{aligned}
+\]
+Multiplication by \(x^2\) shifts the array two places to the right.
+The resulting integer sums are
+\[
+ \sum_{r=0}^{432}|D_1[r]|=0,\qquad
+ \sum_{r=0}^{432}|D_2[r]|=0 .
+\]
+The two constants \(-1\) in these arrays include the monomials
+in~\eqref{eq:48}. This proves~\eqref{eq:52}. The accompanying script includes
+this calculation as well.
+
+\section{Identification of the order parameter}\label{sec:14}
+
+\begin{theorem}\label{thm:7}
+The two row occupation probabilities are
+\begin{equation}\label{eq:54}
+           B=\frac{x^2 V V_9}{Q_3^2},\qquad
+           A=\frac{UV+x^2 V V_9}{Q_3^2}.
+\end{equation}
+In particular their difference is
+\begin{equation}\label{eq:55}
+                  M=A-B=\frac{Q(x)Q(x^5)}{Q(x^3)^2}>0
+                          \qquad (z>z_*).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Call the proposed values \(B',A'\). They satisfy
+\eqref{eq:49} by~\eqref{eq:52}, with limits 0 and 1 respectively at \(x=0\).
+For small positive \(x\) their odds divided by \(S_0\) are
+\begin{equation}\label{eq:56}
+             x^3 V_9/U_9,\qquad
+             x\frac{U+x^2 V_9}{U_9-V},
+\end{equation}
+in that order, by the first part of~\eqref{eq:52}. Both are meromorphic
+functions of \(x^3\) near zero. For the second, \(U+x^2 V_9\)
+has only powers divisible by 3, since the terms of \(U\)
+with index \(3j+1\) in~\S\ref{sec:13.1} sum to \(-x^2 V_9\).
+In \(V\) the terms with index \(3j\) sum to \(U_9\) and the
+others have powers \(1\bmod3\). Thus \(U_9-V\) is \(x\)
+times a series in \(x^3\) with constant term 1.
+
+There is at most one pair of germs with these limits satisfying
+\eqref{eq:49} and~\eqref{eq:51}. Indeed write \(A=(1+S_0^{-1}/R_A)^{-1}\)
+and similarly for \(A'\). The two quantities added to 1 in
+the denominators tend to 0. If \(A-A'\) is nonzero, its
+first nonzero power in \(x\) is \(1\bmod3\), by subtracting
+the fractions and using \(S_0^{-1}=xU/V\). On the other hand
+\(B=S_0 R_B/(1+S_0 R_B)\) with \(S_0 R_B\to0\). If \(B-B'\)
+is nonzero its first nonzero power is \(2\bmod3\).
+These differences cannot cancel in \(A-A'+2(B-B')=0\),
+which follows from~\eqref{eq:49} since \(\mathcal D_x\log z\to-1\).
+The formulas agree near zero and hence everywhere on \(0<x<1\)
+by the identity theorem and~\eqref{eq:51}, or by clearing denominators
+first. All products in~\eqref{eq:55} are strictly positive there.
+\end{proof}
+
+\paragraph{Critical behavior from above.} The same calculation gives
+the amplitude of the order parameter,
+\[
+ M\sim \frac{3}{\sqrt5}
+        \left(\frac{z-z_*}{5\sqrt5\, z_*}\right)^{1/9}
+                                \qquad(z\downarrow z_*).
+\]
+In fact put \(q_0=e^{-2\pi L/5}\). Expanding the two leading
+theta factors in~\eqref{eq:7} gives
+\(F=2\cos(\pi/5)(1+\sqrt5\,q_0+O(q_0^2))\), since
+\(2(\cos(2\pi/5)-\cos(4\pi/5))=\sqrt5\). On the other hand
+the powers of \(x\) cancel in
+\(M=e(i/L)e(5i/L)/e(3i/L)^2\), in the notation of~\S\ref{sec:13}.
+Using inversion from~\S\ref{sec:13.3} and \(e(it)\sim e^{-\pi t/12}\)
+as \(t\to\infty\) yields
+\[
+ M=\frac{3}{\sqrt5}\frac{e(iL)e(iL/5)}{e(iL/3)^2}
+                 \sim \frac{3}{\sqrt5}e^{-2\pi L/45}
+                 =\frac{3}{\sqrt5}q_0^{1/9}.
+\]
+Combining these two expansions proves the assertion.
+
+\section{The three plane states and extremality}\label{sec:15}
+
+Here \(z>z_*\) is fixed. We use tori with both periods divisible
+by 3. The next step is necessary because three large eigenvalues
+do not by themselves identify infinite-volume extremal measures.
+
+\begin{theorem}\label{thm:8}
+There are three DLR laws \(\mu_j\), \(j\bmod3\),
+each extremal among all DLR laws. Translation by \((a,b)\) sends
+\(\mu_j\) to \(\mu_{j+a-b}\), and
+\begin{equation}\label{eq:57}
+   \mu_j(N_{s,t})=B+M\,\mathbf{1}_{s-t=j\bmod3}.
+\end{equation}
+Here \(N_{s,t}\) denotes the occupation bit and \(B,M\) are
+given by~\eqref{eq:54}--\eqref{eq:55}.
+\end{theorem}
+
+\subsection{A stationary chain and the limit of tori}\label{sec:15.1}
+
+Use \(P=H_n/\lambda_n\) and \(v=v_n\) as in~\S\ref{sec:12.2}. Throughout
+this section take \(n\) a large multiple of 3, and let \(N\)
+be a second such integer comparable to \(n\). We write
+\(\|\cdot\|_1\) for matrix trace norm. Theorems~\ref{thm:1} and~\ref{thm:2}, \eqref{eq:33}
+at 1 and the normalization in~\eqref{eq:9} imply, for \(1\le d\le C n\),
+\begin{equation}\label{eq:58}
+ \begin{aligned}
+  P^d&=\sum_{j\bmod3}\Omega_{j,n}\Omega_{j+d,n}^{\mathsf T}
+                    +E_d,\\
+  \|E_d\|&\le C(q^d+e^{-cn}),\qquad
+  \|E_d\|_1\le C(n^b q^d+e^{-cn})\quad(d\ge C'\log n).
+ \end{aligned}
+\end{equation}
+Indeed \(V_n(1)=H_n/K^n\) by the positive real normalization
+from the right of 1. Translation cycles the vectors~\eqref{eq:36}.
+Use the trace estimate on the complement and accumulate at most
+\(O(n)\) exponentially small errors on the leading space.
+In particular \(\operatorname{tr}P^N=3+O(e^{-cn})\).
+
+As in~\S\ref{sec:6.1} there is a translation-invariant plane limit \(\nu\)
+of these tori with error \(O(e^{-cn})\) in variation in a central
+box of side at most half the shorter period. To see this directly,
+for a string of rows spanning \(a\le N/2\) steps, let \(P^a(E)\)
+be the product with a given event on the string imposed before
+summing over its internal rows. Entrywise it lies between 0
+and \(P^a\), so it has operator norm at most 1 (take absolute
+values of the two test vectors). The numerator of the torus
+probability is \(\operatorname{tr}(P^a(E)P^{N-a})\). Varying
+\(N\) through comparable multiples of 3 with room for the string
+changes \(P^{N-a}\) by an exponentially small trace norm, by
+\eqref{eq:58}. This suffices since
+\(|\operatorname{tr}(D E)|\le\|D\|\|E\|_1\).
+Interchange the axes and telescope the comparisons at doubled
+sizes as in~\S\ref{sec:6.1}. The limit satisfies DLR.
+
+We next compare to the stationary chain of~\S\ref{sec:12.2}. On a cyclic
+row let \(\pi_j\) indicate that the sites of class \(j\) have
+the highest empirical density among the three classes, with
+a fixed tie rule. The same test can be used on a segment
+containing \(s\) sites of each class. On the diagonal law
+of \(\Omega_{j,n}\) its error is at most \(C/s\) because the means
+differ by at least \(M/2>0\) for large \(n\), and the variances
+are \(O(1/s)\). Indeed truncating the conjugations in~\S\ref{sec:9.2}
+to a quarter of the cyclic distance gives a summable uniform
+covariance bound, including pairs across the seam. For the
+whole-row tests define the nonnegative disjoint unit vectors
+\begin{equation}\label{eq:59}
+       u_j=\pi_j v/\|\pi_j v\|,\qquad
+       \|\pi_j v\|=1/\sqrt3+O(n^{-1/2}),\qquad
+       \|u_j-\Omega_{j,n}\|=O(n^{-1/2}).
+\end{equation}
+The estimates follow by~\eqref{eq:50} and the squared-norm error bound
+of the tests. They also show that in the stationary chain
+the segment label differs from the whole-row label with
+probability \(O(1/s+n^{-1/2})\). In fact one can use the
+sum of the three squared amplitudes as an upper bound for
+\(v^2\) at each string.
+
+For any string of rows spanning \(a\le N/2\) steps, its torus
+law and its stationary chain law are within \(O(n^{-1/2})\)
+in variation. Replace \(P^{N-a}\) in the trace by
+\(\sum_j u_{j+a}u_j^{\mathsf T}\), at this trace-norm cost
+by~\eqref{eq:58}--\eqref{eq:59}. After division by 3 the resulting expression is
+\(\sum_j u_j^{\mathsf T}P^a(E)u_{j+a}/3\).
+In \(v^{\mathsf T}P^a(E)v\), the corresponding coefficients
+are \(1/3+O(n^{-1/2})\), and the other pairings are
+\(O(n^{-1/2})\) even without \(E\), since
+\[
+                  P^a u_l=u_{l-a}+O(n^{-1/2})
+\]
+in Euclidean norm by~\eqref{eq:59} and the action on the leading space.
+Entrywise positivity permits the same upper bound with \(E\).
+This proves the comparison. In particular whole-row labels
+in the stationary chain advance by \(a\) with probability
+\(1-O(n^{-1/2})\) over those \(a\) steps.
+
+\subsection{Detecting the phase in either direction}\label{sec:15.2}
+
+Each plane row under \(\nu\) has the mixture law of~\S\ref{sec:12.2}.
+In row \(t\) let \(J_t\) be the preferred residue class in the
+limits of its three empirical densities, taken on initial
+segments with \(2^k\) sites per class. These limits exist
+almost surely with values \(A,B,B\) in the corresponding order
+by the variance estimate. Each label has probability \(1/3\),
+and a segment test with \(s\) sites per class has error \(O(1/s)\)
+in detecting it. For fixed \(t,t'\), first use tests of size
+\(s\) in both rows. By~\S\ref{sec:15.1}, passing to the plane from the
+stationary chain, they fail to differ by \(t'-t\) with probability
+at most \(C/s\). Let \(s\to\infty\). Thus, writing \(J=J_0\),
+\[
+                 J_t=J+t\bmod3\quad\text{for all }t
+                      \quad\text{almost surely}.
+\]
+The analogous column labels have the form \(\widehat J+s\)
+in column \(s\), by exchange of axes. In fact \(\widehat J=-J\).
+For each residue \(h\), average the occupation over sites of
+color \(h\) in \([0,3k-1]^2\). By averaging first along rows
+the result differs in mean absolute value by \(O(k^{-1/2})\)
+from \(B+M\mathbf{1}_{J=h}\), by the conditional row variance in
+the corresponding term of the mixture. The column argument
+gives the same bound with \(-\widehat J\) in place of \(J\).
+Since \(M>0\), this proves the equality.
+
+Set \(\mu_j=\nu(\cdot\mid J=j)\). The events are measurable
+off every finite set, so these are DLR laws. Their translation
+rule follows because a finite shift of the averaging intervals
+does not change the limits apart from the relabeling. On each
+row the preferred class identifies the corresponding diagonal
+law in the mixture, giving~\eqref{eq:57}.
+
+\subsection{Decoupling within a phase}\label{sec:15.3}
+
+For two sets in \(Q_r\) separated by a gap of \(d\) coordinate
+levels in either direction, the joint law under \(\mu_j\) has
+variation distance to the product of its marginals at most
+\begin{equation}\label{eq:60}
+                 C(r+2)^{-1/2}+C(r+2)^b e^{-c d}.
+\end{equation}
+Take the horizontal separation line first, with the earlier
+set in rows up through \(t\) and the later one starting in row
+\(t+d\). Use a torus of equal periods \(n\) comparable to
+\(24(r+2)\), with \(3\mid n\). In the plane replace \(J=j\)
+by the test for label \(j+t\) on a centered segment of row
+\(t\) of length \(3\lfloor n/12\rfloor\). The absolute error
+in the joint probabilities with any event on the two sets
+is \(O(1/n)\). Transfer to the torus, then to the stationary
+chain, and replace this test by the whole-row test \(\pi_{j+t}\).
+These comparisons cost \(O(n^{-1/2})\) in all, also after
+conditioning, since the probabilities of the tests stay
+bounded below.
+
+In the stationary chain replace the gap \(P^d\) by
+\(\sum_l u_l u_{l+d}^{\mathsf T}\). The sum of absolute changes
+of the unnormalized string probabilities is at most the
+Hilbert--Schmidt norm of the error by summing over everything
+outside the gap endpoints, giving factors \(v_a v_b\), then
+applying Cauchy--Schwarz. By~\eqref{eq:58}--\eqref{eq:59} this is bounded by the
+right side of~\eqref{eq:60} for \(d\ge C'\log n\). For smaller \(d\)
+enlarge the polynomial. The whole-row test at \(t\) keeps only
+\(l=j+t\). Hence the replacement is a nonnegative product,
+with mass bounded below by~\eqref{eq:59}. After normalization we obtain
+the asserted bound, since comparison with any product costs
+at most a further factor of three to compare with the product
+of the actual marginals. For separation by a vertical line
+use \(\widehat J=-J\) and interchange the axes.
+
+\subsection{Excluding nonperiodic components of a phase}\label{sec:15.4}
+
+Fix a local event \(E\). In a square of side \(k\) take all
+its translates by multiples of three in both coordinates
+that stay inside the square, and denote their indicators
+by \(X_{s,t}\). Let \(Y\) be the external layer of that square.
+Under \(\mu_j\) we claim
+\begin{equation}\label{eq:61}
+                       \sum_{s,t} I(X_{s,t};Y)=o(k^2).
+\end{equation}
+Here \(I\) is mutual information as in~\S\ref{sec:7}. Group the translation
+positions by their two residues modulo \(D\), with \(D\) a
+multiple of three of size \(C_0\log k\), chosen sufficiently
+large that gaps of \(D\) less the fixed support diameter in
+\eqref{eq:60} give error at most \(\delta=C k^{-1/2}\). There are at
+most \(D^2\) groups. In one group regard each horizontal row
+of indicators as one word. The sum of the entropies of these
+words exceeds their joint entropy by at most
+\[
+             (\#\text{words})\,h_2(\delta)
+                         +(\#\text{indicators})\,\delta\log 2,
+\]
+by separating each word from all previous words in~\eqref{eq:60}
+and using the coupling entropy bound of~\S\ref{sec:7}. Within a word
+the same estimate separating each bit from its predecessors
+adds at most \((\#\text{indicators})(h_2(\delta)+\delta\log 2)\).
+The sum of the individual mutual informations with \(Y\) is
+at most this total entropy excess plus \(H(Y)=O(k)\) per group,
+by conditional subadditivity. Summing proves~\eqref{eq:61}.
+
+Suppose \(\mu_j=\alpha \sigma+(1-\alpha)\sigma'\) for two
+DLR laws and \(0<\alpha<1\). If \(\sigma(E)\ne\mu_j(E)\),
+for every square containing the support of \(E\), the expected
+absolute conditional deviation
+\[
+             \mathbb E_{\mu_j}|\mu_j(E\mid Y)-\mu_j(E)|
+                    \ \ge\ \alpha|\sigma(E)-\mu_j(E)|
+\]
+follows from the common finite specification. This uniform
+lower bound for the unshifted event in all such squares
+translates, by periodicity of \(\mu_j\), to the same bound
+for every indicated translate inside one square. It gives
+a strictly positive lower bound on each mutual information
+by the variation inequality of~\S\ref{sec:7} and Jensen. This contradicts
+\eqref{eq:61}, since the number of those translates is of order \(k^2\).
+Consequently \(\sigma=\mu_j\) on all local events. This proves
+extremality and completes Theorem~\ref{thm:8}.\qed
+
+\section{Exhaustion of the periodic phases}\label{sec:16}
+
+We give the additional classification for periodic DLR measures.
+Here periodic means invariant under a finite-index sublattice of
+translations.
+
+\begin{theorem}\label{thm:9}
+For \(z>z_*\), every periodic DLR law is a convex
+combination of the three laws in Theorem~\ref{thm:8}.
+\end{theorem}
+
+\begin{proof}
+We first show that the equal mixture \(\nu\) in~\S\ref{sec:15}
+is the only law invariant under \emph{all} translations and satisfying
+DLR. The tensor argument in Lemma~\ref{thm:3} remains valid in this
+interval. The unrestricted normalization of the \(3l\)-by-\(3l\)
+torus is now \(3+O(e^{-cl})\) by~\eqref{eq:58} and Theorem~\ref{thm:1}.
+When embedding open strips or pieces into cycles in that lemma
+use one to three vacant columns so the circumference is divisible
+by three. This changes the exponential-in-\(h\) bounds by at
+most another such factor. Thus the polynomial bounds and~\eqref{eq:17}
+are unchanged up to constants.
+
+We need exponential concentration of \emph{ordinary} local translate
+averages as in~\S\ref{sec:6.2}, despite the three leading modes. Fix a
+bounded real local function \(f\). Its stationary chain mean
+\(m_n\) tends to \(\nu(f)\) by~\S\ref{sec:15.1}. Choose an integer \(b\)
+larger than the vertical span of its support and coprime to 3.
+In a segment of consecutive translates along a column, split
+the centers into residue classes modulo \(b\). In each class
+we use blocks of \(b\) steps starting at the lowest row of the
+corresponding support. Discard at most two incomplete end
+blocks. Define the matrix \(J(t)\) on row endpoints by weighting
+the product of \(b\) transitions \(P\) by \(\exp(t(f-m_n))\)
+on this block and summing its inner rows. Then \(J(0)=P^b\),
+\[
+        |J'(0)|\le C P^b,\qquad
+        \|J(t)-P^b-tJ'(0)\|\le C t^2\quad (|t|\le1),
+\]
+where the first bound is entrywise. These bounds follow by
+positivity, Taylor expansion and \(\|P\|=1\).
+
+Compress to the leading space with its ordered real basis
+\(\Omega_{j,n}\), writing \(\Pi\) for the projection. In that
+basis \(\Pi P^b\Pi=S+O(e^{-cn})\), \(S_{j,l}=\mathbf{1}_{l=j+b}\).
+The compression of \(J'(0)\) has the form
+\(\operatorname{diag}(\delta_j) S+o(1)\), where the \(\delta_j\)
+are uniformly bounded and \(\sum_j\delta_j=o(1)\). Indeed the
+off-pattern entries are \(o(1)\) by~\eqref{eq:59} and
+\[
+           |u_j^{\mathsf T}J'(0)u_l|
+                  \le C u_j^{\mathsf T}P^b u_l=o(1)
+                       \quad(l\ne j+b).
+\]
+The sum assertion follows from~\eqref{eq:50} and
+\(v^{\mathsf T}J'(0)v=0\). Since \(P\) preserves both spaces
+and \(S\) is a three-cycle,
+\[
+             \|\Pi (J(t)^3)'|_{t=0}\Pi\|=o(1)
+\]
+by adding the three cyclic conjugates of the diagonal part.
+In the decomposition by \(\Pi,1-\Pi\) the four block norms
+of \(J(t)^3\) are therefore bounded by the entries of
+\[
+          \begin{pmatrix}
+            1+o(1)|t|+Ct^2&C|t|\\
+            C|t|&q^{3b}+C|t|
+          \end{pmatrix}.
+\]
+Here the upper left constant term uses the contraction itself.
+For small \(|t|\) this gives
+\(\|J(t)^3\|\le1+o(1)|t|+C' t^2\), by the two-dimensional
+eigenvalue formula. The errors are uniform over block locations
+by translation invariance.
+
+On the \(3l\) torus use this estimate in a string of \(k\)
+such blocks with \(k\) proportional to \(l\) and \(kb\) at
+most half the period, as needed in a small central square.
+The moment numerator is
+\(\operatorname{tr}(J(t)^k P^{3l-kb})\), where \(n=3l\).
+The last factor has bounded trace norm by~\eqref{eq:58}, and up to
+two leftover factors of \(J(t)\) have bounded norm. The
+denominator \(\operatorname{tr}P^{3l}\) tends to 3.
+For either sign of small fixed \(t\) the exponential Markov
+bound gives probability at most \(C e^{-c l}\) for a fixed
+positive deviation of the block average. Taking a union over
+classes and columns gives the concentration assertion of~\S\ref{sec:6.2}.
+
+We can now use the tiling proof of Lemma~\ref{thm:4} verbatim for a
+fully translation-invariant DLR law, with the large tiling
+parameter \(N\) a multiple of three in the lower bound there.
+It gives the asserted uniqueness under all translations.
+The finite average of translates of any periodic DLR law
+\(\sigma\) over its period quotient is therefore \(\nu\).
+Condition this finite convex decomposition of \(\nu\) on
+each event \(J=j\) of~\S\ref{sec:15.2}. All positive-weight conditional
+terms are DLR since the event is measurable off finite sets.
+By Theorem~\ref{thm:8} each such term equals \(\mu_j\). Applying this
+to the identity translate gives
+\(\sigma=\sum_j \sigma(J=j)\mu_j\), as claimed.
+\end{proof}
+
+\section{A uniform finite-volume bound below the threshold}\label{sec:17}
+
+The uniqueness assertion already follows from~\S\ref{sec:8}. We strengthen
+the boundary comparison to give an exponential estimate \emph{uniform
+in the imposed exterior}. The two technical points are the aspect
+ratio of a region that can be coupled all at once and the order
+of the tests that close a circuit. We give details because a
+coupling that first looks inside a candidate circuit need not
+have the required conditional law there.
+
+\begin{theorem}\label{thm:10}
+Fix \(0<z<z_*\). For any two laws \(\xi,\zeta\)
+satisfying DLR in \(Q_d\), the variation distance of their
+restrictions to \(Q_{\lfloor d/4\rfloor}\) is at most \(C e^{-c d}\)
+for constants depending only on \(z\).
+\end{theorem}
+
+\subsection{Long rectangles}\label{sec:17.1}
+
+Write \(A_t\) for a coordinate rectangle \(A\) enlarged by
+\(t\) in the maximum norm, and \(\partial A_t\) for its inner
+boundary. A single row segment is allowed as \(A\). For \(b\ge1\)
+consider the following assertion \(\mathcal P(b)\). For every
+fixed \(C_0,p>0\) and all rectangles of side lengths at most
+\(C_0 S^b\), every law \(\xi\) satisfying DLR in \(A_S\) obeys
+\begin{equation}\label{eq:62}
+                 \|\xi|_A-\nu|_A\|_{\rm TV}\le C_p S^{-p}.
+\end{equation}
+Here \(\nu\) is the unique plane law of Theorem~\ref{thm:5}. Constants
+in this section may depend on \(z,b,C_0,p\).
+
+We first reduce \(\mathcal P(b)\) to a likelihood estimate.
+For \(Y\) the spins on \(\partial A_{\lfloor 3S/4\rfloor}\)
+it suffices that for every fixed \(\alpha>0\)
+\begin{equation}\label{eq:63}
+ \xi\left\{\log\frac{\xi(Y)}{\nu(Y)}>\alpha S\right\}
+                          \le C_p S^{-p} \qquad\text{for all }p>0.
+\end{equation}
+Here and below a probability evaluated at a random word means
+its probability mass at that word. In~\eqref{eq:63} one may also replace
+the boundary by any of the adaptive circuits of~\S\ref{sec:7.2} enclosing
+\(A_{\lfloor S/2\rfloor}\) inside \(A_S\), using the probability
+of the entire record.
+
+For the reduction, let \(U\) be the spins of \(A\) and put
+\[
+ d_U(t)=\|\mathcal L_\nu(U,\partial A_t)
+              -\mathcal L_\nu(U)\otimes\mathcal L_\nu(\partial A_t)
+                                                        \|_{\rm TV}.
+\]
+For \(S/8\le t\le S/2\), trimming \(R\) from each end of
+each side as in~\S\ref{sec:7.2} gives the same four gaps provided \(R<t/3\).
+There are still at most \(8R\) missing steps. The separated-set
+bound~\eqref{eq:25} becomes \(C S^{B_0}e^{-c R}\) for a fixed \(B_0\)
+by~\eqref{eq:20}. This works for any inner set in \(A_{t-R}\).
+The path construction in~\eqref{eq:23} uses just the missing steps
+and free rectangles along them, so all its constants for
+these four gaps remain independent of the lengths of the
+retained segments.
+
+Apply the signed-measure argument of~\eqref{eq:26} conditionally on
+\(U=u\) and average with weights \(\nu(U=u)\). The average
+variation distance for the retained segments alone is their
+joint-to-product distance with \(U\). Thus
+\[
+ d_U(t+R)\le(1-\delta)d_U(t-R)
+                    +\delta C S^{B_0}e^{-cR},\qquad
+                 \delta=\tfrac12 e^{-\epsilon R}.
+\]
+There is no factor for the number of inner words. Iterating with
+\(R=\lceil D\log S\rceil\) exactly as for~\eqref{eq:27}, from \(S/8\)
+to \(t_0=\lfloor S/4\rfloor\), gives \(d_U(t_0)=O_p(S^{-p})\)
+for every \(p\). This is the mean variation distance of the
+conditional law of \(U\) given \(\partial A_{t_0}\) to its
+marginal. For fixed \(p>0\) let \(E_0\) be the set of these
+boundary words for which the distance exceeds \(S^{-p}\).
+For any fixed \(B_1>0\), \(\nu(E_0)\le e^{-a_0}\) for large
+\(S\), where \(a_0=B_1\log S\), by using a large enough power
+in the mean bound.
+
+Repeat~\eqref{eq:28}--\eqref{eq:30} for events \(E_j\) on \(A_{t_j}\), with
+\[
+ a_{j+1}=2a_j,\qquad R_j=\lceil D_1a_j\rceil,\qquad
+                       t_{j+1}=t_j+3R_j+2 .
+\]
+The only geometric changes are the rectangle in place of the
+square and the bound \(C S^{B_0}e^{-cR_j}\) in place of
+\eqref{eq:25}. In particular the four sides are still mutually separated
+after trimming. Taking \(c D_1>5\), then
+\(\epsilon D_1<1/8\), and \(B_1\) sufficiently large gives
+\[
+       \nu(E_{j+1})\le e^{-a_{j+1}},\qquad
+       \xi(E_{j+1})\ge\xi(E_j)-2e^{-\eta_1 a_j}.
+\]
+Only the finite DLR equations within \(A_S\) are needed since
+the paths remain in the free band and the interior law given
+each recorded polygon is common. Stop at the first \(J\) with
+\(a_J\ge\kappa S\), where \(0<\kappa<1/[16(3D_1+5)]\).
+Then \(a_J<2\kappa S\) and \(t_J<S/2\), since
+\(\sum_{j<J}a_j<a_J\). All required bands fit. Choosing
+\(B_1\) so that \(B_1\eta_1>p+1\) makes the total loss
+\(O(S^{-p})\). By~\eqref{eq:63} with \(\alpha=\kappa/2\), and the
+common conditional inside the record,
+\(\xi(E_J)\le e^{\alpha S-a_J}+O(S^{-p})\).
+Hence \(\xi(E_0)=O(S^{-p})\). The common DLR law given
+\(\partial A_{t_0}\) now gives~\eqref{eq:62}.
+
+For \(b=1\), use the adaptive version of~\eqref{eq:63}. Apply the
+unpinned construction of~\S\ref{sec:7.2} to the boundary at
+\(\lfloor 3S/4\rfloor\). It has length at most \(C S\),
+with at least \(S/5\) room on each side for large \(S\).
+The construction uses displacements \(O(M)\) for its fixed
+block length \(M\). For clarity, choose the per-step entropy
+budget per unit length less than \(\alpha/(4C)\) in the
+argument following~\eqref{eq:24}. Reserving \(O(M)\) steps at each
+corner and each remainder still costs \(O(M)\). The same
+bounded-increment estimate gives an exceptional probability
+\(e^{-c_\alpha S}\). This proves \(\mathcal P(1)\).
+
+Now \(\mathcal P(b)\) implies \(\mathcal P(b+1/2)\).
+We prove~\eqref{eq:63} on the fixed boundary for the larger rectangles.
+Divide each side, counting each corner once, into runs of
+length at most \(\lfloor S^b\rfloor\). There are \(O(S^{1/2})\)
+runs. In a run of \(m>S^{1/8}\) remaining sites first reveal
+the middle, leaving \(\lfloor\eta m\rfloor\) unrevealed at
+each end, for fixed small \(0<\eta<1/4\). Then apply the same
+rule separately to each end. Reveal a remaining run of size
+at most \(S^{1/8}\) all at once. This deterministic order
+never looks at a site twice.
+
+For every common past, the middle in a nonterminal step has
+a free buffer at least \(\lfloor c_\eta m^{1/b}\rfloor\).
+Indeed earlier observations on the same or perpendicular
+sides are separated from it by the end lengths, the opposite
+side is at distance at least \(S\), and the outer edge is
+at distance at least \(S/5\). The bound \(m\le S^b\)
+allows a fixed small \(c_\eta>0\). By \(\mathcal P(b)\) and
+the triangle inequality the two conditional middle laws have
+variation distance less than any fixed inverse power of \(S\)
+for large \(S\), since \(m>S^{1/8}\). For distributions
+\(P_0,Q_0\), the \(P_0\)-probability that their log ratio
+exceeds 1 is at most
+\(\|P_0-Q_0\|_{\rm TV}/(1-e^{-1})\). Thus, except on an event
+smaller than any inverse power even after summing over the
+polynomially many steps, every such middle log ratio is at most 1.
+Terminal log ratios are at most \(C S^{1/8}\) by~\eqref{eq:24}.
+There are at most \(C S^{b\log 2/\log(1/\eta)}\) steps in
+a run, by the binary recursion. Choose \(\eta\) so that
+the exponent is below \(1/8\). The total log ratio outside
+the exceptional event is \(O(S^{3/4})\) by the chain rule.
+This proves~\eqref{eq:63} and the implication. In particular
+\(\mathcal P(3)\) holds.
+
+\subsection{Joining two already matched squares}\label{sec:17.2}
+
+Consider a straight gap \(I\) of \(m\) sites between two
+parallel faces with common observed spins, at a location
+where the transverse distance to any other observations or
+noncommon exterior data is at least \(m\). The two laws
+satisfy DLR in this free corridor. The conditional laws on
+the gap can be coupled to agree on the entire gap with
+probability at least
+\begin{equation}\label{eq:64}
+                   \exp(-C(1+\log m)^\beta),\qquad
+                      \log 2/\log 3<\beta<1.
+\end{equation}
+Here \(\beta\) may be fixed once. We require the endpoint
+faces to be common also at their immediate neighboring
+sites along the faces, so the admissible gap words have
+common support.
+
+To prove~\eqref{eq:64}, bound the relative entropy for the two word
+laws by the chain rule. In a subrun of length \(l\) first
+expose its middle, leaving \(\lceil l^{1/3}\rceil\) sites at
+either end. The middle has a free buffer of at least
+\(\lfloor l^{1/3}/2\rfloor\) at any common history.
+By \(\mathcal P(3)\) its variation distance is \(O(l^{-2})\).
+Its relative entropy is then \(O(1)\) by~\eqref{eq:24}, since the
+expected Hamming cost of a maximal agreement coupling is at
+most \(l\) times the variation distance. Apply the rule to
+the two ends down to a fixed large cutoff, using~\eqref{eq:24} there.
+Thus the entropy is at most \(C(1+\log m)^\beta\).
+Indeed the recursion \(D_l\le C_1+2D_{\lceil l^{1/3}\rceil}\)
+for an upper bound closes by induction since \(2/3^\beta<1\).
+Finally \(\sum\sqrt{P_0 Q_0}\ge e^{-D(P_0\|Q_0)/2}\) by Jensen
+and this sum is at most \((2\sum\min(P_0,Q_0))^{1/2}\)
+by Cauchy--Schwarz. This proves~\eqref{eq:64}, absorbing the factor two.
+
+\subsection{An exploration from the exterior}\label{sec:17.3}
+
+Choose a large fixed odd \(m\), let \(a=m^2\), \(L=2a+m+1\),
+and use a square grid of spacing \(L\) with the origin a cell
+center. Its vertices are lattice sites since \(L\) is even.
+At each vertex \(v\) use the whole square \(v+Q_a\) as a
+test region. Between the squares at neighboring vertices
+are \(m\) sites along each parallel straight crossing.
+We describe an adaptive coupling in a finite grid of cells
+inside \(Q_d\), taking enough cells to contain \(Q_{d/2}\)
+and leaving distance at least \(2L\) from the exterior.
+For instance for large \(d/L\) take the cells whose centers
+are in \(Q_{\lfloor 2d/3\rfloor}\).
+
+Start with the cells outside this finite grid reached.
+Whenever an edge separates a reached cell from an unreached
+one and has not yet been examined, examine it as follows.
+\begin{itemize}
+\item First couple the spins of its two endpoint squares, one
+  square at a time, skipping any already tested. Record a
+  vertex failure if the two words at that square differ.
+  At every such test the conditional failure probability
+  is at most \(\epsilon\), as small as desired by choosing
+  \(m\) large. Indeed the square has a free buffer of
+  \(\lfloor m/4\rfloor\), so~\eqref{eq:62} for \(b=3\) applies.
+  Other vertex squares are at least \(m+1\) away. A previous
+  crossing incident to the vertex would already have required
+  its test, and nonincident crossings stay far away by the
+  offsets below.
+\item If either endpoint failed, the edge fails. Otherwise try
+  crossings in the middle half of the facing sides, at
+  transverse offsets of absolute value at most \(a/2\) and
+  separated by \(3m\). Try them \emph{in order from the reached
+  cell toward the unreached cell}, stopping at the first
+  entirely matching word. There are at least \(c m\) possible
+  trials. Each gap has the buffer in~\S\ref{sec:17.2}, including after
+  all earlier trials. Crossing strips for different edges
+  stay apart by at least \(a/2\) outside the vertex squares.
+  Conditional on the history, the probability all trials
+  fail is at most
+\[
+             \big[1-\exp(-C(1+\log m)^\beta)\big]^{c m}
+                        \le\epsilon
+\]
+  for \(m\) sufficiently large. Count this as a crossing
+  failure. An edge with a matching crossing succeeds.
+\item On a failed edge reach the cell on the other side. Continue
+  until there is no unexamined edge separating the two sets.
+\end{itemize}
+
+Use a deterministic rule on the joint history for choosing
+the next available edge. At every step couple the two current
+marginals given each law's own recorded values at the chosen
+locations, with maximal agreement. After recording the step
+use the two respective conditionals. This procedure preserves
+both laws by the marginal property of the next coupling. For any
+test of one configuration, its expectation conditional on its
+own current restrictions is a martingale in the joint record. On completion sample the remaining
+conditionals with any coupling satisfying the requirements below.
+This argument allows the set of locations to depend on the
+joint history.
+
+The probability of a reached cell intersecting \(Q_{\lfloor d/4\rfloor}\)
+is at most \(C e^{-c d}\). Indeed there must be a simple path
+of failed edges on the dual grid of length \(l\ge c_0 d/L\)
+from such a cell to the outside. For a fixed path at least
+\(l/4\) distinct failures occurred among its crossing tests
+and its incident vertex tests, since one vertex accounts for
+at most four edges. There are at most \(3l\) candidate tests.
+For any fixed set of \(k\) tests, the probability all are
+performed and fail is at most \(\epsilon^k\), by stopping
+at successive tests of that set and using the conditional
+bounds, regardless of their order. Sum
+\(2^{3l}\epsilon^{l/4}\) over at most \(4^l\) paths per
+starting cell, and over \(O((1+d)^2)\) starting cells.
+Choose \(m\) to give \(32\epsilon^{1/4}<1\).
+The same argument works with \(Q_{\lfloor d/4\rfloor+2L}\)
+in place of the target for all sufficiently large \(d\).
+
+On the complementary event there is a circuit of successful
+edges enclosing the enlarged target. For example take the
+boundary of the unreached component containing the target.
+Its edges have even degrees at grid vertices and can be
+partitioned into simple cycles. An odd number of crossings
+on a generic ray from the center gives a surrounding cycle.
+No edge of this boundary approaches the original target
+within a grid spacing. Realize each edge by the first matching
+crossing and straight segments inside the two matched squares
+from the crossing ends to the respective grid vertices.
+These segments have disjoint interiors at each vertex since
+the offsets are at most \(a/2\). Deforming offsets from zero
+preserves the cyclic order and enclosure. Every lattice path
+from inside to outside meets a matched site. In the squares
+all sites are matched and the boundaries consist of lattice
+edges. Between squares the crossing itself consists of lattice
+edges, which no edge of the triangular lattice crosses.
+
+We check that no discordant observation lies inside this circuit.
+All reached cell centers are outside since their connecting dual
+paths cross only failed edges, and each geometric crossing of
+a dual edge with a successful wall is at that wall's own grid
+edge. A failed vertex square cannot occur on the circuit,
+and is adjacent to a reached cell. Its center can be joined
+to that cell center along the diagonal without meeting the
+circuit by the offset bound. The entire failed square is
+disjoint from the circuit. For a failed crossing trial on a
+horizontal edge, move transversely from the observed point
+toward the center line of the cell from which the edge was
+examined. The open strip between the two endpoint squares
+in that direction is free of all other edges' walls. If the
+edge itself is on the circuit, the successful trial lies
+farther toward the other cell, by the specified test order.
+Thus that point also connects to a reached cell center off
+the circuit. The vertical case is identical. This accounts
+for every observation that can differ.
+
+Consequently each still unobserved interior component containing
+target sites has a common observed boundary, lies wholly in
+the DLR region and can be filled identically under the two
+remaining conditionals. Already observed target sites agree.
+This is a coupling of the two target laws with failure
+probability at most \(C e^{-cd}\). Enlarging \(C\) for bounded
+\(d\) proves Theorem~\ref{thm:10}.\qed
+
+\paragraph{Conclusion of the main theorem.}
+Theorems~\ref{thm:5} and~\ref{thm:10} give the lower-interval assertions,
+with the empty configuration at \(z=0\). Theorem~\ref{thm:7} and the
+critical expansion in~\S\ref{sec:14} distinguish the three laws of
+Theorem~\ref{thm:8}, and Theorem~\ref{thm:9} exhausts the periodic laws. Since
+\(\mathcal G(z)\) is a singleton for \(0\le z<z_c\) and has at
+least three elements for every \(z>z_c\), the infimum in the
+main theorem equals \(z_c\) regardless of the behavior at equality.
+
+\section{Scope and details of the finite checks}\label{sec:18}
+
+The finite computation in~\S\ref{sec:13.3} is part of the proof. The other
+calculations in \texttt{verify.py} are independent checks on specified
+finite instances and on an evaluation of~\eqref{eq:55}. The proofs for unbounded circumferences and arbitrary boundaries do not depend on extrapolation from finite examples. The script needs only
+Python's standard library. It uses integers or rational numbers
+throughout.
+
+\subsection{Row identities and gaps}\label{sec:18.1}
+
+Conjugating \(T\) by the diagonal \(\operatorname{diag}
+(z^{|A|/2})\), inverse on the left, makes its site factors
+\(r,zr\). In the unequal case one can likewise take \(e_i=E_i\),
+\(d_i=p r_i/E_i\), with rational nonzero \(E_i\). Under the
+two shifts~\eqref{eq:13} replace \(E_i\) by \(E_i/r_i\) or \(E_i b_i\)
+since a common factor cancels. This gives direct rational
+checks of~\eqref{eq:5}, hence~\eqref{eq:4}, and of~\eqref{eq:14} and commutation, on
+rows of lengths 5 and 6. The two activities for these tests
+are \(51/5,189/17\). At each, the script also compares the
+trace of the cube of two alternating rows at \(X\) and its
+sheet interchange with the trace of the rotated product on
+six columns, as in~\S\ref{sec:4.2}. This tests the change of direction
+as a rational identity. For~\eqref{eq:31} it verifies both the value
+and the linear coefficient at \(r=0\) of the aligned matrix
+\(T R\). Its nonzero entries in this gauge have the form
+\[
+ z^{|B|-k}r^{|A|+|B|-2k}v^k((1-r)/v)^d,\qquad
+ k=|A\cap B|,\quad d=|A\cap R^2 B|,
+\]
+where \(v=1+(z-1)r+O(r^2)\).
+
+For~\eqref{eq:40} the script also checks the two opposite sweeps as
+matrices on open segments of 3 and 6 faces, for all choices
+of the two fixed end bits. Here \(p=3331/1000,\ z=p^2\).
+On the right edge take \(h=b(t)=-4\), on the left edge
+\(h=a(t)=-1/9\). These are attainable. The signs of \(D\)
+at \(-4,-3/5,-1/9,0\) are \(-,+,-,+\), respectively.
+The image under \(r\) of the line \(\operatorname{Re} t=0\) is the real
+interval from \(-\infty\) to the first branch point, and
+that of \(\operatorname{Re} t=5/2\) is the interval between the other
+two branch points. Indeed these lines are the two fixed
+circles of \(t\mapsto-\bar t\), lying over \(D\le0\)
+with infinity included. Use \(t-2\) and \(t+2\), respectively.
+Thus \(r(t)\) is one of two conjugate roots with
+\[
+ \operatorname{Re} r=\frac{1+(z-1)h}{2zh^2},\qquad
+ |r|^2=\frac{1-h}{zh^2},\qquad |1-r|^2=1-1/h .
+\]
+This follows by applying~\eqref{eq:1} at abscissa \(h\) to its two
+shifted abscissas.
+
+Put \(s=1/\sqrt{-h}\). On the right, after multiplying
+\(e,f\) by reciprocal phases and \(v_0,u_0\) by their
+squares, we have \((e,f,u_0,v_0)=(s,pr/s,r-1,-1)\).
+Indeed \(v_0=h e^2\) has modulus one, and \(u_0v_0=1-r\).
+On the left interchange \(e,f\) and \(u_0,v_0\). The phase
+change contributes only end phases. Use the two-dimensional
+rational algebra with basis \(1,\sqrt{-\delta}\), where
+\(\delta=|r|^2-(\operatorname{Re}r)^2>0\). The unnormalized
+sweep matrix \(M\) for \(m\) faces is checked to be square
+with \(M^*M=(1+s^2)^m I\), exactly the effect of omitting
+the factor \(B(t)^m\).
+
+For the gaps let \(s_1\ge s_2\ge\cdots\) be the singular values
+of \(H_n\), equal by normality to its absolute eigenvalues. Put
+\(z_0=111/10,\ m=\lfloor n/2\rfloor,\ Z_{AA}=z_0^{|A|}\)
+with \(Z\) diagonal, and let \(C_0\) be the zero-one matrix of
+compatible consecutive rows. Thus \(H_n=Z^{1/2}C_0 Z^{1/2}\)
+at \(z_0\). The integer matrix
+\begin{equation}\label{eq:65}
+      111^m 10^m\big[C_0^{\mathsf T}Z C_0-tZ^{-1}\big]
+\end{equation}
+is congruent to a positive multiple of \(H_n^*H_n-tI\).
+Its positive index counts the \(s_i^2>t\). The following are
+strict bounds at \(z_0\).
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{\(s_1^2\)}&
+ \multicolumn{2}{c}{Both \(s_2^2\) and \(s_3^2\)}&\(s_4^2\)\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-6}
+\(n\)&Lower&Upper&Lower&Upper&Upper\\
+\midrule
+3  & \(188\)          & \(189\)          & \(123\)         & \(124\)         & \(3\)\\
+6  & \(26\,536\)      & \(26\,538\)      & \(21\,070\)     & \(21\,071\)     & \(5\,534\)\\
+9  & \(3\,942\,350\)  & \(3\,942\,370\)  & \(3\,368\,650\) & \(3\,368\,660\) & \(1\,437\,120\)\\
+12 & \(595\,475\,000\)& \(595\,480\,000\)& \(528\,700\,000\)& \(528\,701\,000\)& \(283\,385\,000\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To reduce the integer arithmetic the script constructs an
+orthogonal basis using rotations of order 3 or 6 and reflection.
+It checks the full dimension, orthogonality and vanishing of
+every off-block pairing for both forms. In each block the
+successive leading determinants, starting with 1, have
+nonzero values at each endpoint. Their successive quotients
+are the pivots of symmetric elimination, so counting positive
+quotients gives the positive index. The fraction-free recurrence
+in the script follows by scaling the current Schur complement
+by the last leading determinant. This makes the next diagonal
+pivot equal to the next determinant, and the updated
+entries are its two-by-two pivot minors divided by the last
+determinant.
+
+The two modes below the Perron mode in the table are in the
+two nontrivial third-root sectors. To check this, let
+\(b(A)=\sum_{i\in A}c_{i\bmod 3}\) with \(c=(2,-1,-1)\), and
+take \(v=C_0^{\mathsf T}Z C_0 Z b\).
+The script checks \(v\in\ker(I+R+R^2)\) and the Rayleigh
+quotient of \(Z^{1/2}v\) for \(H_n^*H_n\) strictly above the
+last column. The two sectors are conjugate so each contains
+such an eigenvalue, exhausting the two available positions.
+
+The entire interval \(1109/100\le z\le111/10\) contains
+\(z_*\) in its interior. For all \(z\) in it, the same upper
+bounds hold, and multiplying the lower bounds by
+\((1109/1110)^{2m}\) gives valid lower bounds. Indeed the
+change in \(H_n\) multiplies it on both sides by a diagonal
+matrix with entries in \([(1109/1110)^{m/2},1]\).
+Use the singular-value min-max bound for multiplication on
+the two sides, also with the inverse matrices. In particular
+\(s_2/s_1<0.95,\ s_4/s_3<0.74\) for these four circumferences,
+and the sectors persist by separation and continuity.
+
+For the remaining widths \(n=4,5,7,8,10,11\) the script checks
+\(s_2/s_1<0.90\) throughout the same interval. It uses the
+integer matrix \(G=C_0^{\mathsf T}(10^m Z)C_0(10^m Z)\)
+at \(z_0\), self-adjoint for the inner product with weight
+\(10^m Z\) and similar to \(10^{2m} H_n^*H_n\). If \(R_0\)
+is the Rayleigh quotient of \(G^{16}\mathbf{1}\) for \(G\) in
+that inner product, then at \(z_0\)
+\[
+ (s_2/s_1)^{20}\le
+  \frac{\operatorname{tr}G^{10}}{R_0^{10}}-1
+       <\big[(9/10)^2(1109/1110)^{2m}\big]^{10}.
+\]
+The left inequality uses the upper bound on the Rayleigh
+quotient by the top eigenvalue. The right one is tested
+directly by integer matrix-vector products, counting diagonal
+entries of \(G^{10}\) once per rotation orbit with their
+multiplicity. Use the same diagonal comparison to pass to
+the full interval.
+
+\subsection{Contours with a prescribed perfect exterior}\label{sec:18.2}
+
+Take a configuration equal to a perfect color class off a
+finite set. Call a unit triangle vacant if none of its sites
+is occupied. A contour here is a connected component of the
+vacant triangles, connecting triangles with a common vertex.
+Each has size divisible by 6 and the exact relative Boltzmann
+weight of the configuration is
+\begin{equation}\label{eq:66}
+                        \prod_\Gamma z^{-|\Gamma|/6}.
+\end{equation}
+We include the componentwise assertion because counting only
+the total number of vacancies would not establish it.
+
+Write \(d\) for the perfect occupation minus the actual occupation
+and let \(X,Y\) act by forward shifts in the two coordinates.
+The two vacancy indicators in a unit parallelogram are
+\[
+                  u=(1+X+Y)d,\qquad v=(X+Y+XY)d .
+\]
+Every triangle has at most one particle, and the perfect
+configuration has one in each. The equality
+\((X+Y+XY)u=(1+X+Y)v\) compares, at one vertex,
+the three up- and three down-triangles incident there.
+It therefore holds separately for \(u_\Gamma,v_\Gamma\),
+the two indicators restricted to a single contour. Identify
+finite integer fields with Laurent polynomials by mapping a
+point mass at \((i,j)\) to \(X^{-i}Y^{-j}\). The factor
+\(1+X+Y\) is prime, since its quotient ring embeds into
+\(\mathbb Q(X)\) by \(Y=-1-X\). Substitution also shows that
+it does not divide \(X+Y+XY\).
+Hence there is a unique finite integer field \(d_\Gamma\)
+with \(u_\Gamma=(1+X+Y)d_\Gamma,\ v_\Gamma=(X+Y+XY)d_\Gamma\).
+Evaluation at \(X=Y=1\) gives
+\(|\Gamma|=6\sum_{i,j}d_\Gamma(i,j)\).
+Also \(\sum_\Gamma d_\Gamma=d\) by cancellation in the integral
+domain. This proves~\eqref{eq:66} and shows that a full vacancy pattern
+determines the filling with this exterior. The compatibility condition on the weights is that the
+reconstructed occupation have values zero and one and agree
+with the pins.
+
+For the hexagon \(\max(|i|,|j|,|i+j|)\le3\), let \(C_c(t)\)
+sum \(t^{|\Gamma|/6}\) over fillings with exactly one contour
+and exterior color \(c\). In increasing degree, including
+the zero constant term, the coefficient lists are
+\[
+ \begin{aligned}
+ C_0:\ & (0,13,36,162,696,2331,5224,7415,6606,3676,1250,246,25,1),\\
+ C_1=C_2:\ & (0,12,37,161,702,2185,4281,5004,3339,1229,246,25,1).
+ \end{aligned}
+\]
+The script enumerates all compatible independent sets, removes
+the six triangles covered by each particle and finds components
+by intersection of their vertex sets. It checks the total
+and center-occupied polynomials independently by horizontal
+row propagation. Throughout the interval of~\S\ref{sec:18.1},
+\[
+     1.6446<C_0(1/z)<1.6469,\qquad
+     1.5608<C_1(1/z)=C_2(1/z)<1.5630 .
+\]
+With exterior 1 or 2 the subweight of one-contour fillings
+occupying the origin is between \(0.03815\) and \(0.03827\).
+These bounds use positivity of the coefficients. The script
+also evaluates center-occupation probability bounds in the
+radius-6 hexagon with each perfect exterior, using separate
+endpoint bounds on numerator and denominator. These intervals
+are \((0.827,0.835)\) for exterior 0 and \((0.020,0.022)\)
+for exterior 1 or 2. These are finite pinned tests. No convergence of a contour expansion near
+\(z_*\) is needed in the argument.
+
+\subsection{Pressure checks on small tori}\label{sec:18.3}
+
+Let \(Z_n(z)\) be the ordinary unnormalized partition polynomial
+on the coordinate torus of periods \(n,n\), with \(n=3,6,9\).
+The script computes it by taking a row trace at the integer
+activity \(2^{n^2+1}\). The digits in this base are the exact
+coefficients, since there are only \(2^{n^2}\) binary strings
+on the torus. Put \(R(\sigma)=\sigma(V/U)^5\) in the notation
+of~\S\ref{sec:2.1}, and let \(K_-,K_+\) be the two products in~\S\ref{sec:3.2}.
+The first nonzero terms of
+\[
+       Z_n(-R(\sigma))-K_-^{n^2}
+\]
+are \(3n\sigma^n\) for these three sizes. For the ordered
+branch the corresponding difference after clearing the leading
+negative power is
+\[
+ R(\sigma)^{n^2/3} Z_n(1/R(\sigma))
+          -3\left(\frac{U^4 Q_5^6}{V Q_3^9}\right)^{n^2/3},
+ \qquad \frac{U^4 Q_5^6}{V Q_3^9}=K_+^3/z.
+\]
+The first nonzero terms are \(-18\sigma^2,40\sigma^3,243\sigma^5\),
+respectively. These calculations check both the agreement of
+the initial terms and the onset of a finite-size discrepancy.
+
+\subsection{Products close to the threshold}\label{sec:18.4}
+
+For \(x=9/10\) the script encloses the products through exponent
+1600 by rounding down and up at scale \(10^{80}\). Every omitted
+subproduct is between \(1-x^{1601}/(1-x)\) and 1 by the sum
+bound on its deficit. Interval substitution in~\eqref{eq:48} and~\eqref{eq:55}
+and testing the sign of \(z^2-11z-1\) gives
+\[
+          0<z-z_*<10^{-28},\qquad
+          0.00032465<M<0.00032466 .
+\]
+For the lower branch use \(\sigma=-9/10\). With negative
+argument the factors omitted past exponent 1600 are bounded
+above in product by the reciprocal of the same lower bound,
+since \(1+a\le(1-a)^{-1}\) for \(0\le a<1\).
+The two pressure tests give
+\[
+ \begin{array}{c|cc}
+ \sigma&\text{activity}&\text{per-site factor}\\ \hline
+ -9/10&0<z_*-z<10^{-6}&2.3144002<K_-<2.3144003\\
+  9/10&0<z-z_*<10^{-28}&2.3144003<K_+<2.3144004 .
+ \end{array}
+\]
+These are checks at two parameters. Positivity of the order
+parameter on the full upper interval follows from~\eqref{eq:55}.
+
+\subsection*{Scope of the companion verification script}
+\addcontentsline{toc}{subsection}{Scope of the companion verification script}
+The proof uses one finite calculation. For both identities in
+\eqref{eq:52}, \texttt{verify.py} checks all coefficients of degrees
+\(0\) through \(432\) by exact integer arithmetic. The bound in
+\S\ref{sec:13.3} proves that factors with exponents above \(432\)
+can be omitted for this check and that these coefficients suffice.
+The other checks test specific instances of transfer-matrix
+commutation, the five-step identities, the two unitary sweeps and
+the rotated traces. They include spectral gaps at \(n=3,6,9,12\)
+and the intervening widths, contour enumeration at radius \(3\),
+center occupation bounds at radius \(6\), and pressure series on
+small tori. Directed interval arithmetic at \(x=9/10\) certifies
+\(0<z-z_c<10^{-28}\). The estimates for unbounded widths and the
+infinite-volume DLR arguments are analytic.
+
+\section*{Author contributions and AI disclosure}
+\addcontentsline{toc}{section}{Author contributions and AI disclosure}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{10}
+\addcontentsline{toc}{section}{References}
+
+\bibitem{Baxter1980}
+R.~J. Baxter,
+\href{https://doi.org/10.1088/0305-4470/13/3/007}{Hard hexagons: exact solution},
+\emph{J. Phys. A: Math. Gen.} \textbf{13} (1980), no.~3, L61--L70.
+
+\bibitem{Baxter1981}
+R.~J. Baxter,
+\href{https://doi.org/10.1007/BF01011427}{Rogers--Ramanujan identities in the hard hexagon model},
+\emph{J. Stat. Phys.} \textbf{26} (1981), no.~3, 427--452.
+
+\bibitem{Pearce}
+R.~J. Baxter and P.~A. Pearce,
+\href{https://doi.org/10.1088/0305-4470/15/3/027}{Hard hexagons: interfacial tension and correlation length},
+\emph{J. Phys. A: Math. Gen.} \textbf{15} (1982), no.~3, 897--910.
+
+\bibitem{Joyce}
+G.~S. Joyce,
+\href{https://doi.org/10.1098/rsta.1988.0077}{On the hard-hexagon model and the theory of modular functions},
+\emph{Philos. Trans. R. Soc. Lond. A} \textbf{325} (1988), no.~1588, 643--702.
+
+\bibitem{PeledSpinka}
+R. Peled and Y. Spinka,
+\href{https://doi.org/10.1007/978-981-15-0294-1_10}{Lectures on the spin and loop \(O(n)\) models},
+in \emph{Sojourns in Probability Theory and Statistical Physics~-- I},
+Springer, 2019, 246--320.
+
+\bibitem{Mazel}
+A. Mazel, I. Stuhl and Y. Suhov,
+\href{https://doi.org/10.1007/s00023-025-01567-x}{High-density hard-core model on triangular and hexagonal lattices},
+\emph{Ann. Henri Poincar\'e} \textbf{26} (2025), no.~9, 3321--3381.
+The theorem numbers cited in the introduction refer to the
+\href{https://arxiv.org/abs/1803.04041}{authors' text}.
+
+\bibitem{Fendley}
+P. Fendley, K. Sengupta and S. Sachdev,
+\href{https://doi.org/10.1103/PhysRevB.69.075106}{Competing density-wave orders in a one-dimensional hard-boson model},
+\emph{Phys. Rev. B} \textbf{69} (2004), no.~7, 075106.
+
+\bibitem{Hastings}
+M.~B. Hastings and X.-G. Wen,
+\href{https://doi.org/10.1103/PhysRevB.72.045141}{Quasiadiabatic continuation of quantum states: The stability of topological ground-state degeneracy and emergent gauge invariance},
+\emph{Phys. Rev. B} \textbf{72} (2005), no.~4, 045141.
+
+\bibitem{Bachmann}
+S. Bachmann, S. Michalakis, B. Nachtergaele and R. Sims,
+\href{https://doi.org/10.1007/s00220-011-1380-0}{Automorphic equivalence within gapped phases of quantum lattice systems},
+\emph{Commun. Math. Phys.} \textbf{309} (2012), no.~3, 835--871.
+
+\bibitem{Assis}
+M. Assis, J.~L. Jacobsen, I. Jensen, J.-M. Maillard and B.~M. McCoy,
+\href{https://doi.org/10.1088/1751-8113/46/44/445202}{The hard hexagon partition function for complex fugacity},
+\emph{J. Phys. A: Math. Theor.} \textbf{46} (2013), no.~44, 445202.
+\end{thebibliography}
+
+\end{document}
