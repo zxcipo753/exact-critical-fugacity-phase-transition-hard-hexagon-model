@@ -6685,9 +6685,36 @@ endpoint values. Finally both triangle conventions are tested
 for the six directions, candidate adjacency, stars, two-step
 geometry and sparse-label counts at lengths one through ten.
 
+\clearpage
+\section*{Formalization}
+\addcontentsline{toc}{section}{Formalization}
+The Stage~1 Lean~4 archive \texttt{HardHex-lean4-stage1-v311.tar.gz}
+contains 13 modules, including the import module, with 167 export
+roots and 96 named theorems. The only part of either main theorem
+proved in full is Theorem~\ref{thm:A}\textup{(0)}. On the full countable product,
+\texttt{HardHex.classification\_zero} proves that a measure satisfies
+the zero-activity DLR equations if and only if it is the point mass
+at the vacant configuration.
+
+The library also treats triangular-lattice geometry, finite Gibbs
+kernels, switching two replicas, a three-row matrix identity, a
+variational bound for a matrix cube, infinite products, scalar
+identities used in fusion and local critical Yang--Baxter gates.
+The finite checks in \S\ref{checks:critical-examples} for alternating
+fusion, diagonal similarity and the algebra \(p^2=p-1\) are separate
+Python calculations.
+
+The proofs of Theorem~\ref{thm:A} for \(z>0\), Theorem~\ref{thm:B}
+and results~1--19 remain outside the formalization. These include
+the infinite-volume classification at and away from criticality,
+the densities of the three ordered phases and the \(1/9\) law, uniqueness and
+one-endedness of the infinite disagreement component when present,
+and the spectral gap and scaling estimates. The density calculation
+also uses the finite coefficient check in \S\ref{sec:13.3}.
+
 \section*{Author contributions and use of AI}
 \addcontentsline{toc}{section}{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \clearpage
 \begin{thebibliography}{99}
