@@ -45,22 +45,24 @@
 \maketitle
 
 \begin{abstract}
-We determine all Gibbs measures of the hard-hexagon model on the
-triangular lattice for every finite activity \(z\ge0\). There is one
-measure up to and including \(z_c=(11+5\sqrt5)/2\). Above \(z_c\)
-every measure is a unique mixture of three ordered phases, whose
-sublattice density contrast vanishes with exponent \(1/9\).
-Below \(z_c\), for each pair of legal exteriors, a single coupling bounds
-their influence exponentially at all depths. At \(z_c\) the influence on
-each fixed window tends to zero. For a finite linear combination of
-occupations its oscillation in a square of radius \(R\) is
+For the hard-hexagon model on the triangular lattice the Gibbs
+measure is unique for \(0\le z\le z_c=(11+5\sqrt5)/2\), and for
+\(z_c<z<\infty\) every Gibbs measure is a unique mixture of three
+ordered extreme laws. Their sublattice density contrast vanishes
+with exponent \(1/9\). Below \(z_c\), a single coupling for each pair
+of legal exteriors bounds the disagreement probability at every
+site exponentially in its distance to the complement of the region.
+At \(z_c\) the influence of arbitrary exteriors tends uniformly to zero
+on each fixed window. For a finite real linear combination of
+occupations the oscillation in a square of radius \(R\) is
 \(o(R^{-2/15})\) precisely when the three color sums of the
 coefficients agree. We treat arbitrary boundary conditions without
 FKG or reflection positivity by comparing laws on successive rings.
-At criticality distinguishable row laws would give orthogonal
-trials for an alternating transfer matrix. An analytic bound on its
-second singular value excludes a second law. For two independent
-samples at any positive finite activity there is almost surely at most
+At criticality distinct extreme laws would give disjoint trials
+for a local operator associated with an alternating transfer matrix.
+A bound on the second singular value of the matrix excludes a second
+law. For two independent Gibbs samples at the same positive finite
+activity there is almost surely at most
 one infinite disagreement component. When present it has one end and
 its convex hull is the plane.
 \end{abstract}
@@ -231,6 +233,16 @@ Spinka~\cite[\S3.4.1]{PeledSpinka} discuss the question of
 mathematical justification. The step from a periodic calculation
 to a statement about all exterior conditions is central here.
 
+The hexagonal-lattice loop \(O(n)\) model gives another route to the
+same gas. In a fixed domain with vacant exterior, as \(n\to\infty\)
+and \(nx^6\to z\), only loops of length six survive. Their centers
+form an independent set. For finite \(n\), Duminil-Copin, Peled,
+Samotij and Spinka~\cite[Theorems~1.6 and~1.7]{DCPS} prove convergence
+with vacant boundary for small \(x,nx^6\), and obtain three different
+limits with ground-state boundaries for large \(n,nx^6\).
+Here we work directly at fixed hard-hexagon activity, including
+the intermediate range.
+
 Heilmann and Praestgaard~\cite{Heilmann} used a Peierls argument
 to prove a phase transition. Jauslin and Lebowitz~\cite[Theorem~1.2]{JL}
 proved crystallization at high fugacity for non-sliding systems.
@@ -297,9 +309,9 @@ form changes at \(z_c\). This leads to two distinct estimates.
 \paragraph{From a torus to a prescribed exterior.}
 In \S\S\ref{sec:5}--\ref{sec:8} we keep all three sides of a
 triangle. A nonnegative decomposition of its boundary tensor
-allows us to complete the adjacencies of eighteen reflected
-triangles to a bipartite graph. Two applications of Jensen's
-inequality give a contraction with exponent \(8/9\) for the
+allows us to group eighteen reflected triangles into six triples
+arranged on a cycle. An even trace power and Jensen's
+inequality give a contraction with exponent \(5/6\) for the
 logarithm of the boundary norm. This step uses neither an FKG
 inequality nor reflection positivity.
 
@@ -373,12 +385,19 @@ and use the chain rule. Summing over scales gives the exponent
 the three colors the order parameter cancels. In this case the
 translation estimate lets us replace the test by a spatial average
 whose expectation we can control by the pressure.
+The same entropy comparison works for any color-preserving
+translation-invariant trial law. In \S\ref{sec:color-fields} we
+obtain a lower bound of order \(\|b\|^{15/14}\) for the pressure
+increment in a zero-sum color field \(b\). A matching upper bound
+would follow from the single-site estimate
+\(\Delta_R=O(R^{-2/15})\).
 
 \paragraph{Independent samples.}
 On a finite component of disagreement we may interchange the two
-samples. Section~\ref{sec:replicas} explains why an infinite
-component cannot be interchanged at all sites simultaneously and why
-parity cancellation leaves critical existence undecided.
+samples. For an infinite component this symmetry can fail when
+the marginals differ. Section~\ref{sec:replicas} also gives a range
+of exponential decay for the independent samples and explains
+why parity cancellation leaves critical existence undecided.
 
 \paragraph{Finite arithmetic.}
 Existence, uniqueness and the orbits of extreme laws are established
@@ -388,8 +407,9 @@ without their densities. Only the two modular identities of~\S\ref{sec:13}
 require an integer check through degree~\(432\) (\S\ref{sec:13.3}), entering
 the exact occupations, \(M(z)\) and its \(1/9\) asymptotic, the
 preferred-color bound in Theorem~\ref{thm:B} and the unequal-color lower
-bound in Theorem~\ref{thm:color-test}; \S\ref{sec:checks} gives finite checks
-for the remaining steps.
+bound in Theorem~\ref{thm:color-test}. The contrast also enters
+the trial laws in \S\ref{sec:color-fields}. Section~\ref{sec:checks}
+describes the remaining finite examples.
 
 \clearpage
 \begingroup
@@ -1128,7 +1148,7 @@ cutting off strips of thickness \(\lceil A\log(l+2)\rceil\)
 along all three sides, then
 \begin{equation}\label{eq:17}
               \|F_l(E)\|_2\ \le\ C l^b
-                     \mathbb P_{3l,3l}(E)^{1/162},
+                     \mathbb P_{3l,3l}(E)^{1/108},
 \end{equation}
 where the probability is on the ordinary torus with both coordinate
 periods \(3l\). Here \(A\) is a sufficiently large constant. The
@@ -1248,23 +1268,36 @@ edges. Suppose \(B>0\). Sample independent indices with probabilities
 \]
 The partition sum with all events imposed is \(B^{18}\) times
 the expectation of the product of the matching inner products.
-It is bounded \emph{below} by including every factor in \(W\) at every
-pair of opposite types, even nonneighbors, since each factor lies
-in \([0,1]\). Two applications of Jensen, first conditioning on
-the nine indices of one type and then integrating the other type,
-bound this complete bipartite product expectation below by
-\((\mathbb E W)^{81}\). Explicitly it is
-\(\mathbb E_{\boldsymbol\alpha}
- [\mathbb E_\beta\prod_{j=1}^9 W(\alpha_j,\beta)]^9
- \ge [\mathbb E_\beta(\mathbb E_\alpha W)^9]^9\).
+We can add factors in \([0,1]\) to get a lower bound. In coarse
+coordinates the up triangle labeled \((a,b)\) has vertices
+\((a,b),(a+1,b),(a,b+1)\). Take the down triangle in the same
+unit parallelogram as its partner. The down neighbors have labels
+\((a,b),(a-1,b),(a,b-1)\) modulo three. Group each type by \(a\).
+The six triples thus form a cycle. Between each adjacent pair of
+triples include all the factors of
+\[
+        K_3(\boldsymbol\alpha,\boldsymbol\beta)
+           =\prod_{i,j=1}^3 W(\alpha_i,\beta_j)
+\]
+once, retaining each original factor. With the product probability
+on triples, the resulting expectation is the trace of the sixth
+power of the symmetric kernel \(K_3\). It is at least
+\(\langle 1,K_3 1\rangle^6\) by the spectral theorem. In turn
+\[
+ \langle 1,K_3 1\rangle
+ =\mathbb E_{\boldsymbol\alpha}
+       \left(\mathbb E_\beta\prod_{i=1}^3 W(\alpha_i,\beta)\right)^3
+ \ge\left(\mathbb E_\beta(\mathbb E_\alpha W)^3\right)^3
+ \ge (\mathbb E W)^9.
+\]
 The same partition sum is at most \(Z\mathbb P_{3l,3l}(E)\).
 Thus
 \begin{equation}\label{eq:19}
-            \|F_l(E)\|_2^{162}
-               \le Z\mathbb P_{3l,3l}(E)\, B^{144}.
+            \|F_l(E)\|_2^{108}
+               \le Z\mathbb P_{3l,3l}(E)\, B^{90}.
 \end{equation}
 For the unrestricted tensor this gives
-\(\log D_l\le(8/9)\log D_{l-3h}+O(\log(l+2))\).
+\(\log D_l\le(5/6)\log D_{l-3h}+O(\log(l+2))\).
 Induction proves the polynomial bound, and substituting it into
 \eqref{eq:19} proves~\eqref{eq:17}.
 \end{proof}
@@ -2926,11 +2959,11 @@ by 3. The next step is necessary because three large eigenvalues
 do not by themselves identify infinite-volume extremal measures.
 For the dependency order, note that~\S\ref{sec:18.7} establishes the
 periodicity assertion of Theorem~\ref{thm:period} independently of
-Theorems~\ref{thm:8} and~\ref{thm:9}; the full classification in
-Theorem~\ref{thm:period} follows only after the
-\hyperref[sec:analytic-separation]{separation lemma} following
-Theorem~\ref{thm:row-determination} (summarized at the end
-of~\S\ref{sec:strip-entropy}, immediately before~\S\ref{sec:alternating-critical}).
+Theorems~\ref{thm:8} and~\ref{thm:9}. We first distinguish the row
+laws by the \hyperref[sec:analytic-separation]{three-row argument}
+following Theorem~\ref{thm:row-determination}. We then use
+Theorem~\ref{thm:7} to evaluate the densities. The phase count
+is independent of the finite coefficient calculation.
 
 \begin{theorem}\label{thm:8}
 There are three DLR laws \(\mu_j\), \(j\bmod3\),
@@ -3963,6 +3996,9 @@ entry.
 \subsection{Inserting and removing a row}\label{sec:18.4}
 
 We first give a compactness argument for pairs of analytic vectors.
+We need a limit of scalar pairings as the row width grows. Individual
+singular vectors need no identification across widths. We keep the
+mass of each coordinate together with its two normalized functions.
 Suppose \(a_n(h),b_n(h)\) are holomorphic on a fixed disk about
 zero, with uniformly bounded Euclidean norms, and are entrywise
 nonnegative for real \(h\) there. Their common dimension at each
@@ -5118,7 +5154,10 @@ even row, then a conditionally independent copy given \emph{both}
 endpoint rows, traversed backwards. Edge \(j\) reflects to
 \(2l-1-j\), reversing the orientation also when \(l\) is odd.
 The resulting cylinder has the prescribed adjacent pair laws and
-horizontal period three. Put
+horizontal period three. In fact each copy has its original
+marginal after averaging the shared endpoints. Reflection takes
+each pair to its reverse on an edge of the opposite parity, and
+each shared row occurs just once in the cylinder. Put
 \(h_0=\mathsf h(\pi_{\rm row})=\mathsf h(\mathsf R\pi_{\rm row})\).
 The entropy rate of the two endpoints is at most \(2h_0\), so
 the cylinder rate is at least
@@ -5171,7 +5210,9 @@ Let \(C_0,\ldots,C_3\) be successive random columns and put
  &\quad+\mathsf H(C_0,\ldots,C_3)-\mathsf H(C_0)\ \ge0 .
  \end{aligned}
 \end{equation}
-Indeed the two endpoint contributions sum to
+Indeed use the actual law of \((C_0,\ldots,C_3)\) as the trial
+distribution in the sum over four columns. Each word of positive
+probability has positive weight there. The two endpoint contributions sum to
 \(-\mathsf H(C_0)\). The entropy difference dominates three times
 the cylinder rate by conditioning on the whole past. No Markov
 property of the columns is required.
@@ -5651,7 +5692,10 @@ depends only on the endpoints and the prescribed logs. Indeed
 ordinary homotopies in the punctured plane preserve the integral.
 A small positive loop about a zero of \(k\) of order \(m\) gives
 \(2\pi i m\log(-1)\), and one about a zero of \(h\) gives its negative
-by parts. Both vanish in the quotient. Decompose closed paths into
+by parts. In the latter case the continued first logarithm jumps by
+\(2\pi i m\), so the endpoint correction survives even as the
+integral on the shrinking circle tends to zero. Both loop values
+vanish in the quotient. Decompose closed paths into
 conjugates of such loops in a disk containing them.
 
 We also use
@@ -5698,6 +5742,9 @@ of~\eqref{eq:li-pair}.
 
 Join two such real points \(s_0,s_1\) by a path \(P\) avoiding
 all zeros involved, including those on the shifted paths.
+It suffices to avoid a finite union of discrete zero sets in the
+parameter plane. No choice of a logarithm on the intervening strip
+is required.
 By~\eqref{eq:end-system} the sum of the two symbols on the left
 of~\eqref{eq:li-pair} for \(f,g\) is
 \(\mathfrak J(P)+[f,g_-]_P+[g,f_-]_P\). For example,
@@ -5883,6 +5930,9 @@ In particular both small-end values are \(\varphi\).
 
 For such a sequence, for all sufficiently large widths \(\mathfrak F_n\) has
 no zeros in \(|\Im v|\le a_*\) and \(\Re \mathfrak F_n(v)>0\) on the real line.
+This assertion concerns the holomorphic product after pole removal.
+The outer lines \(|\Im v|=\pi/2\) used for the Poisson estimate
+need no zero-free hypothesis.
 To verify uniformity consider any offending points and pass to
 a subsequence. Use the closer end \(\zeta_j\) of modulus at most one.
 If \(N_*|\zeta_j|\to\infty\), the uniform kernel estimate in \S\ref{sec:end-limits} gives
@@ -5893,10 +5943,15 @@ the fractional power variable gives \(Y\to\varphi\) and \(B_n\to1\).
 These exhaust the alternatives.
 
 At fixed width there is at most one function \(\mathfrak F_n\) with these
-properties and the given end values. Choose its logarithm \(L\)
-principal along the real axis. It is analytic in the strip, bounded
-on its closure and tends to \(l\) at both ends, using zero-freeness
-and the uniform end limits at fixed width. For real \(v\), \eqref{eq:scaled-fusion} gives
+properties and the given end values satisfying~\eqref{eq:scaled-fusion}.
+On the simply connected open strip choose its logarithm \(L\)
+principal at zero. The right half-plane condition keeps it principal
+on the whole real axis. It extends locally through each edge by
+nonvanishing there. In each far end the uniform limit puts the image
+of the closed strip in a disk about \(\varphi\) missing zero. The
+branch on this disk agrees with \(L\) on the real ray and hence
+throughout that end. Thus \(L\) is bounded on the closure and tends
+to \(l\) at both ends. For real \(v\), \eqref{eq:scaled-fusion} gives
 \[
  L(v+ia_*)+L(v-ia_*)=\log(B_n(v)+\overline{\mathfrak F_n(v)}).
 \]
@@ -6038,58 +6093,73 @@ and the final density error are both \(O(R^{-1/5})\). This proves
 the first assertion.
 
 \par\smallskip\noindent\emph{Paying only the bulk entropy.}
-Now suppose the color sums differ. Let \(\mu_h\) be any one
-of the three phases at small \(h>0\). For
-\(B=Q_r\), let
+We give the comparison for any \(\mathcal L\)-invariant probability
+law \(\lambda\) on independent sets. Write \(\rho_j\) for its occupation
+on color \(j\), \(\bar\rho\) for their mean and \(\mathsf h_2(\lambda)\)
+for its entropy per site. Define the pressure deficit
 \[
- D_r=\mathbb E_{\mu_h}
- D\big(\gamma_B^h(\cdot\mid\eta)\,\|\,
-             \gamma_B^0(\cdot\mid\eta)\big),
+ d(\lambda)=\mathfrak p(0)-\mathsf h_2(\lambda)-\bar\rho\log z_c
+   =\lim_{V\uparrow\mathbb Z^2}
+      |V|^{-1}D(\lambda_V\|\gamma^{0,\mathrm{free}}_V)\ge0 .
 \]
-where the two kernels use the same exterior \(\eta\).
-A perimeter error here would be too large. Instead, in a much
-larger square \(V\) pack translates of \(B\) on a square grid of
-spacing \(3(r+1)\). The boxes have no mutual edges, and the
-translations preserve color. The mean relative entropy for \(V\)
-is at least the number of boxes times \(D_r\). Indeed, first
-condition on the complement of the packed boxes in \(V\) in the
-entropy chain rule. Discard the nonnegative relative entropy of
-this complement. The conditional laws are products under both
-specifications, and averaging the first law with its exterior
-restores \(\mu_h\) by DLR.
+Here \(V\) runs through squares, and the reference law is critical
+with vacant exterior. The identity follows by expanding the relative
+entropy. The entropy limit follows by subadditivity, tiling by
+squares of side divisible by three.
 
-On the other hand, the log likelihood ratio in \(V\) is \(h N_V\)
-plus the log ratio of the critical to the perturbed partition
-sum, with \(N_V\) the number of particles. Divide by \(|V|\) and
-let \(V\) exhaust the plane. Writing \(\rho(h)\) for the mean site occupation
-over the three colors, this gives
+For \(B=Q_r\) let \(S=Q_{r+1}\setminus Q_r\) and set
 \[
- \frac{D_r}{9(r+1)^2}\le h\rho(h)+\mathfrak p(0)-\mathfrak p(h)
- \le \mathfrak p(2h)-2\mathfrak p(h)+\mathfrak p(0)
- \le C h^{5/3}.
+ D_r(\lambda)=\mathbb E_\lambda D\big(\lambda(X_B\in\cdot\mid X_S)
+                        \,\|\,\gamma_B^0(\cdot\mid X_S)\big).
 \]
-The middle inequality is conditional Jensen for the field
-increment from \(h\) to \(2h\), followed by the volume limit.
-The last is~\eqref{eq:pressure-critical}. Thus the expected total
-variation distance of the two box kernels is at most
-\(C(r+1)h^{5/6}\), by the entropy inequality and Cauchy--Schwarz.
+The useful estimate, with no perimeter error, is
+\begin{equation}\label{eq:packed-deficit}
+                 D_r(\lambda)\le 9(r+1)^2 d(\lambda).
+\end{equation}
+Pack translates of \(B\) with their collars \(S\) in \(V\) on a
+grid of spacing \(3(r+1)\). First condition on the complement of
+the boxes in the relative entropy chain rule. The reference
+conditional is a product. By subadditivity of conditional entropy,
+the remaining divergence dominates the sum of the conditional
+marginal divergences. Each is at least \(D_r(\lambda)\) in
+expectation, by convexity upon retaining only its own collar.
+Indeed this collar is in the complement and determines the reference
+kernel. All translations preserve color. Divide by \(|V|\) and take
+the limit. No conditional independence under \(\lambda\) is needed.
 
-\par\smallskip\noindent\emph{Changing the activity one scale at a time.}
-Let \(f_r=\gamma^0_{Q_r}(F)\). For \(s>r\) consistency gives
-\(\gamma^0_{Q_s}(f_r)=f_s\). Consequently
+\par\smallskip\noindent\emph{Changing the law one scale at a time.}
+For any real local \(F\), choose \(r_0\ge1\) so that \(Q_{r_0}\)
+contains its support. Put \(f_r=\gamma^0_{Q_r}(F)\). For \(s>r\ge r_0\),
+\(f_r\) is supported in \(Q_s\), and \(\gamma^0_{Q_s}(f_r)=f_s\).
+By~\eqref{eq:packed-deficit}, Pinsker's inequality and Cauchy--Schwarz,
 \[
- |\mu_h(f_r)-\mu_h(f_s)|\le C\,\omega_r(F)(s+1)h^{5/6}.
+ |\lambda(f_r)-\lambda(f_s)|
+       \le C\,\omega_r(F)(s+1)\sqrt{d(\lambda)} .
 \]
-Indeed compare the two kernels in \(Q_s\) on the same test
-\(f_r\) and average their common exterior under \(\mu_h\).
-Starting with \(F\) and \(Q_1\) costs at most \(C_F h^{5/6}\).
-Then double the radius from one, stopping at \(R\) with a possibly
-shorter last step. Since \(\omega_r(F)\) is nonincreasing,
-\(r\omega_r(F)\le2\sum_{r/2<j\le r}\omega_j(F)\) for dyadic \(r\).
-Hence
+The initial comparison of \(F\) with \(f_{r_0}\) costs at most
+\(C_F\sqrt{d(\lambda)}\). Double the radius, shortening the last
+step if necessary. Since \(r\omega_r(F)\le
+2\sum_{r/2<j\le r}\omega_j(F)\), we obtain
+\begin{equation}\label{eq:deficit-test}
+ |\lambda(F)-\lambda(f_R)|
+ \le C_F\sqrt{d(\lambda)}
+                \left(1+\sum_{r=1}^R\omega_r(F)\right)
+                 \qquad(R\ge r_0).
+\end{equation}
+Increasing \(C_F\) covers smaller radii as well, by first comparing
+\(F\) and \(f_R\) separately to \(f_{r_0}\) in \(Q_{r_0}\) with its collar.
+
+Suppose now that the color sums differ. For any ordered phase
+\(\mu_h\) at small \(h>0\), the same entropy identity at field \(h\)
+has zero deficit. Indeed conditioning on the exterior gives a log
+likelihood ratio to the free law of at most a perimeter term on
+the conditional support, by vacating the inner boundary. Thus
 \[
-          |\mu_h(F)-\mu_h(f_R)|\le C_F h^{5/6}\Sigma_R .
+ d(\mu_h)=h\bar\rho+\mathfrak p(0)-\mathfrak p(h)
+ \le\mathfrak p(2h)-2\mathfrak p(h)+\mathfrak p(0)
+ \le C h^{5/3},
 \]
+by nonnegative deficit at \(2h\) and~\eqref{eq:pressure-critical}.
 Choose \(i,j\) with \(a_i\ne a_j\). The two phases favoring
 these colors have means of \(f_R\) differing by at most
 \(\omega_R(F)\). Their means of \(F\) thus give, by \S\ref{sec:14},
@@ -6109,6 +6179,95 @@ the first bound also gives \(R^{2/13}\omega_R(F)\to\infty\).
 Moreover, an upper bound \(O_F(R^{-2/15})\) would force a
 matching lower bound at \emph{every} radius, since then
 \(\Sigma_R=O_F(R^{13/15})\).
+
+In fact every test with unequal color sums has the single-site
+oscillation up to constants and a fixed change of radius. For some
+integer \(D=D(F)\) and all large \(R\),
+\begin{equation}\label{eq:test-transfer}
+        \Delta_{R+D}\le C_F\omega_R(F),\qquad
+        \omega_{R+D}(F)\le C_F\Delta_R .
+\end{equation}
+For the second estimate condition on the squares of radius \(R\)
+about each site in the support. For the first, the cyclic shifts of
+\((a_0,a_1,a_2)\) span the zero-sum plane after projection onto it,
+since a rotation by \(2\pi/3\) has no real eigenline there.
+Subtract from \(N_0\) a fixed linear combination of three translates
+of \(F\) leaving equal color sums. The remainder costs \(O_F(R^{-1/5})\),
+which is absorbed since \(R^{2/13}\omega_R(F)\to\infty\).
+Take \(D\) large enough to contain all required translated squares
+of radius \(R\) in \(Q_{R+D}\).
+
+\subsection{Pressure in a color field}\label{sec:color-fields}
+
+The two exponents in the pressure and the order parameter impose a
+constraint on the response to a field favoring one color. We give the
+convexity argument, in the spirit of the thermodynamic inequalities
+of Griffiths~\cite{Griffiths}, and then use~\eqref{eq:deficit-test}
+to obtain a conditional upper bound. Write \(\mathbf 1=(1,1,1)\).
+For small real \(t\)
+and small \(b\in\mathbb R^3\) with \(\sum b_j=0\),
+\begin{equation}\label{eq:field-growth}
+ \mathfrak P(t\mathbf 1+b)-\mathfrak P(0)-\rho_c t
+       \ \ge\ c\big(|t|^{5/3}+\|b\|^{15/14}\big).
+\end{equation}
+If \(\Delta_R=O(R^{-2/15})\), the reverse bound holds with another
+constant. Only this upper bound requires the additional hypothesis.
+
+To see the geometry, prescribe the mean shift \(u=\bar\rho-\rho_c\)
+and contrast \(v=(\rho_j-\bar\rho)_{j=0}^2\). Let \(I(u,v)\) be the
+infimum of \(d(\lambda)\) over the laws used in~\eqref{eq:packed-deficit}
+with these data. For all sufficiently small \(u,v\) with \(\sum v_j=0\),
+\begin{equation}\label{eq:cost-growth}
+        c|u|^{5/2}\le I(u,v)
+               \le C\big(|u|^{5/2}+\|v\|^{15}\big).
+\end{equation}
+Indeed nonnegative deficit in a common field \(h\) gives
+\(d(\lambda)\ge hu-(\mathfrak p(h)-\mathfrak p(0)-\rho_c h)\).
+Take \(h\) of the sign of \(u\) and size a small multiple of
+\(|u|^{3/2}\) in~\eqref{eq:pressure-critical}.
+
+For the upper bound take the equilibrium laws at fields \(-h,h\),
+where \(h>0\). The mean shifts satisfy
+\(-u_-\asymp h^{2/3}\) and \(u_+\asymp h^{2/3}\), by the secants
+at half and twice each field in~\eqref{eq:pressure-critical}.
+All four laws have deficit \(O(h^{5/3})\) at zero field.
+The low-side law has zero contrast. The three high-side contrasts
+are \(M(z_c e^h)(e_j-\mathbf 1/3)\), with \(e_j\) the coordinate
+vectors. Their convex hull contains a disk of radius \(c h^{1/9}\)
+in the zero-sum plane. For nonzero data choose
+\[
+                  h=A\max\{|u|^{3/2},\|v\|^9\}
+\]
+with \(A\) sufficiently large. The weight \((u-u_-)/(u_+-u_-)\)
+needed on the high side stays bounded away from zero and one.
+The resulting disk still contains \(v\). Mixing costs at most the
+average deficit by convexity. At the origin take \(\mu_c\).
+
+The left side of~\eqref{eq:field-growth} equals
+\[
+                  \sup_{u,v}\{tu+b\cdot v/3-I(u,v)\}.
+\]
+Nonnegative deficit at the indicated field gives one inequality.
+For equality average a Gibbs law at this field over color-preserving
+translations in growing squares and take a weak limit. It is Gibbs,
+\(\mathcal L\)-invariant and has zero deficit at that field by the
+same perimeter comparison as above. Optimizing the upper cost
+in~\eqref{eq:cost-growth} proves~\eqref{eq:field-growth}.
+
+Finally suppose \(\Delta_R=O(R^{-2/15})\).
+Apply~\eqref{eq:deficit-test} at a fixed representative of each
+color. The mean of \(f_R\) differs from \(\rho_c\) by at most
+\(C R^{-2/15}\), by comparison with \(\mu_c\) and a fixed shift of
+radius. Thus with \(d=d(\lambda)\),
+\[
+      |\rho_j-\rho_c|\le C(R^{-2/15}+\sqrt d\,R^{13/15}).
+\]
+Take \(R\asymp d^{-1/2}\) for small positive \(d\), and let
+\(R\to\infty\) for \(d=0\). This gives \(d\ge c\|v\|^{15}\),
+also for larger \(d\) by boundedness. The common-field lower cost
+holds for all attainable \(u\) by choosing its small prefactor
+uniformly. Optimizing the two lower costs gives the asserted
+conditional upper bound.
 
 \subsection{Boundary conditions and conclusion of the proof}\label{sec:conclusion}
 
@@ -6358,6 +6517,12 @@ advance, so alternating from the retained terminal suffices. Hence every site ha
 preferred color is at least \(A-B=M(z)\) by~\eqref{eq:swap-window}
 and~\eqref{eq:57}. This proves Theorem~\ref{thm:B}\textup{(ii)}.
 
+In particular, swapping the infinite component when present preserves
+the product law exactly when the two marginals agree. Indeed, swapping
+all finite components preserves the law by conditional fairness. Its
+composition with the infinite swap is the global exchange of the two
+samples, which preserves the product precisely in that case.
+
 We can now apply the switch on distinct components. At least one
 of any two distinct components is finite. Switching that component
 averages the product of the two signs to zero. Thus
@@ -6500,6 +6665,109 @@ The binomial entropy bound gives exponential decay. At criticality
 \(-\log q_{z_c}>\log(25/24)>1/25\). Sum over labels, both conventions
 and lengths, then intersect over starting sites. Together
 with~\eqref{eq:swap-window} this proves Theorem~\ref{thm:B}\textup{(i)}.
+
+For a sharper range one can retain the adjacency restriction on
+the distinguished label as well. Give that label weight \(s\in(0,1)\)
+and the other two weight one. The total weights of words ending
+respectively in an ordinary and the distinguished label evolve by
+\(\left(\begin{smallmatrix}1&2\\ s&0\end{smallmatrix}\right)\).
+Its Perron root is \(\lambda(s)=(1+\sqrt{1+8s})/2\).
+Thus every \(\epsilon>0\) satisfying
+\[
+                 \inf_{0<s<1} q_z\lambda(s)s^{-\epsilon}<1
+\]
+is admissible, since each exceptional word has weight at least
+\(s^{\epsilon m}\).
+
+\subsection{Exponential decay for independent samples}\label{sec:short-paths}
+
+The coupling of Theorem~\ref{thm:10} does not require independence.
+For independent samples one can still rule out long connections
+at small activity. Put
+\[
+        Q=1+3z+z^2,\qquad t=z/Q.
+\]
+If \(0<z<(1+t)^2\), the probability that a fixed site is connected
+in \(\mathcal D\) to distance \(m\) is at most \(C_z e^{-c_z m}\).
+This includes \(0<z\le7/5\), since \(t\) decreases on \([1,7/5]\)
+and \((1+t)^2>7/5\) at the right endpoint.
+
+Count induced paths, since a shortest path has no chord. For a
+fixed such path of positive length prescribe the alternating layers
+of its occupied vertices. Condition only on these occupations.
+They force the opposite bits to be vacant by adjacency. Call an
+extension legal if the longer path is induced with distinct vertices,
+regardless of occupation. In coordinates with last edge
+\((-1,0),(0,0)\), only the following three extensions are possible,
+in their order along a three-vertex path.
+\[
+                 L=(0,1),\quad C=(1,0),\quad R=(1,-1).
+\]
+Count only paths with at least one legal extension. Give them
+weight one if both outside extensions \(L,R\) are legal and weight
+\(\alpha\) otherwise, where
+\[
+              \frac{2z}{1+2z}<\alpha<\frac1{1+t}.
+\]
+Indeed \(t\le1/5\), so the hypothesis gives \(2zt<1\).
+
+We show that the conditional expected total weight of counted
+children is at most a fixed fraction of the parent weight. If the
+parent has weight \(\alpha\), at most two adjacent candidates are
+available. The chance of occupying either in the next layer is at
+most \(2z/(1+2z)\) by conditioning off them. For a parent of weight
+one, call a candidate eligible if it gives a counted child. If one
+outside candidate is ineligible, the same estimate applies.
+
+Suppose both are eligible. Write \(p_i\) for the probability that
+exactly \(i\) eligible sites are occupied in the next layer. Two
+occupations must be \(L,R\). If \(k\) of these two children have
+weight \(\alpha\), we claim
+\begin{equation}\label{eq:outer-sites}
+                    p_0\ge z^{-2}(1+t)^{4-k}p_2 .
+\end{equation}
+Erase \(L,R\). For each weight-one child mark its two legal outside
+extensions, and for each other child mark one legal extension.
+The extensions specify positions only. We insert at these marks in
+the same layer as the erased pair. The marks are not adjacent to
+any vertex of the original path. They are empty before erasure
+and are mutually nonadjacent.
+For \(L\) they lie in \(\{(-1,2),(0,2),(1,1)\}\), for \(R\) in
+\(\{(1,-2),(2,-2),(2,-1)\}\), and two marks on one side are the
+extreme pair. None is a candidate at the parent.
+
+Insert any subset of \(j\) marks, clearing their occupied neighbors
+in this layer first. At each mark three of its six neighbors are
+the erased parent of the mark and the two common neighbors with
+that parent, all now vacant. The remaining three induce a path,
+of partition sum \(Q\). For fixed output, the deleted sets therefore
+have total weight at most \(Q^j\), even with overlaps, by assigning
+each deleted site to the first responsible mark. The output identifies
+the inserted subset since all marks were vacant. For this subset
+the output mass is thus at least \(z^{j-2}Q^{-j}p_2\). This finite
+comparison follows by conditioning off the modified neighborhood
+and preserves every prescribed occupation. Summation proves
+\eqref{eq:outer-sites}.
+
+The conditional expected weight is at most
+\[
+ p_1+(2-k(1-\alpha))p_2
+ \le 1-p_0+\alpha^k p_2
+ \le 1-\big(1-z^2/(1+t)^4\big)p_0 .
+\]
+The coefficient of \(p_0\) is strictly positive, and
+\(p_0\ge(1+z)^{-3}\) by simultaneous vacancy. Thus a contraction
+factor is
+\[
+ \lambda=\max\left\{\frac{2z}{(1+2z)\alpha},
+              1-\frac{1-z^2/(1+t)^4}{(1+z)^3}\right\}<1 .
+\]
+Sum over paths and both initial layers, using only linearity of
+expectation. Every connection of graph length at least \(m\) supplies
+a counted prefix of length \(m-1\) for \(m\ge2\). There are at most
+twelve oriented first steps including the layer choice, and the
+weights are at least \(\alpha\). The probability is therefore at
+most \(12\lambda^{m-2}/\alpha\).
 
 \subsection{Connection parity}\label{sec:parities}
 
@@ -6688,9 +6956,9 @@ geometry and sparse-label counts at lengths one through ten.
 \clearpage
 \section*{Formalization}
 \addcontentsline{toc}{section}{Formalization}
-The Stage~1 Lean~4 archive \texttt{HardHex-lean4-stage1-v311.tar.gz}
-contains 13 modules, including the import module, with 167 export
-roots and 96 named theorems. The only part of either main theorem
+The companion Lean~4 archive gives a partial formalization (Stage~1).
+None of the 21 numbered results is formalized in full.
+The only part of either main theorem
 proved in full is Theorem~\ref{thm:A}\textup{(0)}. On the full countable product,
 \texttt{HardHex.classification\_zero} proves that a measure satisfies
 the zero-activity DLR equations if and only if it is the point mass
@@ -6709,8 +6977,11 @@ and results~1--19 remain outside the formalization. These include
 the infinite-volume classification at and away from criticality,
 the densities of the three ordered phases and the \(1/9\) law, uniqueness and
 one-endedness of the infinite disagreement component when present,
-and the spectral gap and scaling estimates. The density calculation
-also uses the finite coefficient check in \S\ref{sec:13.3}.
+and the spectral gap and scaling estimates. The additional arguments
+in \S\S\ref{sec:color-fields} and~\ref{sec:short-paths} are outside
+Lean as well. The density calculation
+uses the integer coefficient comparisons through degree \(432\)
+inclusive in \S\ref{sec:13.3}, performed in Python by \texttt{verify.py}.
 
 \section*{Author contributions and use of AI}
 \addcontentsline{toc}{section}{Author contributions and use of AI}
@@ -6759,6 +7030,11 @@ R. Peled and Y. Spinka,
 in \emph{Sojourns in Probability Theory and Statistical Physics~-- I},
 Springer, 2019, 246--320.
 
+\bibitem{DCPS}
+H. Duminil-Copin, R. Peled, W. Samotij and Y. Spinka,
+\href{https://doi.org/10.1007/s00220-016-2815-4}{Exponential decay of loop lengths in the loop \(O(n)\) model with large \(n\)},
+\emph{Comm. Math. Phys.} \textbf{349} (2017), no.~3, 777--817.
+
 \bibitem{Heilmann}
 O.~J. Heilmann and E.~Praestgaard,
 \href{https://doi.org/10.1007/BF01016795}{Phase transition of hard hexagons on a triangular lattice},
@@ -6801,7 +7077,6 @@ L. Eriksson,
 \href{https://doi.org/10.5281/zenodo.25494622}{Certified hard-core lattice gas uniqueness and strong spatial mixing bounds via zero-grid double-Legendre contraction and dynamic Weitz SAW automata},
 Zenodo preprint, 2026.
 
-\newpage
 \bibitem{Hernandez}
 J. Hernandez,
 \href{https://doi.org/10.5281/zenodo.25150243}{Strong spatial mixing for the hard-core model on the Archimedean lattices and on \(\mathbb Z^3,\ldots,\mathbb Z^6\)},
@@ -6851,6 +7126,11 @@ P.~A. Pearce and A.~Kl\"umper,
 A.~Kl\"umper and P.~A. Pearce,
 \href{https://doi.org/10.1007/BF01057867}{Analytic calculation of scaling dimensions: Tricritical hard squares and critical hard hexagons},
 \emph{J. Stat. Phys.} \textbf{64} (1991), nos.~1--2, 13--76.
+
+\bibitem{Griffiths}
+R.~B. Griffiths,
+\href{https://doi.org/10.1063/1.1697060}{Ferromagnets and simple fluids near the critical point: Some thermodynamic inequalities},
+\emph{J. Chem. Phys.} \textbf{43} (1965), no.~6, 1958--1968.
 
 \bibitem{BK}
 R.~M. Burton and M. Keane,
