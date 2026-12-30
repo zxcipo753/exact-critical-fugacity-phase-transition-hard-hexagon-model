@@ -49,19 +49,21 @@ For the hard-hexagon model on the triangular lattice the Gibbs
 measure is unique for \(0\le z\le z_c=(11+5\sqrt5)/2\), and for
 \(z_c<z<\infty\) every Gibbs measure is a unique mixture of three
 ordered extreme laws. Their sublattice density contrast vanishes
-with exponent \(1/9\). Below \(z_c\), a single coupling for each pair
+with exponent \(1/9\) as \(z\downarrow z_c\). Below \(z_c\), a single coupling for each pair
 of legal exteriors bounds the disagreement probability at every
 site exponentially in its distance to the complement of the region.
 At \(z_c\) the influence of arbitrary exteriors tends uniformly to zero
 on each fixed window. For a finite real linear combination of
-occupations the oscillation in a square of radius \(R\) is
+occupations, the oscillation of its critical expectation over
+legal exteriors of a square of radius \(R\) is
 \(o(R^{-2/15})\) precisely when the three color sums of the
 coefficients agree. We treat arbitrary boundary conditions without
 FKG or reflection positivity by comparing laws on successive rings.
-At criticality distinct extreme laws would give disjoint trials
-for a local operator associated with an alternating transfer matrix.
-A bound on the second singular value of the matrix excludes a second
-law. For two independent Gibbs samples at the same positive finite
+At criticality two distinct extreme laws would give disjoint trials
+forcing \(\liminf n\log s_2(n)\ge0\) for the second singular value
+of a bulk-normalized alternating transfer matrix of even width \(n\).
+We prove \(\limsup n\log s_2(n)\le-2\pi/15\).
+For two independent Gibbs samples at the same positive finite
 activity there is almost surely at most
 one infinite disagreement component. When present it has one end and
 its convex hull is the plane.
@@ -310,8 +312,8 @@ form changes at \(z_c\). This leads to two distinct estimates.
 In \S\S\ref{sec:5}--\ref{sec:8} we keep all three sides of a
 triangle. A nonnegative decomposition of its boundary tensor
 allows us to group eighteen reflected triangles into six triples
-arranged on a cycle. An even trace power and Jensen's
-inequality give a contraction with exponent \(5/6\) for the
+arranged on a cycle. Completing the links between neighboring
+triples to six-cycles gives a contraction with exponent \(3/4\) for the
 logarithm of the boundary norm. This step uses neither an FKG
 inequality nor reflection positivity.
 
@@ -395,8 +397,9 @@ would follow from the single-site estimate
 \paragraph{Independent samples.}
 On a finite component of disagreement we may interchange the two
 samples. For an infinite component this symmetry can fail when
-the marginals differ. Section~\ref{sec:replicas} also gives a range
-of exponential decay for the independent samples and explains
+the marginals differ. Section~\ref{sec:short-paths} proves exponential
+decay of disagreement connections through \(z=7/4\).
+Section~\ref{sec:parities} explains
 why parity cancellation leaves critical existence undecided.
 
 \paragraph{Finite arithmetic.}
@@ -1148,7 +1151,7 @@ cutting off strips of thickness \(\lceil A\log(l+2)\rceil\)
 along all three sides, then
 \begin{equation}\label{eq:17}
               \|F_l(E)\|_2\ \le\ C l^b
-                     \mathbb P_{3l,3l}(E)^{1/108},
+                     \mathbb P_{3l,3l}(E)^{1/72},
 \end{equation}
 where the probability is on the ordinary torus with both coordinate
 periods \(3l\). Here \(A\) is a sufficiently large constant. The
@@ -1273,33 +1276,43 @@ coordinates the up triangle labeled \((a,b)\) has vertices
 \((a,b),(a+1,b),(a,b+1)\). Take the down triangle in the same
 unit parallelogram as its partner. The down neighbors have labels
 \((a,b),(a-1,b),(a,b-1)\) modulo three. Group each type by \(a\).
-The six triples thus form a cycle. Between each adjacent pair of
-triples include all the factors of
+The six triples thus form a cycle. In the two neighboring down
+triples the indices adjacent to an up index \(b\) are, respectively,
+\(\{b,b-1\}\) and \(\{b\}\). Complete the latter to the former.
+Replacing each individual inner product by \(W\) and including
+the extra factors can only decrease the product. The same kernel
+now joins each up triple to either neighboring down triple, namely
 \[
         K_3(\boldsymbol\alpha,\boldsymbol\beta)
-           =\prod_{i,j=1}^3 W(\alpha_i,\beta_j)
+           =\prod_{b\bmod3} W(\alpha_b,\beta_b) W(\alpha_b,\beta_{b-1}).
 \]
-once, retaining each original factor. With the product probability
-on triples, the resulting expectation is the trace of the sixth
-power of the symmetric kernel \(K_3\). It is at least
-\(\langle 1,K_3 1\rangle^6\) by the spectral theorem. In turn
+Use the product probability on triples and regard both kernels
+as operators with respect to their probability measures. The
+completed expectation is
 \[
- \langle 1,K_3 1\rangle
- =\mathbb E_{\boldsymbol\alpha}
-       \left(\mathbb E_\beta\prod_{i=1}^3 W(\alpha_i,\beta)\right)^3
- \ge\left(\mathbb E_\beta(\mathbb E_\alpha W)^3\right)^3
- \ge (\mathbb E W)^9.
+ \operatorname{tr}\big((K_3K_3^*)^3\big)
+ \ge \|K_3\|_{\rm op}^6
+ \ge \langle 1,K_3 1\rangle^6 .
 \]
+The adjoint accounts for traversing alternate links backwards.
+The six factors in \(K_3\) themselves form a cycle, so by symmetry
+of \(W\) we have
+\(\langle 1,K_3 1\rangle=\operatorname{tr}(W^6)
+\ge\langle 1,W1\rangle^6=(\mathbb E W)^6\).
+The partition sum with all events is therefore at least
+\(B^{18}(\mathbb E W)^{36}\).
 The same partition sum is at most \(Z\mathbb P_{3l,3l}(E)\).
 Thus
 \begin{equation}\label{eq:19}
-            \|F_l(E)\|_2^{108}
-               \le Z\mathbb P_{3l,3l}(E)\, B^{90}.
+            \|F_l(E)\|_2^{72}
+               \le Z\mathbb P_{3l,3l}(E)\, B^{54}.
 \end{equation}
 For the unrestricted tensor this gives
-\(\log D_l\le(5/6)\log D_{l-3h}+O(\log(l+2))\).
+\(\log D_l\le(3/4)\log D_{l-3h}+O(\log(l+2))\).
 Induction proves the polynomial bound, and substituting it into
-\eqref{eq:19} proves~\eqref{eq:17}.
+\eqref{eq:19} proves~\eqref{eq:17}. The finitely many scales with
+\(l\le3h\) are absorbed in the constants, since a legal filling
+of one triangle extends to the torus by vacancies.
 \end{proof}
 
 \section{The plane limit and translation-invariant states}\label{sec:6}
@@ -1585,9 +1598,9 @@ We use two geometries.
 
 In the first geometry fix the entire word on \(B\) identically
 in both laws. In the second take \(B=\varnothing\). Suppose
-both laws satisfy the specification at all unpinned sites in the band
-of width \(R/2\) on either side of this boundary. We use only
-admissible, common pins. For every \(\epsilon>0\) and all sufficiently
+both laws satisfy the specification throughout the band of width
+\(R/2\) on either side of this boundary except on \(B\).
+These are the only initial pins in the band. For every \(\epsilon>0\) and all sufficiently
 large \(R\), there is a common rule for revealing paths that close
 the boundary, such that the two laws \(P',Q'\) of the record
 (locations and spins) satisfy
@@ -1846,8 +1859,9 @@ the multiplier for a distance-two pair is
 \(a=(1-r)/v=1-zr+O(r^2)\). Two or more mismatches do not
 contribute at first order.
 
-The three leading vectors of Theorem~\ref{thm:1} are exactly the top
-three of~\eqref{eq:31}, separated from the rest by at least
+On the independent-row subspace the three leading vectors of
+Theorem~\ref{thm:1} are exactly the top three of~\eqref{eq:31},
+separated from the rest of this spectrum by at least
 \begin{equation}\label{eq:32}
                  g(w)=\frac{c}{1+|\log w|}
 \end{equation}
@@ -1932,11 +1946,12 @@ often away from zero. Define
  \qquad U_n'=\mathcal D_n U_n,\quad U_n(0)=I .
 \end{equation}
 The generator is real skew-symmetric by oddness and reality.
-For eigenvalues \(E_a,E_b\) on opposite sides of the gap its
+For legal-row eigenvectors with eigenvalues \(E_a,E_b\) on opposite sides of the gap its
 entry is \((\mathcal H_n')_{ab}/(E_b-E_a)\). Differentiating
 the spectral projection in these entries verifies that the
-top projection solves \(\Pi'=[\mathcal D_n,\Pi]\).
-To check the starting space, at zero~\eqref{eq:31} counts particles
+top projection solves \(\Pi'=[\mathcal D_n,\Pi]\). We extend
+\(\Pi\) by zero on the invariant orthogonal complement.
+At zero, on legal rows, \eqref{eq:31} counts particles
 whose next particle is at least three sites away. Equality at \(n/3\)
 forces every spacing three. The top space tends to this space
 for each fixed large \(n\), and~\eqref{eq:34} is integrable at zero.
@@ -2060,8 +2075,8 @@ The three vector sequences
 \end{equation}
 are cycled by translation and permuted by reflection.
 Here \(p\) as a phase index ranges over \(0,1,2\), distinct
-from the earlier scalar \(\sqrt z\). Correlations of local
-observables in any limiting chain state decay rapidly, by
+from the earlier scalar \(\sqrt z\). For each fixed \(p\), correlations
+of local observables in the limit of \(\Omega_{p,n}\) decay rapidly, by
 truncating the two conjugates to disjoint sets in the product
 state. Matrix elements between different phases of a fixed
 local observable tend rapidly to zero by the same truncation.
@@ -2391,9 +2406,9 @@ at both points, with \(z\) fixed throughout.
 
 At 2 the physical map simply identifies top sites \(0,\ldots,m-1\)
 with bottom sites \(1,\ldots,m\). In particular \(E(2)\)
-is, up to \(o(1)\) in norm, a rank-one matrix with left vector
-tending to the array \(m_{ih}\) of~\eqref{eq:38} and right vector tending
-to the same array. We give the details of this factorization,
+is, up to \(o(1)\) in norm, a rank-one matrix. After passage to
+a subsequence of the singular systems, both vectors tend to the
+array \(m_{ih}\) of~\eqref{eq:38}. We give the details of this factorization,
 since a bound on the scalar trace alone would not imply~\eqref{eq:42}.
 
 Translate the indices so \(j=0\) temporarily. With \(b_h,a_{k'}\)
@@ -2490,7 +2505,9 @@ Cauchy--Schwarz gives one phase on the entire support, namely
                   \quad\text{whenever }m_{ih}\ne0,
 \end{equation}
 with a common unit scalar \(c_j\). Rotations within equal singular
-values at fixed spin do not affect~\eqref{eq:47}.
+values at fixed spin do not affect~\eqref{eq:47}, since only the
+nonvanishing of the corresponding block matters. Thus the subsequence
+can be chosen separately for each pair of adjacent cuts.
 
 \subsection{The phase in \texorpdfstring{\eqref{eq:47}}{(47)} is constant at each cut}\label{sec:11.3}
 
@@ -3179,10 +3196,18 @@ interchange the axes in both arguments.
 
 \subsection{Excluding nonperiodic components of a phase}\label{sec:15.4}
 
-Given the two-axis decoupling of~\S\ref{sec:15.3} (note from~\S\ref{sec:15.2}
-that row determination already yields extremality once row invariance
-is established), mutual information also rules out nontrivial mixtures
-directly. Fix a local event \(E\). In a square of side \(k\) take all
+We record how two-axis decoupling alone excludes nontrivial
+mixtures. In our application, \S\ref{sec:15.2} already used
+extremality to identify the column label. Alternatively, when
+\(M=A-B>0\) is known, average the occupations of color \(c\) in
+a square of side \(3n\). By the summable row correlations
+of~\S\ref{sec:9.2}, each row average differs from
+\(B+M\mathbf1_{\{J=c\}}\) by \(O(n^{-1/2})\) in \(L^2(\nu)\),
+and so does their mean. The column averages give the same estimate
+with \(\widehat J=-c\) in the indicator. Taking \(n\to\infty\)
+identifies \(\widehat J=-J\) without using extremality.
+
+Fix a local event \(E\). In a square of side \(k\) take all
 its translates by multiples of three in both coordinates
 that stay inside the square, and denote their indicators
 by \(X_{s,t}\). Let \(Y\) be the external layer of that square.
@@ -3565,8 +3590,8 @@ At each vertex \(v\) use the whole square \(v+Q_a\) as a
 test region. Between the squares at neighboring vertices
 are \(m\) sites along each parallel straight crossing.
 We describe an adaptive coupling for two laws \(\xi,\zeta\) satisfying DLR
-in a finite region \(\Lambda\). Regard the grid cells as closed
-Euclidean squares. Initially mark as reached every cell whose
+in a finite region \(\Lambda\). Draw the cells as closed squares
+in the coordinate plane. Initially mark as reached every cell whose
 closed \(2L\)-neighborhood in the maximum norm contains a lattice
 site outside \(\Lambda\). Only finitely many cells remain unreached.
 All tests incident to such cells, including their buffers, are
@@ -3659,7 +3684,9 @@ This gives a homeomorphism of the plane moving points by at most
 
 The image of the interface is covered by matched vertex squares
 and matched crossings. For a lattice path the whole square acts as
-a barrier. Outside the squares the crossings are lattice edges,
+a barrier. A lattice edge meeting a closed vertex square has
+an endpoint in it, since the sides have integer coordinates and
+each coordinate changes by at most one. Outside the squares the crossings are lattice edges,
 which no other lattice edge crosses. Thus a path from an unreached
 cell to a reached cell in the deformed grid must visit an observed
 agreement. Every failed vertex square is incident to a reached cell
@@ -3743,6 +3770,17 @@ sites. The constant may differ from one rectangle to the next.
 The same exploration proves~\eqref{eq:depth}. Exhaustion by boxes
 gives existence by compactness and uniqueness by summing the bound
 on each fixed window. This proves Theorem~\ref{thm:10}.\qed
+
+For the plane law of Theorem~\ref{thm:10} and bounded tests \(f,g\)
+on finite nonempty sets \(F,G\) at maximum-norm distance \(d\ge1\),
+\[
+ |\operatorname{Cov}(f,g)|\le
+ 2C\min\{|F|,|G|\}\|f\|_\infty\|g\|_\infty e^{-cd}.
+\]
+Indeed condition outside the \((d-1)\)-neighborhood of \(F\).
+The conditional mean of \(f\) has oscillation at most
+\(2C|F|\|f\|_\infty e^{-cd}\) by~\eqref{eq:depth}, while \(g\)
+is exterior-measurable. Interchange the sets for the other bound.
 
 \section{Periods of arbitrary Gibbs measures}\label{sec:18}
 
@@ -4567,36 +4605,40 @@ by \(A_R\) on the good bins gives, for every \(R\ge R_*\),
 \[
  d_G(R)\le C_{\epsilon,a_0} A_R R^{-1/2}+\epsilon d_G(\lfloor R/2\rfloor).
 \]
-Fix \(\epsilon>0\) with \(\epsilon 2^{\alpha+1/2}<1/2\), so
-\(\log_2\epsilon<-(\alpha+3/2)<-(\alpha+1/2)\), and put
-\(r_i=\lfloor R/2^i\rfloor\). When \(\omega_R(G)\le K R^{-\alpha}\),
-let \(J=\min\{i\ge0:r_i<R_*\}\) (absorbing the finite range \(R<R_*\)
-by enlarging the final constant and choosing \(K'\) so that
-\(A_r\le K' r^{-\alpha}\) for all \(r\ge R_*\)). Iterating down to
-\(J\) gives a geometric sum bounded by \(O_G(R^{-\alpha-1/2})\) plus
-\(\epsilon^J\|\nabla_\Delta G\|_\infty\le 2\|G\|_\infty (R/R_*)^{\log_2\epsilon}=O_G(R^{-\alpha-1/2})\),
-so \(d_G(R)=O_G(R^{-\alpha-1/2})\). When \(\omega_R(G)=o(R^{-\alpha})\),
-keep \(\epsilon\) fixed, and for any \(\eta>0\) choose \(R_1\ge R_*\)
-so that \(r^\alpha\omega_{\lfloor r/3\rfloor}(G)<\eta\) for all
-\(r\ge R_1\). Setting \(J=\min\{i\ge0:r_i<R_1\}\) bounds \(d_G(R)\)
-by \(C\eta R^{-\alpha-1/2}+2\|G\|_\infty (R/R_1)^{\log_2\epsilon}\)
-with \(C\) independent of \(\eta\); taking \(\limsup_{R\to\infty}R^{\alpha+1/2}d_G(R)\)
-and letting \(\eta\downarrow0\) yields \(d_G(R)=o(R^{-\alpha-1/2})\).
+
+We can retain the entire sequence of oscillations. For \(p>0\) put
+\[
+ B_p(G,R)=\|G\|_\infty+\max_{1\le r\le R}r^p\omega_r(G).
+\]
+Then for each fixed \(\boldsymbol a\in\mathcal L\),
+\[
+ B_{p+1/2}(\nabla_{\boldsymbol a}G,R)\le C B_p(G,R),
+\]
+where \(C\) depends only on \(p,\boldsymbol a\) and the support of \(G\).
+Indeed, choose \(\epsilon 3^{p+1/2}<1/2\). Apply the recurrence
+at \(r\le R\), multiply by \(r^{p+1/2}\) and take the maximum.
+Since \(\lfloor r/3\rfloor\ge r/6\) and
+\(\lfloor r/2\rfloor\ge r/3\) for \(r\ge R_*\), the first term
+costs at most \(C B_p(G,R)\) and the second at most half the
+maximum of \(r^{p+1/2}d_G(r)\). Smaller radii cost
+\(O_{p,a_0}(\|G\|_\infty)\). Absorption proves the bound for \(\Delta\).
 
 For \(\boldsymbol b=g\Delta=(-1,2)\) with \(g(i,j)=(-j,i+j)\),
 define \(Y_v=X_{gv}\) and \(H(Y)=G((Y_{g^{-1}w})_w)\), so
-\(H(T_\Delta Y)=G(T_{\boldsymbol b}X)\). Because \(g Q_{\lfloor R/2\rfloor}\subset Q_R\)
-and \(g Q_s\supset Q_{\lfloor s/2\rfloor}\) give
-\(\omega_s(H)\le\omega_{\lfloor s/2\rfloor}(G)\) for large \(s\),
-applying the \(\Delta\)-step to \(H\) in \(Q_{\lfloor R/2\rfloor}\)
-shows that \(\nabla_{\boldsymbol b}G\) inherits the same \(O\) or \(o\)
-rate. Negative steps follow from
-\(\nabla_{-\boldsymbol a}G=-(\nabla_{\boldsymbol a}G)\circ T_{-\boldsymbol a}\)
-and recentering via \(\omega_R(K\circ T_{\boldsymbol h})\le\omega_{R-\|\boldsymbol h\|_\infty}(K)\);
-general \(\boldsymbol a\in\mathcal L\) follow by writing
-\(\nabla_{\boldsymbol a}G\) as a finite telescoping sum of translates
-of \(\nabla_{\pm\Delta}G\) and \(\nabla_{\pm\boldsymbol b}G\). The
-final assertion follows by induction on \(j\), starting from
+\(H(T_\Delta Y)=G(T_{\boldsymbol b}X)\). Rotation in either direction
+costs a constant in \(B_p\), since \(g Q_{\lfloor r/2\rfloor}\subset Q_r\)
+and the same holds for \(g^{-1}\). Thus the bound for \(\Delta\)
+gives the one for \(\boldsymbol b\). Fixed translations also cost
+a constant by recentering, since
+\(\omega_r(K\circ T_{\boldsymbol h})\le\omega_{r-\|\boldsymbol h\|_\infty}(K)\)
+for large \(r\). Reverse and concatenate the two steps to get
+every \(\boldsymbol a\in\mathcal L\).
+
+Iterating gives the gain \(j/2\) for \(j\) differences. Take
+\(p>\alpha\). If \(\omega_r(G)=O(r^{-\alpha})\) or \(o(r^{-\alpha})\),
+then \(B_p(G,R)\) is respectively \(O(R^{p-\alpha})\) or
+\(o(R^{p-\alpha})\), by splitting off any fixed initial segment.
+This gives both assertions. For the last one start with
 \(\omega_R(G)=o(1)\) by critical uniqueness
 (Theorem~\ref{thm:A}\textup{(ii)} and compactness as in~\S\ref{sec:fixed-windows}).
 \end{proof}
@@ -4670,8 +4712,10 @@ before we prove that they agree.
 
 \subsection{Local perturbations}\label{sec:field}
 
-Fix a real cylinder test \(f\), and add \(b\sum_{x\in\mathcal L} f_x\) to the
-log weight, counting only translates supported in the finite square. Call the
+Fix a real cylinder test \(f\) and a nonempty finite set \(D_f\)
+on which it depends, also for constant tests. In a square \(\Lambda\)
+add \(b\sum_{x\in\mathcal L:\,x+D_f\subseteq\Lambda} f_x\) to the
+log weight. Call the
 resulting pressure per vertex \(\mathfrak p_f(b)\), at critical activity. The
 usual tiling argument works directly here. Bounded finite-range terms
 crossing a seam cost at most a constant times seam length, and emptying the
@@ -5406,9 +5450,11 @@ Write \(E=W_f(t_*)\) when finite. For disks of radius \(1/32\) about
    \operatorname{avg}_{\rm disk} W_f\le C E/a(s),\qquad
    \inf_{\rm disk}G\ge c a(s).
 \]
-For the first inequality the super-mean inequality bounds \(W_f\)
-on a smaller concentric circle from below by a constant times the
-average (use containing disks centered on that circle). Compare
+For the first inequality let \(d=1/32\). At each point on the
+concentric circle of radius \(d/2\), the disk of radius \(3d/2\)
+contains the original disk and lies in the strip. Superharmonicity
+and nonnegativity bound \(W_f\) there from below by \(4/9\) times
+the original average. Compare
 outside the circle with the strip Green function of its center,
 divided by its maximum on the circle. The Green function at \(t_*\)
 is at least \(c a(s)\) by the half-plane formula. This same formula
@@ -5554,7 +5600,9 @@ The two limits \(Y(\pm\infty)\) belong to \(\{\varphi,-1/\varphi\}\)
 by~\S\ref{sec:positive-boundary}.
 
 Consider any sequence of joint lines with \(\ell=\log|\mathfrak F_n(0)|\ge -C/n\)
-for fixed \(C\). Pass to subsequences freely, fixing the two end
+for fixed \(C\). All limits and upper limits below are along the
+chosen subsequence. We may first realize the upper limit of
+\(N_*\ell\), then pass to further subsequences, fixing the two end
 values and taking \(\mathfrak F_n(0)/|\mathfrak F_n(0)|=\omega_n\to\omega\). Write \(\zeta=e^v\)
 for the right half-plane coordinate, taking the principal logarithm
 to recover \(v\). We use the same letter for \(\mathfrak F_n\) in this chart.
@@ -5886,7 +5934,7 @@ at infinity. If \(U<W\) at some point, on a
 compact interval of positive length
 \(\Psi(U)\le\Psi(W)-\delta\) for some \(\delta>0\).
 Let \(q\) be its indicator, and let \(W_1\) solve
-\(W_1=k*(\Psi(W_1)-\epsilon q)\) for small \(\epsilon>0\).
+\(W_1=k*(\Psi(W_1)-\epsilon q)\) for \(0<\epsilon\le\delta/2\).
 Then \(0\le W-W_1\le\epsilon\) by contraction. On that interval
 \(\Psi(U)\le\Psi(W_1)-\epsilon\), so the positive-part
 comparison in \eqref{eq:comparison} gives \(U\le W_1\) everywhere. Set \(D=W-W_1\).
@@ -5900,9 +5948,12 @@ Let \(J_0(s)=e^{-s}\mathbf1_{s\ge0}\). For \(s\ge0\),
 \[
  J_0-k*(b J_0)\le C' e^{-3s/2}.
 \]
-Indeed \(k*e^{-s}=e^{-s}\) by its transform. The loss on the
-negative half-line is bounded using \(k(s-t)\le C'e^{-3(s-t)/2}\),
-and on the positive half-line use also the bound for \(1-b\).
+Indeed \(k*e^{-s}=e^{-s}\) by its transform. Using
+\(k(s-t)\le C'e^{-3(s-t)/2}\), the loss is bounded by
+\[
+ C'e^{-3s/2}\left(\int_{-\infty}^0 e^{t/2}\,dt+
+ e^\epsilon\int_0^\infty e^{t/2-e^t}\,dt\right).
+\]
 For \(s<0\) the difference is nonpositive. Since
 \(k*q\ge c'e^{-3s/2}\) for \(s\ge0\), some fixed positive multiple
 of \(J_0\) is a subsolution for \(D\). Contraction gives the same
@@ -6058,18 +6109,14 @@ Let \(U_l\) be the mean occupation on \([0,l-1]^2\), with
 \]
 Indeed the difference of the two tests has coefficient sum zero
 on each color and is a finite sum of differences within colors.
-In fact, for any fixed \(\delta\in(0,1)\), each such difference has
-expectation \(O_{F,\delta}(R^{-1/2}\Delta_{\lfloor R^{1-\delta}\rfloor})\).
-Set \(L=\lfloor R^{1-\delta}\rfloor\) and replace each spin by its
-conditional mean given the exterior of the square of radius \(L\)
-centered there. This preserves the expectations by DLR and traps both
-the resulting test and its translate inside a common interval
-\([b,b+\Delta_L]\). If \(\Delta_L=0\) the difference vanishes;
-otherwise apply Theorem~\ref{thm:box} to the affinely rescaled test in
-\([0,1]\) with \(a=L+O_F(1)\) and the fixed integer
-\(q=\max\{1,\lceil 1/(2\delta)\rceil\}\). Since
-\(((a+1)/R)^q=O_{F,\delta}(R^{-q\delta})=O_{F,\delta}(R^{-1/2})\),
-multiplying back by \(\Delta_L\) proves the assertion for zero sums.
+When all three sums vanish, the bound for \(B_p\) in the proof
+of Corollary~\ref{cor:diff-step}, including its translation estimate,
+therefore gives, for every \(p>0\),
+\[
+ \omega_R(F)\le C_{F,p} R^{-1/2}
+ \left(R^{-p}+\max_{1\le r\le R}(r/R)^p\Delta_r\right).
+\]
+We return to this estimate after proving the lower bound for \(N_0\).
 
 Now assume \(a_0=a_1=a_2\), and return to \(l=3\cdot2^j\). To double
 the side length we compare \(U_l\) with its translates
@@ -6112,20 +6159,35 @@ For \(B=Q_r\) let \(S=Q_{r+1}\setminus Q_r\) and set
  D_r(\lambda)=\mathbb E_\lambda D\big(\lambda(X_B\in\cdot\mid X_S)
                         \,\|\,\gamma_B^0(\cdot\mid X_S)\big).
 \]
-The useful estimate, with no perimeter error, is
+Let \(L=2r+2\) and take \(s\in\{-1,0,1\}\) congruent to \(L\)
+modulo three. We claim the following bound without a perimeter error.
 \begin{equation}\label{eq:packed-deficit}
-                 D_r(\lambda)\le 9(r+1)^2 d(\lambda).
+                 D_r(\lambda)\le (L^2+2s^2)d(\lambda).
 \end{equation}
-Pack translates of \(B\) with their collars \(S\) in \(V\) on a
-grid of spacing \(3(r+1)\). First condition on the complement of
+Place translates of \(B\) with their collars in \(V\), centering
+them on the grid generated by \((L,s)\) and \((-2s,L)\).
+Both steps preserve color. Every nonzero grid vector
+\((La-2sb,sa+Lb)\) has maximum norm at least \(L\), since for
+\(ab\ne0\) the terms in at least one coordinate have the same
+weak sign. The collars may overlap but meet none of the boxes,
+and distinct boxes have no edge between them. The grid index
+\(L^2+2s^2\) is the smallest possible for such a color-preserving
+lattice packing, since the \(L^2\) points in \([0,L-1]^2\) must represent
+distinct cosets and the index must be divisible by three.
+
+First condition on the complement of
 the boxes in the relative entropy chain rule. The reference
 conditional is a product. By subadditivity of conditional entropy,
 the remaining divergence dominates the sum of the conditional
 marginal divergences. Each is at least \(D_r(\lambda)\) in
 expectation, by convexity upon retaining only its own collar.
 Indeed this collar is in the complement and determines the reference
-kernel. All translations preserve color. Divide by \(|V|\) and take
-the limit. No conditional independence under \(\lambda\) is needed.
+kernel. Divide by \(|V|\) and use the grid density \(1/(L^2+2s^2)\).
+No conditional independence under \(\lambda\) is needed. The leading
+constant is sharp even without restricting the proof to packings.
+For the point mass on the empty configuration, \(d=\mathfrak p(0)>0\)
+and \(D_r\) is the log partition sum in \(B\) with vacant exterior,
+so \(D_r/(L^2 d)\to1\).
 
 \par\smallskip\noindent\emph{Changing the law one scale at a time.}
 For any real local \(F\), choose \(r_0\ge1\) so that \(Q_{r_0}\)
@@ -6172,6 +6234,13 @@ fixed \(\epsilon>0\) proves the first inequality
 of~\eqref{eq:critical-lower}. Since \(\Sigma_R\ge R\omega_R(F)\),
 the second follows. If \(\omega_R(F)=o(R^{-2/15})\), summation
 would contradict the second.
+
+Finally, for zero sums put \(L=\lfloor R^{1-\delta}\rfloor\) and
+take \(p\delta>2/13\) in the maximum estimate above. The terms
+with \(r<L\) are at most \(R^{-p\delta}\) and those with \(r\ge L\)
+at most \(\Delta_L\). The first inequality of~\eqref{eq:critical-lower}
+for \(N_0\) gives \(\Delta_L\ge c(1+L)^{-2/13}\), absorbing both
+\(R^{-p\delta}\) and \(R^{-p}\). This proves the claimed estimate.
 \end{proof}
 
 For unequal color sums, since \(\omega_R(F)\to0\) by~\eqref{eq:oscillation},
@@ -6606,7 +6675,7 @@ has a last deleted vertex and then an infinite unchanged tail.
 The whole star of each deleted vertex is now unmarked. It reaches
 the connected patch of triangles contained in the hexagon, which
 is entirely unmarked, and touches the first star of its surviving
-tail. This construction takes place in the hexagon plus its one-step
+tail. The unmarked witness lies in the hexagon plus its one-step
 neighborhood. The finite-change property gives the assertion, and
 countability gives a fixed finite shape on a positive-probability
 event. By recurrence there are then three disjoint such shapes in
@@ -6681,93 +6750,247 @@ is admissible, since each exceptional word has weight at least
 
 \subsection{Exponential decay for independent samples}\label{sec:short-paths}
 
-The coupling of Theorem~\ref{thm:10} does not require independence.
-For independent samples one can still rule out long connections
-at small activity. Put
+The coupling of Theorem~\ref{thm:10} need not be independent.
+For independent samples we prove that the probability of a
+connection in \(\mathcal D\) from a fixed site to distance \(m\)
+is at most \(C_z e^{-c_z m}\) for \(0<z\le z_*\), where
+\(7/4<z_*<44/25\). Put
 \[
-        Q=1+3z+z^2,\qquad t=z/Q.
+ \begin{gathered}
+ Q=1+3z+z^2,\qquad t=z/Q,\qquad u=z/(1+z)^2,\\
+ G=1+3u+u^2,\qquad H=(1+z/(1+2z))^2,\qquad
+ P_5=1+5z+6z^2+z^3,\qquad p=\frac{z}{z+P_5}.
+ \end{gathered}
 \]
-If \(0<z<(1+t)^2\), the probability that a fixed site is connected
-in \(\mathcal D\) to distance \(m\) is at most \(C_z e^{-c_z m}\).
-This includes \(0<z\le7/5\), since \(t\) decreases on \([1,7/5]\)
-and \((1+t)^2>7/5\) at the right endpoint.
+Define \(z_*\) by \(z=(1-p)G+pH\) in the indicated interval.
+On \([3/2,44/25]\), \(G,p\) decrease, \(H>G\) and \(H'<1\).
+Thus the right side minus \(z\) decreases strictly, and substitution
+gives opposite signs at the two endpoints \(7/4,44/25\).
+The polynomial \(P_5\) is the partition sum of a five-vertex path.
+In particular, if a site has one neighbor fixed vacant and no
+neighbor pinned occupied, its conditional occupation probability
+given those pins is at least \(p\), provided the site itself is free.
+Indeed, condition off the site and its unpinned neighbors.
+The vacant choice has total weight at most \(P_5\), the occupied
+choice weight \(z\).
 
-Count induced paths, since a shortest path has no chord. For a
-fixed such path of positive length prescribe the alternating layers
-of its occupied vertices. Condition only on these occupations.
-They force the opposite bits to be vacant by adjacency. Call an
-extension legal if the longer path is induced with distinct vertices,
-regardless of occupation. In coordinates with last edge
-\((-1,0),(0,0)\), only the following three extensions are possible,
-in their order along a three-vertex path.
+A shortest path is induced. Prescribe an induced path of positive
+length and condition just on its alternating occupations, with a
+specified initial layer. These occupations force the opposite
+bits vacant. A continuation is legal if it keeps the path simple
+and induced, irrespective of occupation. With last edge
+\((-1,0),(0,0)\) the possible next sites, in their order along a
+three-vertex path, are
 \[
-                 L=(0,1),\quad C=(1,0),\quad R=(1,-1).
+ L=(0,1),\qquad C=(1,0),\qquad R=(1,-1).
 \]
-Count only paths with at least one legal extension. Give them
-weight one if both outside extensions \(L,R\) are legal and weight
-\(\alpha\) otherwise, where
-\[
-              \frac{2z}{1+2z}<\alpha<\frac1{1+t}.
-\]
-Indeed \(t\le1/5\), so the hypothesis gives \(2zt<1\).
+We count paths with weights determined by the room left for the
+next step. Give a path with no legal continuation weight zero.
+Otherwise use the following weights \(w\).
+\begin{itemize}
+\item If at least one of \(L,R\) is illegal, use \(3/4\).
+\item If just \(C\) is illegal, use \(9/10\).
+\item If all three are legal, use one, except that for \(z\ge3/2\)
+  we use \(249/250\) if the straight step cannot be followed
+  by another straight step.
+\end{itemize}
+Here and below a child is the path after one legal step, with its
+prescribed occupation in the next layer. We will show that the
+expected total weight cannot increase, with a uniform strict loss
+within four steps.
 
-We show that the conditional expected total weight of counted
-children is at most a fixed fraction of the parent weight. If the
-parent has weight \(\alpha\), at most two adjacent candidates are
-available. The chance of occupying either in the next layer is at
-most \(2z/(1+2z)\) by conditioning off them. For a parent of weight
-one, call a candidate eligible if it gives a counted child. If one
-outside candidate is ineligible, the same estimate applies.
-
-Suppose both are eligible. Write \(p_i\) for the probability that
-exactly \(i\) eligible sites are occupied in the next layer. Two
-occupations must be \(L,R\). If \(k\) of these two children have
-weight \(\alpha\), we claim
+\paragraph{Erasing a child occupation.}
+For a legal candidate \(x\), we may fix any subset of the bits
+at the other legal candidates in its layer compatibly. Under this
+conditioning and the path occupations, we claim
 \begin{equation}\label{eq:outer-sites}
-                    p_0\ge z^{-2}(1+t)^{4-k}p_2 .
+ \Pr(x\text{ vacant})\ge r_x\Pr(x\text{ occupied}),\qquad
+ r_x\ge 2w_x-1 ,
 \end{equation}
-Erase \(L,R\). For each weight-one child mark its two legal outside
-extensions, and for each other child mark one legal extension.
-The extensions specify positions only. We insert at these marks in
-the same layer as the erased pair. The marks are not adjacent to
-any vertex of the original path. They are empty before erasure
-and are mutually nonadjacent.
-For \(L\) they lie in \(\{(-1,2),(0,2),(1,1)\}\), for \(R\) in
-\(\{(1,-2),(2,-2),(2,-1)\}\), and two marks on one side are the
-extreme pair. None is a candidate at the parent.
+where \(w_x\) is the child's weight. We can take the second
+inequality strict unless \(w_x=1\), and take
+\(r_x\ge(1+t)/z\) whenever \(w_x>0\). We choose a single lower
+bound \(r_x\) for each weight, uniformly in the path and the
+conditioning at fixed \(z\).
 
-Insert any subset of \(j\) marks, clearing their occupied neighbors
-in this layer first. At each mark three of its six neighbors are
-the erased parent of the mark and the two common neighbors with
-that parent, all now vacant. The remaining three induce a path,
-of partition sum \(Q\). For fixed output, the deleted sets therefore
-have total weight at most \(Q^j\), even with overlaps, by assigning
-each deleted site to the first responsible mark. The output identifies
-the inserted subset since all marks were vacant. For this subset
-the output mass is thus at least \(z^{j-2}Q^{-j}p_2\). This finite
-comparison follows by conditioning off the modified neighborhood
-and preserves every prescribed occupation. Summation proves
-\eqref{eq:outer-sites}.
+Condition first on occupation of \(x\) when possible. Erase it and
+insert particles in the \emph{same} layer at any independent subset
+of the legal continuations from \(x\), called marks. These are
+vacant before erasure. They are disjoint from the other candidates
+and avoid the prescribed path and its neighbors. The weight ratio
+for erasure is \(1/z\), multiplied by the expected partition sum
+of the marks available after erasure. This gives a lower bound
+on the vacancy ratio, since deleting all inserted marks and
+restoring \(x\) recovers the input. All comparisons are finite
+DLR comparisons with the remaining sites fixed.
 
-The conditional expected weight is at most
+For each mark, three neighbors are \(x\) and its two common
+neighbors with \(x\), all vacant after erasure. Its remaining
+three neighbors induce a path of partition sum \(Q\). They avoid
+the original path by legality of the mark, and the other candidates
+by the coordinates below. Thus a mark is available with probability
+at least \(1/Q\), and two nonadjacent marks are both available
+with probability at least \(1/Q^2\). Indeed the partition sum
+of the union is at most the product, assigning any shared sites
+to the first triple. This proves the bound using \(1+t\), and
+gives \(zr_x\ge(1+t)^2\) for two outside marks and
+\(zr_x\ge1+3t+t^2\) for three marks. We may take \(zr_x=1\)
+if there are no marks. For \(0<z\le44/25\),
 \[
- p_1+(2-k(1-\alpha))p_2
- \le 1-p_0+\alpha^k p_2
- \le 1-\big(1-z^2/(1+t)^4\big)p_0 .
+ 2z<3(1+t),\qquad (4/5)z<(1+t)^2.
 \]
-The coefficient of \(p_0\) is strictly positive, and
-\(p_0\ge(1+z)^{-3}\) by simultaneous vacancy. Thus a contraction
-factor is
+For \(z\le1\) these are immediate and above one use monotonicity
+and the right endpoint. Likewise \(1+3t+t^2>z\) up to \(3/2\).
+It remains to treat three marks for \(3/2\le z\le z_*\).
+
+\paragraph{The seven outer neighbors.}
+Recenter and rotate so the step to \(x\) is \((-1,0),(0,0)\).
+The three marks are now \(L,C,R\). Their outer neighbors form
+the path
 \[
+ (-1,2),\ (0,2),\ (1,1),\ (2,0),\ (2,-1),\ (2,-2),\ (1,-2).
+\]
+The marks see positions \(123,345,567\), respectively.
+Each is at graph distance at least two from \((-1,0)\), so
+none is among the other candidates fixed in~\eqref{eq:outer-sites}.
+Condition off these seven sites in the layer of \(x\), keeping
+\(x\) occupied. The exterior can forbid some sites.
+
+If position 4 is vacant the two triples on either side are
+independent. In each triple let \(Z\) be its partition sum with
+the forbiddances, \(a=z/Z\), and \(b\) the probability that
+the end nearest 4 is vacant. Use primes for the other triple.
+The expected partition sum of the available marks is
+\[
+                 (1+a)(1+a')+zbb'\ \ge\ G .
+\]
+Indeed \(b\ge b_0=1/(1+z)\). Unless all three sites are allowed,
+\(Z\le(1+z)^2\) and \(a\ge u\). Thus for a lower bound each
+pair can be replaced by either \((u,b_0)\) or
+\((t,(1+2z)/Q)\). In the second case
+\(u-a=b_0(b-b_0)\). Expanding about \((u,b_0)\) on both sides,
+the linear coefficients in \(b-b_0,b'-b_0\) are
+\(b_0(z-1-u)\ge0\), and the mixed coefficient is positive.
+The constant is \((1+u)^2+zb_0^2=G\).
+
+If position 4 is occupied, positions 3 and 5 are vacant.
+The two remaining pairs have partition sums at most \(1+2z\)
+each, giving at least \(H\) from the two outside marks.
+Thus \(zr_x\ge G\) in all cases. If two straight steps are legal
+from \(x\), position 4 has no prescribed occupied neighbor.
+Before conditioning off the seven sites, its chance of occupation
+is at least \(p\), since its inward neighbor is the vacant
+middle mark. Thus \(zr_x\ge(1-p)G+pH\ge z\).
+If the second straight step is illegal, use
+\(G>(124/125)z\), verified at \(44/25\) by monotonicity.
+This proves~\eqref{eq:outer-sites}.
+
+\paragraph{Adding the child weights.}
+If at most two adjacent candidates are legal, the probability
+of occupying one with positive child weight is at most
+\(2z/(2z+1+t)<3/4\) by~\eqref{eq:outer-sites}. If just \(C\)
+is illegal then \((2,0)\) lies on the earlier path. Indeed the
+other possible obstructions to \(C\) would also obstruct \(L\)
+or \(R\). This site blocks the inward turn of either child, at
+\((1,1)\) or \((2,-1)\). Hence each child has weight at most
+\(3/4\) and their expected total is at most
+\((3/2)z/(z+1+t)<9/10\).
+
+Now let all three candidates be legal. Write \(p_0,p_L,p_C,p_R,p_2\)
+for the probabilities of none, the respective singletons, and the
+pair \(L,R\) being occupied. For \(i,j=L,R\) in either order we have
+\(p_0\ge r_i p_i\) and \(p_i\ge r_j p_2\). Therefore
+\[
+ \begin{aligned}
+ &p_0+(1-w_L)p_L+(1-w_R)p_R\\
+ &\qquad\ge [r_Lr_R+(1-w_L)r_R+(1-w_R)r_L]p_2\\
+ &\qquad\ge (w_L+w_R-1)p_2 .
+ \end{aligned}
+\]
+For the last step add \((1-w_L)(1-w_R)\) to the bracket
+and use \(r_i+1-w_i\ge w_i\). The expected total is at most
+\(1-(1-w_C)p_C\). The comparison with one has uniform slack
+if either outside weight is less than one. Indeed the bracket
+inequality is then strict, and for \(p_2=0\) one has
+\(p_0\ge(1+z)^{-3}\). Compactness of the probability simplex
+with these closed constraints gives the uniform claim.
+
+For a parent of weight \(249/250\), the straight child has
+weight at most \(9/10\). Its occupation probability satisfies
+\[
+ p_C\ge p>\frac1{25}
+               \qquad(3/2\le z\le44/25).
+\]
+Indeed the parent site is already vacant in this layer, forced by
+its predecessor, so the same five-site estimate applies. Thus
+there is uniform slack for this parent as well.
+
+Finally a path cannot take four successive left turns of
+\(60^\circ\), since five consecutive sides of a unit hexagon
+have adjacent endpoints. Starting at a positive-weight path
+and following left children, within four steps we encounter a
+strict loss, either at a parent of weight less than one or at
+a full-weight parent with a left child of smaller weight.
+Let \(\delta_z>0\) be a common lower bound on these losses.
+Each prescribed legal step has conditional probability at least
+\(a=z/(1+z)^7\) by clearing its neighbors. Summing the one-step
+bounds, a loss at depth at most three bounds the expected weight
+four steps later by \(w-\delta_z a^3\le(1-\delta_z a^3)w\).
+Zero-weight paths have no children. This uses only linearity of
+expectation, with each path conditioned on its own occupations.
+There are at most twelve oriented first steps
+including the layer choice. A connection to distance \(m\ge2\)
+supplies a positive-weight prefix of length \(m-1\), of weight
+at least \(3/4\). Iterating the contraction proves the claim.
+
+The sufficient value \(z_*\) admits a small open extension.
+Indeed, if four-step contraction failed uniformly as \(z\downarrow
+z_*\) from above, take a sequence of positive-weight paths with
+expected fourth-generation weight divided by the initial weight
+converging to a value at least one. Pass to a fixed depth-four tree of legal
+steps with fixed weights, and take limits of all the conditional
+candidate probabilities on it. The bounds by partition sums above
+are continuous in \(z\), so the limiting probabilities satisfy
+the same inequalities at \(z_*\), including the positive lower
+bound on every legal step. The strict four-step bound just proved
+contradicts the limit, since the expectation is a finite sum of
+products of step probabilities and terminal weights.
+
+\paragraph{An explicit rate at smaller activities.}
+For \(z<(1+t)^2\), in particular for \(0<z\le7/5\), one can
+use a single step. Indeed \(t\) decreases for \(z\ge1\) and
+\((1+t)^2>7/5\) at \(7/5\). Choose
+\[
+ \frac{2z}{1+2z}<\alpha\le\frac1{1+t},
+ \qquad
  \lambda=\max\left\{\frac{2z}{(1+2z)\alpha},
-              1-\frac{1-z^2/(1+t)^4}{(1+z)^3}\right\}<1 .
+             1-\frac{1-z^2/(1+t)^4}{(1+z)^3}\right\}<1 .
 \]
-Sum over paths and both initial layers, using only linearity of
-expectation. Every connection of graph length at least \(m\) supplies
-a counted prefix of length \(m-1\) for \(m\ge2\). There are at most
-twelve oriented first steps including the layer choice, and the
-weights are at least \(\alpha\). The probability is therefore at
-most \(12\lambda^{m-2}/\alpha\).
+The interval is nonempty since \(t\le1/5\) gives \(2zt<1\)
+in this range. Retain weight zero for dead ends and give all
+other paths weight one if both outside steps are legal, and
+\(\alpha\) otherwise. If at most two adjacent candidates give
+positive-weight children, their expected total weight is at most
+\(2z/(1+2z)\) by conditioning off them.
+
+Otherwise both outside candidates give positive-weight children,
+so the parent has weight one. Let \(q_i\) be the probability
+of exactly \(i\) occupied candidates among those giving positive
+weight, and let \(k\) count the outside children of weight \(\alpha\).
+Two occupations must be \(L,R\). Apply the erasure comparison
+twice, first with the other outside site occupied and then with
+the erased site vacant, keeping the middle candidate vacant if
+it is counted. Each weight-one child has two outside marks and
+each other counted child at least one. Thus
+\(q_0\ge z^{-2}(1+t)^{4-k}q_2\). The expected weight is at most
+\[
+ q_1+(2-k(1-\alpha))q_2
+ \le 1-q_0+\alpha^k q_2
+ \le 1-(1-z^2/(1+t)^4)q_0\le\lambda ,
+\]
+since \(q_0\ge(1+z)^{-3}\). In both cases the contraction factor
+is at most \(\lambda\), so the same prefix count bounds the
+connection probability by \(12\lambda^{m-2}/\alpha\) for \(m\ge2\).
 
 \subsection{Connection parity}\label{sec:parities}
 
